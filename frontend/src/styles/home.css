@@ -1,0 +1,609 @@
+/* =========================================================
+   HALF LIGHT — HOME
+   ========================================================= */
+
+.home-page {
+  background: var(--color-pearl);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.home-hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--color-midnight);
+  color: var(--color-pearl);
+}
+
+/* Hero photograph */
+
+.home-hero__image-frame {
+  position: absolute;
+  inset: -3% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-hero__image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.01);
+  transform-origin: center;
+}
+
+/* Balanced overlay */
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 17, 23, 0.61) 0%,
+      rgba(12, 17, 23, 0.39) 30%,
+      rgba(12, 17, 23, 0.12) 58%,
+      rgba(12, 17, 23, 0.03) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 13, 18, 0.29) 0%,
+      rgba(9, 13, 18, 0.04) 42%,
+      rgba(9, 13, 18, 0.15) 73%,
+      rgba(9, 13, 18, 0.49) 100%
+    );
+}
+
+/* Hero content */
+
+.home-hero__content {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 92px;
+  padding-bottom: 150px;
+}
+
+.home-hero__copy {
+  width: min(760px, 62vw);
+}
+
+.home-hero__eyebrow {
+  margin-bottom: 22px;
+  color: #e0b8aa;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.home-hero__title {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 26px;
+  color: var(--color-pearl);
+  font-family: var(--font-display);
+  font-size: clamp(3.9rem, 5.85vw, 6.35rem);
+  font-weight: 400;
+  letter-spacing: -0.052em;
+  line-height: 0.91;
+}
+
+.home-hero__title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.home-hero__title-line--soft {
+  margin-top: -0.02em;
+}
+
+.home-hero__title-main,
+.home-hero__title-soft {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.home-hero__title-soft {
+  margin-left: clamp(50px, 5vw, 90px);
+  font-style: italic;
+}
+
+/* =========================================================
+   HERO INTRO
+   ========================================================= */
+
+.home-hero__intro {
+  width: min(475px, 100%);
+  margin-left: clamp(50px, 5vw, 90px);
+  padding-left: 20px;
+  border-left: 1px solid rgba(244, 240, 233, 0.34);
+}
+
+.home-hero__intro p {
+  max-width: 420px;
+  margin-bottom: 17px;
+  color: rgba(244, 240, 233, 0.82);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.home-hero__discover {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-pearl);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.home-hero__discover svg {
+  transition: transform var(--transition-base);
+}
+
+.home-hero__discover:hover svg {
+  transform: translateX(5px);
+}
+
+.home-hero__discover:focus-visible {
+  outline: 2px solid var(--color-peach-stone);
+  outline-offset: 6px;
+}
+
+
+/* =========================================================
+   FLOATING RESERVATION PANEL
+   ========================================================= */
+
+.home-hero__booking-wrap {
+  position: absolute;
+  right: 0;
+  bottom: -80px;
+  left: 0;
+  z-index: 5;
+}
+
+/* Allow the panel to overlap the introduction. */
+.home-hero {
+  overflow: visible;
+}
+
+.home-hero__image-frame,
+.home-hero__overlay {
+  overflow: hidden;
+}
+
+.home-hero__image-frame {
+  inset: 0;
+}
+
+.home-hero__booking-wrap .site-container {
+  position: relative;
+}
+
+
+@media (max-width: 991px) {
+  .home-hero__booking-wrap {
+    bottom: -150px;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero__booking-wrap {
+    bottom: -180px;
+  }
+
+  .home-intro {
+    padding-top: 280px;
+  }
+}
+
+
+
+/* =========================================================
+   SECTION 02 — EDITORIAL INTRODUCTION
+   ========================================================= */
+
+.home-intro {
+  position: relative;
+  overflow: hidden;
+  padding: 175px 0 85px;
+  background: var(--color-pearl);
+  color: var(--color-midnight);
+}
+
+.home-intro__inner {
+  position: relative;
+}
+
+/* Main two-column composition */
+
+.home-intro__composition {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: clamp(45px, 6vw, 100px);
+}
+
+/* Left content */
+
+.home-intro__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 22px 0 28px;
+}
+
+.home-intro__heading {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.home-intro__eyebrow {
+  margin-bottom: 30px;
+  color: var(--color-peach-stone);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Editorial heading */
+
+.home-intro__title {
+  margin: 0;
+  color: var(--color-midnight);
+  font-family: var(--font-display);
+  font-size: clamp(3.7rem, 5.25vw, 6.3rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+}
+
+.home-intro__title span {
+  display: block;
+}
+
+.home-intro__title-soft {
+  color: var(--color-graphite);
+  font-style: italic;
+}
+
+/* Description and link */
+
+.home-intro__statement {
+  max-width: 390px;
+  margin-top: 55px;
+  padding-left: 20px;
+  border-left: 1px solid var(--color-peach-stone);
+}
+
+.home-intro__number {
+  display: block;
+  margin-bottom: 15px;
+  color: #a5796b;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.home-intro__statement p {
+  max-width: 360px;
+  margin-bottom: 25px;
+  color: rgba(41, 41, 43, 0.76);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.home-intro__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding-bottom: 7px;
+  color: var(--color-midnight);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-intro__link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-midnight);
+  transform: scaleX(0.32);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.home-intro__link svg {
+  transition: transform var(--transition-base);
+}
+
+.home-intro__link:hover::after {
+  transform: scaleX(1);
+}
+
+.home-intro__link:hover svg {
+  transform: translateX(5px);
+}
+
+.home-intro__link:focus-visible {
+  outline: 2px solid var(--color-peach-stone);
+  outline-offset: 6px;
+}
+
+/* Right photograph */
+
+.home-intro__image-column {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+}
+
+.home-intro__image-reveal {
+  position: relative;
+  height: clamp(450px, 39vw, 560px);
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0%);
+  background: var(--color-shell);
+}
+
+.home-intro__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 57% center;
+  will-change: transform;
+}
+
+.home-intro__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 13px;
+  color: rgba(41, 41, 43, 0.55);
+  font-size: 0.59rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* Section footer */
+
+.home-intro__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(29, 37, 48, 0.14);
+  color: rgba(41, 41, 43, 0.53);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   TABLET — HERO AND INTRODUCTION
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .home-hero__copy {
+    width: min(700px, 72vw);
+  }
+
+  .home-hero__title {
+    font-size: clamp(3.7rem, 6.8vw, 5.6rem);
+  }
+
+  .home-intro {
+    padding: 230px 0 80px;
+  }
+
+  .home-intro__composition {
+    grid-template-columns:
+      minmax(0, 0.95fr)
+      minmax(0, 1.05fr);
+    gap: 35px;
+  }
+
+  .home-intro__content {
+    padding: 10px 0 20px;
+  }
+
+  .home-intro__title {
+    font-size: clamp(3.2rem, 5.5vw, 5rem);
+  }
+
+  .home-intro__image-reveal {
+    height: 490px;
+  }
+
+  .home-intro__statement {
+    margin-top: 35px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: 100svh;
+  }
+
+  .home-hero__image {
+    object-position: 61% center;
+  }
+
+  .home-hero__overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 15, 21, 0.64) 0%,
+        rgba(10, 15, 21, 0.22) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(9, 13, 18, 0.32) 0%,
+        rgba(9, 13, 18, 0.08) 35%,
+        rgba(9, 13, 18, 0.66) 78%,
+        rgba(9, 13, 18, 0.82) 100%
+      );
+  }
+
+  .home-hero__content {
+    min-height: 100svh;
+    align-items: flex-end;
+    padding-top: 105px;
+    padding-bottom: 300px;
+  }
+
+  .home-hero__copy {
+    width: 100%;
+  }
+
+  .home-hero__eyebrow {
+    margin-bottom: 17px;
+    font-size: 0.6rem;
+  }
+
+  .home-hero__title {
+    width: 100%;
+    margin-bottom: 22px;
+    font-size: clamp(3rem, 13vw, 4.8rem);
+    line-height: 0.92;
+  }
+
+  .home-hero__title-main,
+  .home-hero__title-soft {
+    white-space: normal;
+  }
+
+  .home-hero__title-soft {
+    margin-top: 3px;
+    margin-left: 0;
+  }
+
+  .home-hero__intro {
+    width: min(430px, 94%);
+    margin-left: 0;
+    padding-left: 15px;
+  }
+
+  .home-hero__intro p {
+    margin-bottom: 15px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* Introduction */
+
+  .home-intro {
+    padding: 275px 0 65px;
+  }
+
+  .home-intro__composition {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .home-intro__content {
+    padding: 0;
+  }
+
+  .home-intro__eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .home-intro__title {
+    font-size: clamp(3.1rem, 11.5vw, 5rem);
+    line-height: 1;
+  }
+
+  .home-intro__statement {
+    max-width: 430px;
+    margin-top: 32px;
+    padding-left: 16px;
+  }
+
+  .home-intro__statement p {
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    line-height: 1.75;
+  }
+
+  .home-intro__image-column {
+    width: 100%;
+  }
+
+  .home-intro__image-reveal {
+    height: clamp(320px, 85vw, 490px);
+  }
+
+  .home-intro__footer {
+    margin-top: 35px;
+    font-size: 0.56rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-hero__content {
+    padding-bottom: 310px;
+  }
+
+  .home-hero__title {
+    font-size: clamp(2.8rem, 13vw, 3.8rem);
+  }
+
+  .home-intro__title {
+    font-size: clamp(2.8rem, 11.8vw, 3.5rem);
+  }
+
+  .home-intro__footer {
+    gap: 15px;
+    letter-spacing: 0.08em;
+  }
+}

@@ -1,0 +1,21 @@
+:root {
+  --color-midnight: #1d2530;
+  --color-pearl: #f4f0e9;
+  --color-peach-stone: #c69c8e;
+  --color-shell: #d9c3b9;
+  --color-silver: #a8adb0;
+  --color-graphite: #29292b;
+  --color-white: #ffffff;
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-body: "Manrope", Arial, sans-serif;
+
+  --container-max: 1440px;
+
+  --section-space-lg: 120px;
+  --section-space-md: 88px;
+  --section-space-sm: 64px;
+
+  --transition-fast: 180ms ease;
+  --transition-base: 300ms ease;
+}

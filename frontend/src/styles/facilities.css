@@ -1,0 +1,634 @@
+
+/* ==========================================
+   HALF LIGHT — FACILITIES
+   MOVING EDITORIAL FRAMES
+========================================== */
+
+.facilities-page {
+  background: #1d2530;
+  color: #f4f0e9;
+  overflow: hidden;
+}
+
+/* INTRODUCTION */
+
+.facilities-page__intro {
+  padding: 112px 0 26px;
+  background: #1d2530;
+}
+
+.facilities-page__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(244, 240, 233, 0.16);
+}
+
+.facilities-page__topline span,
+.facilities-page__eyebrow,
+.facilities-page__showcase-top,
+.facilities-page__stage-index,
+.facilities-page__stage-note,
+.facilities-page__frame-overlay,
+.facilities-page__content-top,
+.facilities-page__content-number,
+.facilities-page__content-bottom,
+.facilities-page__selector-number,
+.facilities-page__showcase-bottom {
+  font-family: "Manrope", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.facilities-page__topline span:first-child,
+.facilities-page__eyebrow {
+  color: #c69c8e;
+}
+
+.facilities-page__topline span:last-child {
+  color: #a8adb0;
+}
+
+.facilities-page__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  padding-top: 27px;
+}
+
+.facilities-page__heading h1 {
+  margin: 10px 0 0;
+  color: #f4f0e9;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(58px, 6.3vw, 95px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.facilities-page__heading h1 em {
+  color: #c69c8e;
+  font-weight: 400;
+}
+
+.facilities-page__heading > p {
+  max-width: 300px;
+  margin: 0 0 9px;
+  color: #a8adb0;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* SHOWCASE */
+
+.facilities-page__showcase {
+  padding: 25px 0;
+  background: #1d2530;
+  color: #f4f0e9;
+}
+
+.facilities-page__showcase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 17px;
+  color: #c69c8e;
+}
+
+.facilities-page__showcase-top span:last-child {
+  color: #a8adb0;
+}
+
+.facilities-page__viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
+  min-height: 470px;
+  background: #222c37;
+}
+
+/* ==========================================
+   EDITORIAL PHOTOGRAPHIC COMPOSITION
+========================================== */
+
+.facilities-page__visual {
+  position: relative;
+  min-width: 0;
+  min-height: 470px;
+  overflow: hidden;
+  background: #1a222c;
+}
+
+.facilities-page__editorial-stage {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(198, 156, 142, 0.09),
+      transparent 58%
+    ),
+    #1a222c;
+}
+
+.facilities-page__stage-index {
+  position: absolute;
+  top: 21px;
+  left: 24px;
+  z-index: 5;
+  color: #c69c8e;
+}
+
+.facilities-page__stage-note {
+  position: absolute;
+  bottom: 17px;
+  left: 24px;
+  z-index: 5;
+  color: #a8adb0;
+  font-size: 8px;
+}
+
+/* SHARED FRAMES */
+
+.facilities-page__editorial-frame {
+  position: absolute;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #29292b;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+
+  transition:
+    top 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.facilities-page__editorial-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition:
+    filter 0.5s ease,
+    transform 0.7s ease;
+}
+
+.facilities-page__editorial-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25),
+    transparent 38%,
+    transparent 65%,
+    rgba(0, 0, 0, 0.43)
+  );
+}
+
+/* MAIN FRAME */
+
+.facilities-page__editorial-frame--main {
+  top: 57px;
+  left: 4%;
+  width: 78%;
+  height: 73%;
+  z-index: 2;
+}
+
+/* SECONDARY FRAME */
+
+.facilities-page__editorial-frame--secondary {
+  top: 48%;
+  left: 57%;
+  width: 38%;
+  height: 38%;
+  z-index: 3;
+  border: 5px solid #1a222c;
+}
+
+.facilities-page__editorial-frame--secondary img {
+  filter: brightness(0.88);
+}
+
+.facilities-page__editorial-frame--secondary:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.4);
+}
+
+.facilities-page__editorial-frame--secondary:hover img {
+  filter: brightness(1);
+  transform: scale(1.035);
+}
+
+/* FRAME LABELS */
+
+.facilities-page__frame-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  pointer-events: none;
+}
+
+.facilities-page__frame-overlay > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.facilities-page__editorial-frame--secondary
+.facilities-page__frame-overlay {
+  padding: 12px;
+  font-size: 8px;
+}
+
+.facilities-page__editorial-frame:focus-visible {
+  outline: 2px solid #c69c8e;
+  outline-offset: -5px;
+}
+
+/* ==========================================
+   FACILITY INFORMATION
+========================================== */
+
+.facilities-page__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 26px 30px;
+  animation: facilities-content-enter 0.5s ease both;
+}
+
+.facilities-page__content-top,
+.facilities-page__content-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.facilities-page__content-top {
+  color: #c69c8e;
+}
+
+.facilities-page__content-top svg {
+  color: #a8adb0;
+}
+
+.facilities-page__content-number {
+  color: #a8adb0;
+}
+
+.facilities-page__content-main {
+  padding: 24px 0;
+}
+
+.facilities-page__content-main h2 {
+  margin: 13px 0 4px;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(44px, 4.4vw, 67px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.facilities-page__content-main h3 {
+  margin: 0 0 24px;
+  color: #c69c8e;
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.facilities-page__content-main h3 em {
+  font-weight: 400;
+}
+
+.facilities-page__content-main p {
+  max-width: 330px;
+  margin: 0;
+  color: #a8adb0;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.facilities-page__content-bottom {
+  padding-top: 18px;
+  border-top: 1px solid rgba(244, 240, 233, 0.2);
+  color: #a8adb0;
+}
+
+/* FACILITY ARROWS */
+
+.facilities-page__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.facilities-page__arrows button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  border: 1px solid rgba(244, 240, 233, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: #f4f0e9;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.facilities-page__arrows button:hover {
+  background: #c69c8e;
+  border-color: #c69c8e;
+  color: #1d2530;
+}
+
+/* ==========================================
+   FACILITY SELECTOR
+========================================== */
+
+.facilities-page__selector {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.facilities-page__selector-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 65px;
+  padding: 15px 18px;
+  border: 1px solid rgba(244, 240, 233, 0.12);
+  border-radius: 0;
+  background: #26313d;
+  color: #f4f0e9;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.facilities-page__selector-item:hover {
+  background: #34414f;
+  border-color: rgba(244, 240, 233, 0.35);
+}
+
+.facilities-page__selector-item--active,
+.facilities-page__selector-item--active:hover {
+  background: #c69c8e;
+  border-color: #c69c8e;
+  color: #1d2530;
+}
+
+.facilities-page__selector-number {
+  opacity: 0.65;
+}
+
+.facilities-page__selector-name {
+  flex: 1;
+  font-family: "Bodoni Moda", serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.facilities-page__selector-item svg {
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+/* SHOWCASE FOOTER */
+
+.facilities-page__showcase-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 23px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(244, 240, 233, 0.17);
+  color: #a8adb0;
+}
+
+/* ANIMATION */
+
+@keyframes facilities-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+  .facilities-page__viewer {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .facilities-page__content {
+    padding: 25px;
+  }
+
+  .facilities-page__content-main h2 {
+    font-size: 49px;
+  }
+
+  .facilities-page__selector-item {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .facilities-page__selector-name {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .facilities-page__intro {
+    padding: 108px 0 30px;
+  }
+
+  .facilities-page__topline span:last-child {
+    display: none;
+  }
+
+  .facilities-page__heading {
+    display: block;
+    padding-top: 25px;
+  }
+
+  .facilities-page__heading h1 {
+    font-size: clamp(51px, 9vw, 74px);
+  }
+
+  .facilities-page__heading > p {
+    max-width: 360px;
+    margin-top: 17px;
+  }
+
+  .facilities-page__showcase {
+    padding: 22px 0;
+  }
+
+  .facilities-page__viewer {
+    display: block;
+  }
+
+  .facilities-page__visual {
+    min-height: 0;
+  }
+
+  .facilities-page__editorial-stage {
+    height: clamp(290px, 72vw, 430px);
+  }
+
+  .facilities-page__editorial-frame--main {
+    top: 12%;
+    left: 4%;
+    width: 79%;
+    height: 69%;
+  }
+
+  .facilities-page__editorial-frame--secondary {
+    top: 49%;
+    left: 57%;
+    width: 39%;
+    height: 35%;
+  }
+
+  .facilities-page__content {
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .facilities-page__content-main {
+    padding: 22px 0;
+  }
+
+  .facilities-page__content-main h2 {
+    font-size: clamp(43px, 8vw, 60px);
+  }
+
+  .facilities-page__selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facilities-page__selector-item {
+    min-height: 59px;
+  }
+}
+
+@media (max-width: 480px) {
+  .facilities-page__heading h1 {
+    font-size: 49px;
+  }
+
+  .facilities-page__stage-index {
+    top: 14px;
+    left: 15px;
+    font-size: 8px;
+  }
+
+  .facilities-page__stage-note {
+    bottom: 12px;
+    left: 15px;
+    font-size: 7px;
+  }
+
+  .facilities-page__editorial-frame--secondary {
+    border-width: 3px;
+  }
+
+  .facilities-page__frame-overlay {
+    padding: 10px;
+    font-size: 8px;
+  }
+
+  .facilities-page__editorial-frame--secondary
+  .facilities-page__frame-overlay {
+    padding: 7px;
+    font-size: 7px;
+  }
+
+  .facilities-page__content {
+    padding: 22px 18px;
+  }
+
+  .facilities-page__content-main h2 {
+    font-size: 43px;
+  }
+
+  .facilities-page__content-main h3 {
+    font-size: 27px;
+  }
+
+  .facilities-page__selector-item {
+    padding: 11px;
+  }
+
+  .facilities-page__selector-name {
+    font-size: 19px;
+  }
+
+  .facilities-page__showcase-bottom {
+    font-size: 8px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .facilities-page *,
+  .facilities-page *::before,
+  .facilities-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

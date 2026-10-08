@@ -1,0 +1,716 @@
+
+/* =========================================================
+   HALF LIGHT — EAT & DRINK
+   Smoothie-inspired interactive cuisine experience
+   ========================================================= */
+
+.hl-dining {
+  --dining-accent: #d5b49b;
+  --dining-deep: #ae7762;
+  --dining-soft: #e8d6c5;
+
+  position: relative;
+  overflow: hidden;
+  padding: 62px 0 70px;
+  background: #e8d6c5;
+  color: #1d2530;
+}
+
+.hl-dining__container {
+  position: relative;
+}
+
+.hl-dining__topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  color: #a47f72;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Main interactive canvas */
+
+.hl-dining__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  min-height: 635px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e8d6c5;
+}
+
+.hl-dining__wash {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  background: #e8d6c5;
+}
+
+.hl-dining__blob {
+  position: absolute;
+  z-index: -2;
+  width: 78%;
+  height: 115%;
+  top: -25%;
+  left: -22%;
+  background: #d5b49b;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Left: headline, description, cuisine selectors */
+
+.hl-dining__copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 76px 0 75px clamp(32px, 4.2vw, 70px);
+}
+
+.hl-dining__eyebrow {
+  margin: 0 0 27px;
+  color: #39404a;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hl-dining__copy h2 {
+  margin: 0;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(5rem, 8vw, 8.5rem);
+  font-weight: 500;
+  letter-spacing: -0.085em;
+  line-height: 0.91;
+}
+
+.hl-dining__copy h2 > span:first-child {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hl-dining__period {
+  color: #9c6559;
+}
+
+.hl-dining__intro {
+  max-width: 360px;
+  margin: 28px 0 0;
+  color: #42454b;
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.hl-dining__active-copy {
+  width: 100%;
+  max-width: 365px;
+  min-height: 175px;
+  margin-top: 25px;
+}
+
+.hl-dining__label {
+  margin: 0 0 6px;
+  color: #5f5350;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.hl-dining__active-copy h3 {
+  margin: 0 0 8px;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(2rem, 3.1vw, 3.3rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.hl-dining__description {
+  max-width: 345px;
+  margin: 0;
+  color: #42454b;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.hl-dining__detail {
+  margin: 12px 0 0;
+  color: #665b55;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Circular cuisine previews */
+
+.hl-dining__choices {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: clamp(8px, 1vw, 16px);
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.hl-dining__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: clamp(61px, 5.6vw, 78px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #43444a;
+  cursor: pointer;
+}
+
+.hl-dining__choice-image {
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 5.5vw, 76px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid rgba(29, 37, 48, 0.12);
+  border-radius: 50%;
+  background: rgba(244, 240, 233, 0.58);
+  box-shadow: 0 7px 15px rgba(29, 37, 48, 0.06);
+  transition:
+    border-color 0.3s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hl-dining__choice-image img {
+  display: block;
+  width: 120%;
+  height: 120%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.hl-dining__choice:hover .hl-dining__choice-image {
+  transform: translateY(-5px) rotate(-6deg);
+}
+
+.hl-dining__choice:hover .hl-dining__choice-image img {
+  transform: scale(1.09);
+}
+
+.hl-dining__choice--active .hl-dining__choice-image {
+  border-color: #1d2530;
+  transform: translateY(-7px);
+  box-shadow:
+    0 0 0 4px rgba(244, 240, 233, 0.6),
+    0 10px 18px rgba(29, 37, 48, 0.13);
+}
+
+.hl-dining__choice-name {
+  font-size: 0.59rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hl-dining__choice--active .hl-dining__choice-name {
+  font-weight: 800;
+}
+
+/* Right: moving food compositions */
+
+.hl-dining__visual {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  min-height: 590px;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+}
+
+.hl-dining__visual-ring {
+  position: absolute;
+  width: min(76%, 500px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(29, 37, 48, 0.15);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.hl-dining__main-food {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 112%;
+  max-width: 780px;
+  max-height: 91%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 20px rgba(41, 32, 29, 0.15));
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.hl-dining__orbit {
+  position: absolute;
+  z-index: 1;
+  width: 83%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hl-dining__orbit-dot {
+  position: absolute;
+  top: 4%;
+  right: 15%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e8d6c5;
+}
+
+.hl-dining__orbit-cross {
+  position: absolute;
+  bottom: 7%;
+  left: 13%;
+  color: #f4f0e9;
+  font-size: 32px;
+}
+
+.hl-dining__visual-caption {
+  position: absolute;
+  z-index: 4;
+  right: 35px;
+  bottom: 47px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  color: #42454b;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hl-dining__stage-bottom {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 26px;
+  border-top: 1px solid rgba(29, 37, 48, 0.12);
+  color: rgba(29, 37, 48, 0.66);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+/* Bottom editorial links */
+
+.hl-dining__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 19px 0 22px;
+  border-top: 1px solid rgba(29, 37, 48, 0.12);
+}
+
+.hl-dining__bottom p {
+  margin: 0;
+  color: #42454b;
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
+.hl-dining__links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.hl-dining__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #1d2530;
+  color: #1d2530;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: gap 0.25s ease;
+}
+
+.hl-dining__links a:hover {
+  gap: 16px;
+}
+
+.hl-dining button:focus-visible,
+.hl-dining a:focus-visible {
+  outline: 2px solid #1d2530;
+  outline-offset: 5px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .hl-dining__stage {
+    grid-template-columns: 49% 51%;
+    min-height: 600px;
+  }
+
+  .hl-dining__copy {
+    padding-left: 35px;
+  }
+
+  .hl-dining__copy h2 {
+    font-size: clamp(4.6rem, 8vw, 7rem);
+  }
+
+  .hl-dining__choices {
+    gap: 8px;
+  }
+
+  .hl-dining__choice,
+  .hl-dining__choice-image {
+    width: 60px;
+  }
+
+  .hl-dining__main-food {
+    width: 116%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .hl-dining {
+    padding: 50px 0 55px;
+  }
+
+  .hl-dining__topline {
+    margin-bottom: 15px;
+    font-size: 0.57rem;
+  }
+
+  .hl-dining__stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hl-dining__blob {
+    width: 115%;
+    height: 68%;
+    top: -12%;
+    left: -32%;
+  }
+
+  .hl-dining__copy {
+    padding: 45px 23px 0;
+  }
+
+  .hl-dining__eyebrow {
+    margin-bottom: 20px;
+    font-size: 0.55rem;
+  }
+
+  .hl-dining__copy h2 {
+    font-size: clamp(4.3rem, 15vw, 6.7rem);
+  }
+
+  .hl-dining__intro {
+    max-width: 310px;
+    margin-top: 20px;
+    font-size: 0.8rem;
+  }
+
+  .hl-dining__active-copy {
+    min-height: 145px;
+    margin-top: 21px;
+  }
+
+  .hl-dining__active-copy h3 {
+    font-size: 2.4rem;
+  }
+
+  .hl-dining__description {
+    font-size: 0.78rem;
+  }
+
+  .hl-dining__choices {
+    justify-content: space-between;
+    width: 100%;
+    max-width: 405px;
+    gap: 5px;
+    margin-top: 0;
+  }
+
+  .hl-dining__choice,
+  .hl-dining__choice-image {
+    width: clamp(48px, 13vw, 68px);
+  }
+
+  .hl-dining__choice-name {
+    font-size: 0.52rem;
+  }
+
+  .hl-dining__visual {
+    width: 100%;
+    min-height: 0;
+    height: clamp(310px, 87vw, 460px);
+    margin-top: 5px;
+  }
+
+  .hl-dining__main-food {
+    width: 105%;
+    max-height: 95%;
+  }
+
+  .hl-dining__visual-caption {
+    right: 18px;
+    bottom: 26px;
+    font-size: 0.51rem;
+  }
+
+  .hl-dining__stage-bottom {
+    position: relative;
+    padding: 13px 18px;
+    font-size: 0.48rem;
+  }
+
+.hl-dining__bottom {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 17px;
+}
+
+  .hl-dining__links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hl-dining__copy {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .hl-dining__choice,
+  .hl-dining__choice-image {
+    width: 47px;
+  }
+
+  .hl-dining__choice-name {
+    font-size: 0.47rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-dining *,
+  .hl-dining *::before,
+  .hl-dining *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   SECTION 04 — FULL-BLEED EDITORIAL INTEGRATION
+   ========================================================= */
+
+.hl-dining {
+  padding: 0;
+  background: #e8d6c5;
+}
+
+/* Allow the animated dining background to extend
+   across the entire viewport. */
+
+.hl-dining__container {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+}
+
+/* Keep metadata aligned with the site's content grid. */
+
+.hl-dining__topline {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  width: calc(100% - 64px);
+  margin: 0 auto;
+  padding: 30px 0 22px;
+}
+
+/* Remove the framed, card-like appearance. */
+
+.hl-dining__stage {
+  width: 100%;
+  min-height: 670px;
+  border: none;
+  border-radius: 0;
+}
+
+/* Keep the left content aligned with the other sections. */
+
+.hl-dining__copy {
+  padding-left: max(
+    32px,
+    calc((100vw - 1440px) / 2 + 32px)
+  );
+}
+
+/* The background is now part of the full-width section. */
+
+.hl-dining__wash {
+  inset: 0;
+}
+
+.hl-dining__blob {
+  width: 78%;
+  left: -22%;
+}
+
+/* Keep the footer and navigation aligned. */
+
+.hl-dining__bottom {
+  max-width: 1440px;
+  width: calc(100% - 64px);
+  margin: 0 auto;
+}
+
+.hl-dining__stage-bottom {
+  padding-left: max(
+    32px,
+    calc((100vw - 1440px) / 2 + 32px)
+  );
+
+  padding-right: max(
+    32px,
+    calc((100vw - 1440px) / 2 + 32px)
+  );
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .hl-dining__copy {
+    padding-left: 32px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .hl-dining__topline,
+  .hl-dining__bottom {
+    width: calc(100% - 36px);
+  }
+
+  .hl-dining__topline {
+    padding: 25px 0 18px;
+  }
+
+  .hl-dining__stage {
+    min-height: 0;
+  }
+
+  .hl-dining__copy {
+    padding: 45px 23px 0;
+  }
+
+  .hl-dining__stage-bottom {
+    padding: 13px 18px;
+  }
+
+.hl-dining__bottom {
+  padding: 18px 0 22px;
+}
+}
+
+
+/* =========================================================
+   DINING — INTEGRATED SECTION LABEL
+   ========================================================= */
+
+/* Keep the section label inside the stage,
+   without creating an additional grid row. */
+
+.hl-dining__stage {
+  position: relative;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* Only the content and visual occupy the grid. */
+
+.hl-dining__copy,
+.hl-dining__visual {
+  grid-row: 1;
+}
+
+/* The label floats above the content. */
+
+.hl-dining__topline {
+  position: absolute;
+  z-index: 6;
+
+  top: 26px;
+  left: max(
+    32px,
+    calc((100vw - 1440px) / 2 + 32px)
+  );
+
+  display: block;
+  width: auto;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  color: #39404a;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767px) {
+  .hl-dining__stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hl-dining__topline {
+    top: 17px;
+    left: 23px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hl-dining__copy {
+    padding-top: 65px;
+  }
+
+  .hl-dining__visual {
+    grid-row: auto;
+  }
+}

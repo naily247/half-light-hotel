@@ -1,14 +1,31 @@
+
+import "dotenv/config";
+
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+
 import connectDB from "./config/db.js";
 
-dotenv.config();
+import authRoutes from "./routes/authRoutes.js";
+import roomRoutes from "./routes/roomRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
+import diningReservationRoutes from "./routes/diningReservationRoutes.js";
+import menuRoutes from "./routes/menuRoutes.js";
+import eventSpaceRoutes from "./routes/eventSpaceRoutes.js";
+import eventInquiryRoutes from "./routes/eventInquiryRoutes.js";
 
 const app = express();
 
+// ---------------------------------------------------------
+// MIDDLEWARE
+// ---------------------------------------------------------
+
 app.use(cors());
 app.use(express.json());
+
+// ---------------------------------------------------------
+// HEALTH CHECK
+// ---------------------------------------------------------
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
@@ -16,6 +33,29 @@ app.get("/api/health", (req, res) => {
     message: "Half Light API is running",
   });
 });
+
+// ---------------------------------------------------------
+// API ROUTES
+// ---------------------------------------------------------
+
+// Authentication
+app.use("/api/auth", authRoutes);
+
+// Rooms and bookings
+app.use("/api/rooms", roomRoutes);
+app.use("/api/bookings", bookingRoutes);
+
+// Ember Dining
+app.use("/api/dining/reservations", diningReservationRoutes);
+app.use("/api/dining/menu", menuRoutes);
+
+// Events
+app.use("/api/events/spaces", eventSpaceRoutes);
+app.use("/api/events/inquiries", eventInquiryRoutes);
+
+// ---------------------------------------------------------
+// START SERVER
+// ---------------------------------------------------------
 
 const PORT = process.env.PORT || 5000;
 
