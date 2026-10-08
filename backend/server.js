@@ -13,6 +13,7 @@ import diningReservationRoutes from "./routes/diningReservationRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
 import eventSpaceRoutes from "./routes/eventSpaceRoutes.js";
 import eventInquiryRoutes from "./routes/eventInquiryRoutes.js";
+import contactInquiryRoutes from "./routes/contactInquiryRoutes.js";
 
 const app = express();
 
@@ -52,6 +53,9 @@ app.use("/api/dining/menu", menuRoutes);
 // Events
 app.use("/api/events/spaces", eventSpaceRoutes);
 app.use("/api/events/inquiries", eventInquiryRoutes);
+
+// Contact inquiries
+app.use("/api/contact", contactInquiryRoutes);
 
 // ---------------------------------------------------------
 // START SERVER
