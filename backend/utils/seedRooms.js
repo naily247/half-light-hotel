@@ -1,13 +1,27 @@
-import dotenv from "dotenv";
 import mongoose from "mongoose";
 
-import connectDB from "../config/db.js";
-import RoomType from "../models/RoomType.js";
+import env from "../config/env.js";
+
+import connectDB, {
+  disconnectDB,
+} from "../config/db.js";
+
 import Room from "../models/Room.js";
+import RoomType from "../models/RoomType.js";
+import Booking from "../models/Booking.js";
 
-dotenv.config();
+// ---------------------------------------------------------
+// COMMAND OPTIONS
+// ---------------------------------------------------------
 
-const standardAmenities = [
+const shouldApply =
+  process.argv.includes("--apply");
+
+// ---------------------------------------------------------
+// BASE ROOM AMENITIES
+// ---------------------------------------------------------
+
+const commonAmenities = [
   "WiFi",
   "Air Conditioning",
   "Smart TV",
@@ -22,184 +36,299 @@ const standardAmenities = [
   "Housekeeping",
 ];
 
-const roomTypes = [
+// ---------------------------------------------------------
+// INITIAL ACCOMMODATION INVENTORY
+// ---------------------------------------------------------
+
+const roomTypeDefinitions = [
   {
     name: "The Standard",
     slug: "the-standard",
+
     description:
       "A refined and comfortable room designed for a calm, contemporary stay at Half Light.",
+
     capacity: 2,
     bedType: "Queen",
     roomSize: 25,
-    amenities: standardAmenities,
     pricePerNight: 24000,
+
+    amenities: commonAmenities,
     images: [],
     featured: false,
     isActive: true,
+
+    inventory: [
+      "101", "102", "103", "104",
+      "105", "106", "107", "108",
+      "109", "110", "201", "202",
+    ],
   },
+
   {
     name: "The Corner",
     slug: "the-corner",
+
     description:
       "A spacious corner room with added privacy and a generous layout for a relaxed stay.",
+
     capacity: 2,
     bedType: "King",
     roomSize: 31,
-    amenities: standardAmenities,
     pricePerNight: 31500,
+
+    amenities: commonAmenities,
     images: [],
     featured: true,
     isActive: true,
+
+    inventory: [
+      "203", "204", "205", "206",
+      "207", "208", "209", "210",
+    ],
   },
+
   {
     name: "The Studio",
     slug: "the-studio",
+
     description:
       "A larger studio-style room with flexible sleeping space for couples, friends, or small families.",
+
     capacity: 3,
     bedType: "King + Sofa Bed",
     roomSize: 38,
-    amenities: standardAmenities,
     pricePerNight: 42000,
+
+    amenities: commonAmenities,
     images: [],
     featured: true,
     isActive: true,
+
+    inventory: [
+      "301", "302", "303",
+      "304", "305", "306",
+    ],
   },
+
   {
     name: "Half Light Suite",
     slug: "half-light-suite",
+
     description:
       "The hotel's most spacious accommodation, offering an elevated Half Light stay with additional living space.",
+
     capacity: 4,
     bedType: "King + Sofa Bed",
     roomSize: 52,
-    amenities: standardAmenities,
     pricePerNight: 58000,
+
+    amenities: commonAmenities,
     images: [],
     featured: true,
     isActive: true,
+
+    inventory: [
+      "307", "308",
+    ],
   },
 ];
 
-const createPhysicalRooms = (createdRoomTypes) => {
-  const roomTypeMap = {};
+// ---------------------------------------------------------
+// DATABASE INVENTORY STATUS
+// ---------------------------------------------------------
 
-  createdRoomTypes.forEach((roomType) => {
-    roomTypeMap[roomType.slug] = roomType._id;
-  });
+const getInventoryStatus = async (
+  session = null
+) => {
+  // Sequential operations are intentional for transactions.
+  const roomTypes = await RoomType
+    .countDocuments({})
+    .session(session);
 
-  /*
-   * Half Light has 28 physical rooms:
-   *
-   * Floor 1: 101 - 110
-   * Floor 2: 201 - 210
-   * Floor 3: 301 - 308
-   *
-   * Room type totals:
-   * The Standard     = 12
-   * The Corner       = 8
-   * The Studio       = 6
-   * Half Light Suite = 2
-   */
+  const rooms = await Room
+    .countDocuments({})
+    .session(session);
 
-  const roomMapping = [
-    // Floor 1
-    { roomNumber: "101", type: "the-standard", floor: 1 },
-    { roomNumber: "102", type: "the-standard", floor: 1 },
-    { roomNumber: "103", type: "the-standard", floor: 1 },
-    { roomNumber: "104", type: "the-standard", floor: 1 },
-    { roomNumber: "105", type: "the-standard", floor: 1 },
-    { roomNumber: "106", type: "the-standard", floor: 1 },
-    { roomNumber: "107", type: "the-corner", floor: 1 },
-    { roomNumber: "108", type: "the-corner", floor: 1 },
-    { roomNumber: "109", type: "the-corner", floor: 1 },
-    { roomNumber: "110", type: "the-corner", floor: 1 },
+  const bookings = await Booking
+    .countDocuments({})
+    .session(session);
 
-    // Floor 2
-    { roomNumber: "201", type: "the-standard", floor: 2 },
-    { roomNumber: "202", type: "the-standard", floor: 2 },
-    { roomNumber: "203", type: "the-standard", floor: 2 },
-    { roomNumber: "204", type: "the-standard", floor: 2 },
-    { roomNumber: "205", type: "the-corner", floor: 2 },
-    { roomNumber: "206", type: "the-corner", floor: 2 },
-    { roomNumber: "207", type: "the-studio", floor: 2 },
-    { roomNumber: "208", type: "the-studio", floor: 2 },
-    { roomNumber: "209", type: "the-studio", floor: 2 },
-    { roomNumber: "210", type: "the-studio", floor: 2 },
-
-    // Floor 3
-    { roomNumber: "301", type: "the-standard", floor: 3 },
-    { roomNumber: "302", type: "the-standard", floor: 3 },
-    { roomNumber: "303", type: "the-corner", floor: 3 },
-    { roomNumber: "304", type: "the-corner", floor: 3 },
-    { roomNumber: "305", type: "the-studio", floor: 3 },
-    { roomNumber: "306", type: "the-studio", floor: 3 },
-    { roomNumber: "307", type: "half-light-suite", floor: 3 },
-    { roomNumber: "308", type: "half-light-suite", floor: 3 },
-  ];
-
-  return roomMapping.map((room) => ({
-    roomNumber: room.roomNumber,
-    roomType: roomTypeMap[room.type],
-    floor: room.floor,
-    status: "Available",
-    notes: "",
-  }));
+  return {
+    roomTypes,
+    rooms,
+    bookings,
+  };
 };
 
+const isInventoryEmpty = (status) => {
+  return (
+    status.roomTypes === 0 &&
+    status.rooms === 0 &&
+    status.bookings === 0
+  );
+};
+
+// ---------------------------------------------------------
+// SAFE INITIAL INVENTORY SEEDING
+// ---------------------------------------------------------
+
 const seedRooms = async () => {
+  let session = null;
+
   try {
+    if (env.IS_PRODUCTION) {
+      throw new Error(
+        "Room seeding is disabled in production"
+      );
+    }
+
     await connectDB();
 
-    console.log("Connected to MongoDB.");
-    console.log("Starting Half Light room seed...");
+    const existingInventory =
+      await getInventoryStatus();
 
-    /*
-     * Clear the temporary/testing room inventory first.
-     *
-     * Rooms are deleted before RoomTypes because Room documents
-     * reference RoomType documents.
-     */
-    await Room.deleteMany({});
-    await RoomType.deleteMany({});
+    console.log(
+      "\nHALF LIGHT — ROOM INVENTORY SEED"
+    );
 
-    console.log("Existing room inventory cleared.");
+    console.log(
+      `Mode: ${shouldApply ? "APPLY" : "PREVIEW"}`
+    );
 
-    const createdRoomTypes = await RoomType.insertMany(roomTypes);
+    console.table([
+      {
+        collection: "Room types",
+        records: existingInventory.roomTypes,
+      },
+      {
+        collection: "Rooms",
+        records: existingInventory.rooms,
+      },
+      {
+        collection: "Bookings",
+        records: existingInventory.bookings,
+      },
+    ]);
 
-    console.log(`${createdRoomTypes.length} room types created.`);
-
-    const physicalRooms = createPhysicalRooms(createdRoomTypes);
-
-    const createdRooms = await Room.insertMany(physicalRooms);
-
-    console.log(`${createdRooms.length} physical rooms created.`);
-
-    const roomCounts = physicalRooms.reduce((counts, room) => {
-      const roomType = createdRoomTypes.find(
-        (type) => type._id.toString() === room.roomType.toString()
+    // Never delete or overwrite existing inventory.
+    if (!isInventoryEmpty(existingInventory)) {
+      console.log(
+        "Existing inventory or booking records detected."
       );
 
-      if (roomType) {
-        counts[roomType.name] = (counts[roomType.name] || 0) + 1;
+      console.log(
+        "Seeding skipped to protect database relationships."
+      );
+
+      console.log(
+        "No database changes were made."
+      );
+
+      return;
+    }
+
+    const plannedRoomCount =
+      roomTypeDefinitions.reduce(
+        (total, type) =>
+          total + type.inventory.length,
+        0
+      );
+
+    console.log(
+      `Planned room types: ${roomTypeDefinitions.length}`
+    );
+
+    console.log(
+      `Planned rooms: ${plannedRoomCount}`
+    );
+
+    if (!shouldApply) {
+      console.log(
+        "Preview only. No database changes were made."
+      );
+
+      return;
+    }
+
+    // Ensure model initialization and indexes are ready.
+    await RoomType.init();
+    await Room.init();
+
+    session = await mongoose.startSession();
+
+    await session.withTransaction(async () => {
+      const currentInventory =
+        await getInventoryStatus(session);
+
+      if (!isInventoryEmpty(currentInventory)) {
+        throw new Error(
+          "Inventory changed before seeding could begin"
+        );
       }
 
-      return counts;
-    }, {});
+      for (const definition of roomTypeDefinitions) {
+        const {
+          inventory,
+          ...roomTypeData
+        } = definition;
 
-    console.log("\nRoom inventory summary:");
+        const [roomType] =
+          await RoomType.create(
+            [roomTypeData],
+            { session }
+          );
 
-    Object.entries(roomCounts).forEach(([name, count]) => {
-      console.log(`${name}: ${count}`);
+        const rooms = inventory.map(
+          (roomNumber) => ({
+            roomNumber,
+            roomType: roomType._id,
+
+            floor: Math.floor(
+              Number(roomNumber) / 100
+            ),
+
+            status: "Available",
+            notes: "",
+          })
+        );
+
+        await Room.insertMany(
+          rooms,
+          { session }
+        );
+      }
     });
 
-    console.log(`Total physical rooms: ${createdRooms.length}`);
-    console.log("\nHalf Light room seed completed successfully.");
+    console.log(
+      "Room inventory created successfully."
+    );
+
+    console.log(
+      `${roomTypeDefinitions.length} room types and ${plannedRoomCount} rooms created.`
+    );
   } catch (error) {
-    console.error(`Room seed failed: ${error.message}`);
+    console.error(
+      "[Room Seed] Operation failed:",
+      error.name
+    );
+
     process.exitCode = 1;
   } finally {
-    await mongoose.connection.close();
+    if (session) {
+      await session.endSession();
+    }
+
+    try {
+      await disconnectDB();
+    } catch (error) {
+      console.error(
+        "[Room Seed] Database cleanup failed:",
+        error.name
+      );
+
+      process.exitCode = 1;
+    }
   }
 };
 
