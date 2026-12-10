@@ -6,40 +6,60 @@ import {
   getBookingById,
   assignRoomAndConfirmBooking,
   updateBookingStatus,
+  updateBookingNotes,
+  getBookingSummary,
 } from "../controllers/bookingController.js";
 
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  protect,
+} from "../middleware/authMiddleware.js";
+
+import {
+  requireAdmin,
+} from "../middleware/authorizeMiddleware.js";
 
 const router = express.Router();
 
-// ---------------------------------------------------------
-// PUBLIC ROUTES
-// ---------------------------------------------------------
+// Public booking submission
+router.post(
+  "/",
+  createBooking
+);
 
-router.post("/", createBooking);
+// All subsequent routes require an admin.
+router.use(
+  protect,
+  requireAdmin
+);
 
-// ---------------------------------------------------------
-// ADMIN ROUTES
-// ---------------------------------------------------------
+router.get(
+  "/",
+  getBookings
+);
 
-router.get("/", protect, getBookings);
+router.get(
+  "/summary",
+  getBookingSummary
+);
+
+router.get(
+  "/:id",
+  getBookingById
+);
 
 router.put(
   "/:id/confirm",
-  protect,
   assignRoomAndConfirmBooking
 );
 
 router.put(
   "/:id/status",
-  protect,
   updateBookingStatus
 );
 
-router.get(
-  "/:id",
-  protect,
-  getBookingById
+router.patch(
+  "/:id/notes",
+  updateBookingNotes
 );
 
 export default router;

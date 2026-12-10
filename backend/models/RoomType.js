@@ -1,44 +1,52 @@
 import mongoose from "mongoose";
 
+import {
+  isValidAmount,
+} from "../utils/validation.js";
+
 const roomTypeSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, "Room type name is required"],
-      trim: true,
+      required: true,
       unique: true,
+      trim: true,
+      maxlength: 100,
     },
 
     slug: {
       type: String,
-      required: [true, "Room type slug is required"],
+      required: true,
+      unique: true,
       trim: true,
       lowercase: true,
-      unique: true,
+      match: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
     },
 
     description: {
       type: String,
-      required: [true, "Room description is required"],
+      required: true,
       trim: true,
+      maxlength: 5000,
     },
 
     capacity: {
       type: Number,
-      required: [true, "Room capacity is required"],
-      min: [1, "Room capacity must be at least 1"],
+      required: true,
+      min: 1,
+      validate: Number.isSafeInteger,
     },
 
     bedType: {
       type: String,
-      required: [true, "Bed type is required"],
+      required: true,
       trim: true,
     },
 
     roomSize: {
       type: Number,
-      required: [true, "Room size is required"],
-      min: [1, "Room size must be greater than 0"],
+      required: true,
+      min: 1,
     },
 
     amenities: {
@@ -48,8 +56,18 @@ const roomTypeSchema = new mongoose.Schema(
 
     pricePerNight: {
       type: Number,
-      required: [true, "Price per night is required"],
-      min: [0, "Price per night cannot be negative"],
+      required: true,
+      min: 0,
+      validate: {
+        validator: (value) => isValidAmount(value),
+        message: "Invalid nightly room price",
+      },
+    },
+
+    currency: {
+      type: String,
+      enum: ["LKR"],
+      default: "LKR",
     },
 
     images: {
@@ -66,12 +84,46 @@ const roomTypeSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+
+    displayOrder: {
+      type: Number,
+      min: 0,
+      default: 0,
+      validate: Number.isSafeInteger,
+    },
+
+    view: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    hasBalcony: {
+      type: Boolean,
+      default: false,
+    },
+
+    inventoryVersion: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
   },
   {
     timestamps: true,
+    optimisticConcurrency: true,
   }
 );
 
-const RoomType = mongoose.model("RoomType", roomTypeSchema);
+roomTypeSchema.index({
+  isActive: 1,
+  displayOrder: 1,
+  pricePerNight: 1,
+});
+
+const RoomType = mongoose.model(
+  "RoomType",
+  roomTypeSchema
+);
 
 export default RoomType;

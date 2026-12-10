@@ -1,33 +1,97 @@
 import Booking from "../models/Booking.js";
+import Counter from "../models/Counter.js";
 
-const generateBookingReference = async () => {
-  const currentYear = new Date().getFullYear();
+import {
+  getHotelDate,
+} from "./hotelDateTime.js";
 
-  const prefix = `HL-${currentYear}-`;
+const generateBookingReference = async (
+  session = null
+) => {
+  const year = getHotelDate().slice(
+    0,
+    4
+  );
 
-  const latestBooking = await Booking.findOne({
-    bookingReference: {
-      $regex: `^${prefix}`,
-    },
-  })
-    .sort({ bookingReference: -1 })
-    .select("bookingReference");
+  const prefix = `HL-${year}-`;
 
-  let nextNumber = 1;
+  const existingReferences =
+    await Booking.find({
+      bookingReference: {
+        $regex: `^${prefix}\\d+$`,
+      },
+    })
+      .select("bookingReference")
+      .session(session)
+      .lean();
 
-  if (latestBooking) {
-    const lastNumber = Number(
-      latestBooking.bookingReference.split("-")[2]
+  const highestExistingNumber =
+    existingReferences.reduce(
+      (highest, booking) => {
+        const value = Number(
+          booking.bookingReference
+            .split("-")
+            .at(-1)
+        );
+
+        if (
+          !Number.isSafeInteger(value) ||
+          value < 0
+        ) {
+          return highest;
+        }
+
+        return Math.max(
+          highest,
+          value
+        );
+      },
+      0
     );
 
-    if (!Number.isNaN(lastNumber)) {
-      nextNumber = lastNumber + 1;
-    }
-  }
+  const counterId =
+    `booking-${year}`;
 
-  const paddedNumber = String(nextNumber).padStart(4, "0");
+  const counter =
+    await Counter.findOneAndUpdate(
+      {
+        _id: counterId,
+      },
 
-  return `${prefix}${paddedNumber}`;
+      [
+        {
+          $set: {
+            sequence: {
+              $add: [
+                {
+                  $max: [
+                    {
+                      $ifNull: [
+                        "$sequence",
+                        0,
+                      ],
+                    },
+                    highestExistingNumber,
+                  ],
+                },
+                1,
+              ],
+            },
+          },
+        },
+      ],
+
+      {
+        returnDocument: "after",
+        upsert: true,
+        session,
+        updatePipeline: true,
+      }
+    );
+
+  return `${prefix}${String(
+    counter.sequence
+  ).padStart(4, "0")}`;
 };
 
 export default generateBookingReference;
