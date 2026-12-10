@@ -1,42 +1,88 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
+import { isValidEmail } from "../utils/validation.js";
+
+export const ADMIN_ROLES = [
+  "admin",
+];
+
 const adminSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, "Admin name is required"],
+      required: [true, "Administrator name is required"],
       trim: true,
+      maxlength: 100,
     },
 
     email: {
       type: String,
-      required: [true, "Admin email is required"],
+      required: [true, "Email address is required"],
       unique: true,
-      trim: true,
       lowercase: true,
+      trim: true,
+      maxlength: 254,
+      validate: {
+        validator: isValidEmail,
+        message: "Invalid email address",
+      },
     },
 
     password: {
       type: String,
       required: [true, "Password is required"],
-      minlength: [6, "Password must be at least 6 characters"],
+      minlength: 6,
       select: false,
     },
 
     role: {
       type: String,
-      enum: ["admin"],
+      enum: ADMIN_ROLES,
       default: "admin",
+      required: true,
+    },
+
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+
+    tokenVersion: {
+      type: Number,
+      default: 0,
+      min: 0,
+      select: false,
+    },
+
+    lastLoginAt: {
+      type: Date,
+      default: null,
+    },
+
+    passwordChangedAt: {
+      type: Date,
+      default: null,
     },
   },
   {
     timestamps: true,
+    optimisticConcurrency: true,
+
+    toJSON: {
+      transform: (document, result) => {
+        delete result.password;
+        delete result.tokenVersion;
+        delete result.__v;
+
+        return result;
+      },
+    },
   }
 );
 
 // ---------------------------------------------------------
-// HASH PASSWORD BEFORE SAVING
+// PASSWORD HASHING
 // ---------------------------------------------------------
 
 adminSchema.pre("save", async function () {
@@ -44,21 +90,36 @@ adminSchema.pre("save", async function () {
     return;
   }
 
-  const salt = await bcrypt.genSalt(10);
+  if (Buffer.byteLength(this.password, "utf8") > 72) {
+    throw new Error(
+      "Password must not exceed 72 UTF-8 bytes"
+    );
+  }
+
+  const salt = await bcrypt.genSalt(12);
 
   this.password = await bcrypt.hash(
     this.password,
     salt
   );
+
+  this.passwordChangedAt = new Date();
 });
 
 // ---------------------------------------------------------
-// COMPARE LOGIN PASSWORD WITH HASHED PASSWORD
+// PASSWORD COMPARISON
 // ---------------------------------------------------------
 
 adminSchema.methods.matchPassword = async function (
   enteredPassword
 ) {
+  if (
+    typeof enteredPassword !== "string" ||
+    typeof this.password !== "string"
+  ) {
+    return false;
+  }
+
   return bcrypt.compare(
     enteredPassword,
     this.password

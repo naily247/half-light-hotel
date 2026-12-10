@@ -1,79 +1,119 @@
-import jwt from "jsonwebtoken";
-
 import Admin from "../models/Admin.js";
 
-// @desc    Protect admin-only routes
-const protect = async (req, res, next) => {
-  try {
-    let token;
+import ApiError from "../utils/ApiError.js";
 
-    // -----------------------------------------------------
-    // READ BEARER TOKEN
-    // -----------------------------------------------------
+import {
+  isValidObjectId,
+} from "../utils/validation.js";
 
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer ")
-    ) {
-      token = req.headers.authorization.split(" ")[1];
-    }
+import {
+  verifyAccessToken,
+} from "../utils/generateToken.js";
 
-    if (!token) {
-      return res.status(401).json({
-        success: false,
-        message: "Not authorized. No token provided.",
-      });
-    }
+// ---------------------------------------------------------
+// AUTHENTICATION MIDDLEWARE
+// ---------------------------------------------------------
 
-    // -----------------------------------------------------
-    // VERIFY TOKEN
-    // -----------------------------------------------------
+export const protect = async (req, res, next) => {
+  const authorization = req.get("authorization");
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
+  if (typeof authorization !== "string") {
+    return next(
+      ApiError.unauthorized(
+        "Not authorized. No token provided."
+      )
     );
+  }
 
-    // -----------------------------------------------------
-    // FIND ADMIN
-    // -----------------------------------------------------
+  const match = authorization.match(
+    /^Bearer\s+([^\s]+)$/i
+  );
 
-    const admin = await Admin.findById(decoded.id);
+  if (!match) {
+    return next(
+      ApiError.unauthorized(
+        "Invalid authorization header"
+      )
+    );
+  }
+
+  const token = match[1];
+
+  let decoded;
+
+  try {
+    decoded = verifyAccessToken(token);
+  } catch (error) {
+    if (
+      error.name === "TokenExpiredError" ||
+      error.name === "JsonWebTokenError" ||
+      error.name === "NotBeforeError"
+    ) {
+      return next(error);
+    }
+
+    return next(error);
+  }
+
+  if (
+    !decoded ||
+    typeof decoded !== "object" ||
+    decoded.type !== "access" ||
+    typeof decoded.id !== "string" ||
+    !isValidObjectId(decoded.id) ||
+    !Number.isSafeInteger(decoded.tokenVersion) ||
+    decoded.tokenVersion < 0
+  ) {
+    return next(
+      ApiError.unauthorized(
+        "Invalid access token"
+      )
+    );
+  }
+
+  try {
+    const admin = await Admin.findById(
+      decoded.id
+    ).select("+tokenVersion");
 
     if (!admin) {
-      return res.status(401).json({
-        success: false,
-        message: "Not authorized. Admin not found.",
-      });
+      return next(
+        ApiError.unauthorized(
+          "Administrator account not found"
+        )
+      );
     }
 
-    // -----------------------------------------------------
-    // ATTACH ADMIN TO REQUEST
-    // -----------------------------------------------------
+    if (admin.isActive === false) {
+      return next(
+        ApiError.forbidden(
+          "This administrator account is inactive"
+        )
+      );
+    }
+
+    if (
+      decoded.tokenVersion !==
+      (admin.tokenVersion ?? 0)
+    ) {
+      return next(
+        ApiError.unauthorized(
+          "Your session has expired. Please log in again."
+        )
+      );
+    }
 
     req.admin = admin;
 
-    next();
+    req.auth = {
+      adminId: String(admin._id),
+      tokenVersion: decoded.tokenVersion,
+    };
+
+    return next();
   } catch (error) {
-    if (error.name === "TokenExpiredError") {
-      return res.status(401).json({
-        success: false,
-        message: "Not authorized. Token has expired.",
-      });
-    }
-
-    if (error.name === "JsonWebTokenError") {
-      return res.status(401).json({
-        success: false,
-        message: "Not authorized. Invalid token.",
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    return next(error);
   }
 };
 
-export { protect };
+export default protect;

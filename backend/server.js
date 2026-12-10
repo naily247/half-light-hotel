@@ -1,74 +1,230 @@
+import env from "./config/env.js";
 
-import "dotenv/config";
+import createApp from "./app.js";
 
-import express from "express";
-import cors from "cors";
-
-import connectDB from "./config/db.js";
-
-import authRoutes from "./routes/authRoutes.js";
-import roomRoutes from "./routes/roomRoutes.js";
-import bookingRoutes from "./routes/bookingRoutes.js";
-import diningReservationRoutes from "./routes/diningReservationRoutes.js";
-import menuRoutes from "./routes/menuRoutes.js";
-import eventSpaceRoutes from "./routes/eventSpaceRoutes.js";
-import eventInquiryRoutes from "./routes/eventInquiryRoutes.js";
-import contactInquiryRoutes from "./routes/contactInquiryRoutes.js";
-
-const app = express();
+import connectDB, {
+  disconnectDB,
+} from "./config/db.js";
 
 // ---------------------------------------------------------
-// MIDDLEWARE
+// SERVER LIFECYCLE STATE
 // ---------------------------------------------------------
 
-app.use(cors());
-app.use(express.json());
+const SHUTDOWN_TIMEOUT_MS = 15000;
+
+const startupController = new AbortController();
+
+let server = null;
+let startupPromise = null;
+let isShuttingDown = false;
 
 // ---------------------------------------------------------
-// HEALTH CHECK
+// CLOSE HTTP SERVER
 // ---------------------------------------------------------
 
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Half Light API is running",
+const closeHTTPServer = async () => {
+  if (!server || !server.listening) {
+    return;
+  }
+
+  await new Promise((resolve, reject) => {
+    server.close((error) => {
+      if (error) {
+        return reject(error);
+      }
+
+      return resolve();
+    });
   });
+
+  console.log("[Shutdown] HTTP server closed.");
+};
+
+// ---------------------------------------------------------
+// GRACEFUL SHUTDOWN
+// ---------------------------------------------------------
+
+const shutdown = async (
+  reason,
+  exitCode = 0
+) => {
+  if (isShuttingDown) {
+    return;
+  }
+
+  isShuttingDown = true;
+
+  console.log("");
+  console.log("----------------------------------------");
+  console.log("HALF LIGHT — SERVER SHUTDOWN");
+  console.log("----------------------------------------");
+  console.log(`[Shutdown] Reason: ${reason}`);
+
+  startupController.abort();
+
+  const forceShutdownTimer = setTimeout(() => {
+    console.error(
+      "[Shutdown] Graceful shutdown deadline exceeded."
+    );
+
+    server?.closeAllConnections();
+
+    process.exit(1);
+  }, SHUTDOWN_TIMEOUT_MS);
+
+  forceShutdownTimer.unref();
+
+  let finalExitCode = exitCode;
+
+  try {
+    // Allow an interrupted startup attempt to settle.
+    if (startupPromise) {
+      await startupPromise.catch(() => {});
+    }
+
+    // Stop accepting requests and drain active connections.
+    await closeHTTPServer();
+
+  } catch (error) {
+    finalExitCode = 1;
+
+    console.error(
+      "[Shutdown] HTTP server closure failed:",
+      error.name
+    );
+  }
+
+  try {
+    // Close database connections after HTTP requests finish.
+    await disconnectDB();
+
+  } catch (error) {
+    finalExitCode = 1;
+
+    console.error(
+      "[Shutdown] Database disconnection failed:",
+      error.name
+    );
+  }
+
+  clearTimeout(forceShutdownTimer);
+
+  console.log(
+    "[Shutdown] Cleanup completed."
+  );
+
+  console.log("----------------------------------------");
+
+  process.exit(finalExitCode);
+};
+
+// ---------------------------------------------------------
+// HTTP SERVER STARTUP
+// ---------------------------------------------------------
+
+const startServer = async () => {
+  await connectDB({
+    signal: startupController.signal,
+  });
+
+  if (isShuttingDown) {
+    return;
+  }
+
+  const app = createApp();
+
+  await new Promise((resolve, reject) => {
+    server = app.listen(env.PORT);
+
+    const onListening = () => {
+      server.off("error", onStartupError);
+      resolve();
+    };
+
+    const onStartupError = (error) => {
+      server.off("listening", onListening);
+      reject(error);
+    };
+
+    server.once("listening", onListening);
+    server.once("error", onStartupError);
+  });
+
+  server.on("error", (error) => {
+    console.error(
+      "[Server] HTTP server error:",
+      error.code || error.name
+    );
+
+    void shutdown("HTTP_SERVER_ERROR", 1);
+  });
+
+  if (isShuttingDown) {
+    return;
+  }
+
+  console.log("----------------------------------------");
+  console.log("HALF LIGHT — BACKEND API");
+  console.log("----------------------------------------");
+
+  console.log(`Environment: ${env.NODE_ENV}`);
+  console.log(`Port: ${env.PORT}`);
+  console.log(`Timezone: ${env.HOTEL_TIMEZONE}`);
+  console.log(`Currency: ${env.HOTEL_CURRENCY}`);
+
+  console.log(
+    `API: http://localhost:${env.PORT}/api`
+  );
+
+  console.log(
+    `Health: http://localhost:${env.PORT}/api/health`
+  );
+
+  console.log(
+    `Readiness: http://localhost:${env.PORT}/api/ready`
+  );
+
+  console.log("----------------------------------------");
+};
+
+// ---------------------------------------------------------
+// PROCESS SIGNAL HANDLING
+// ---------------------------------------------------------
+
+process.once("SIGINT", () => {
+  void shutdown("SIGINT");
+});
+
+process.once("SIGTERM", () => {
+  void shutdown("SIGTERM");
 });
 
 // ---------------------------------------------------------
-// API ROUTES
+// START APPLICATION
 // ---------------------------------------------------------
 
-// Authentication
-app.use("/api/auth", authRoutes);
+startupPromise = startServer();
 
-// Rooms and bookings
-app.use("/api/rooms", roomRoutes);
-app.use("/api/bookings", bookingRoutes);
+startupPromise.catch((error) => {
+  if (isShuttingDown) {
+    return;
+  }
 
-// Ember Dining
-app.use("/api/dining/reservations", diningReservationRoutes);
-app.use("/api/dining/menu", menuRoutes);
+  if (error.code === "EADDRINUSE") {
+    console.error(
+      `[Server] Port ${env.PORT} is already in use.`
+    );
 
-// Events
-app.use("/api/events/spaces", eventSpaceRoutes);
-app.use("/api/events/inquiries", eventInquiryRoutes);
+  } else if (error.code === "EACCES") {
+    console.error(
+      `[Server] Permission denied for port ${env.PORT}.`
+    );
 
-// Contact inquiries
-app.use("/api/contact", contactInquiryRoutes);
+  } else {
+    console.error(
+      "[Server] Unable to start the Half Light API."
+    );
+  }
 
-// ---------------------------------------------------------
-// START SERVER
-// ---------------------------------------------------------
-
-const PORT = process.env.PORT || 5000;
-
-const startServer = async () => {
-  await connectDB();
-
-  app.listen(PORT, () => {
-    console.log(`Half Light API running on port ${PORT}`);
-  });
-};
-
-startServer();
+  void shutdown("STARTUP_FAILURE", 1);
+});

@@ -1,62 +1,42 @@
+import {
+  parseCalendarDate,
+  getHotelTodayUTC,
+  addCalendarMonths,
+  differenceInCalendarDays,
+} from "./hotelDateTime.js";
+
+// ---------------------------------------------------------
+// ACCOMMODATION BOOKING POLICIES
+// ---------------------------------------------------------
+
 const MAX_STAY_NIGHTS = 14;
 const MAX_ADVANCE_MONTHS = 12;
 
-const parseDateOnly = (value) => {
-  if (
-    typeof value !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(value)
-  ) {
-    return null;
-  }
+// ---------------------------------------------------------
+// STAY DATE VALIDATION
+// ---------------------------------------------------------
 
-  const [year, month, day] = value.split("-").map(Number);
+const validateStayDates = (
+  checkIn,
+  checkOut,
+  now = new Date()
+) => {
+  const checkInDate = parseCalendarDate(checkIn);
+  const checkOutDate = parseCalendarDate(checkOut);
 
-  const date = new Date(Date.UTC(year, month - 1, day));
-
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== month - 1 ||
-    date.getUTCDate() !== day
-  ) {
-    return null;
-  }
-
-  return date;
-};
-
-const getTodayUTC = () => {
-  const now = new Date();
-
-  return new Date(
-    Date.UTC(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate()
-    )
-  );
-};
-
-const addMonthsUTC = (date, months) => {
-  const result = new Date(date);
-
-  result.setUTCMonth(result.getUTCMonth() + months);
-
-  return result;
-};
-
-const validateStayDates = (checkIn, checkOut) => {
-  const checkInDate = parseDateOnly(checkIn);
-  const checkOutDate = parseDateOnly(checkOut);
-
+  // Validate calendar date formats.
   if (!checkInDate || !checkOutDate) {
     return {
       valid: false,
-      message: "Check-in and check-out must use YYYY-MM-DD format",
+      message:
+        "Check-in and check-out must use YYYY-MM-DD format",
     };
   }
 
-  const today = getTodayUTC();
+  // Use the hotel's Sri Lankan calendar date.
+  const today = getHotelTodayUTC(now);
 
+  // Prevent bookings in the past.
   if (checkInDate < today) {
     return {
       valid: false,
@@ -64,18 +44,20 @@ const validateStayDates = (checkIn, checkOut) => {
     };
   }
 
+  // Check-out must occur after check-in.
   if (checkOutDate <= checkInDate) {
     return {
       valid: false,
-      message: "Check-out date must be after check-in date",
+      message:
+        "Check-out date must be after check-in date",
     };
   }
 
-  const millisecondsPerDay = 1000 * 60 * 60 * 24;
-
-  const totalNights =
-    (checkOutDate.getTime() - checkInDate.getTime()) /
-    millisecondsPerDay;
+  // Calculate the number of accommodation nights.
+  const totalNights = differenceInCalendarDays(
+    checkInDate,
+    checkOutDate
+  );
 
   if (totalNights < 1) {
     return {
@@ -84,14 +66,17 @@ const validateStayDates = (checkIn, checkOut) => {
     };
   }
 
+  // Enforce the maximum stay duration.
   if (totalNights > MAX_STAY_NIGHTS) {
     return {
       valid: false,
-      message: `A stay cannot exceed ${MAX_STAY_NIGHTS} nights`,
+      message:
+        `A stay cannot exceed ${MAX_STAY_NIGHTS} nights`,
     };
   }
 
-  const maximumAdvanceDate = addMonthsUTC(
+  // Calculate the advance booking boundary.
+  const maximumAdvanceDate = addCalendarMonths(
     today,
     MAX_ADVANCE_MONTHS
   );
@@ -100,10 +85,11 @@ const validateStayDates = (checkIn, checkOut) => {
     return {
       valid: false,
       message:
-        "Bookings can only be made up to 12 months in advance",
+        `Bookings can only be made up to ${MAX_ADVANCE_MONTHS} months in advance`,
     };
   }
 
+  // Preserve the existing successful response structure.
   return {
     valid: true,
     checkInDate,

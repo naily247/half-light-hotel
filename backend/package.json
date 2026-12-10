@@ -2,12 +2,14 @@
   "name": "backend",
   "version": "1.0.0",
   "main": "server.js",
-  "scripts": {
-    "dev": "nodemon server.js",
-    "start": "node server.js",
-    "seed:rooms": "node utils/seedRooms.js",
-    "seed:admin": "node utils/seedAdmin.js"
-  },
+"scripts": {
+  "dev": "node --watch --watch-preserve-output server.js",
+  "start": "node server.js",
+  "test": "node --test tests/*.test.js",
+  "test:watch": "node --test --watch tests/*.test.js",
+  "seed:rooms": "node utils/seedRooms.js",
+  "seed:admin": "node utils/seedAdmin.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -18,10 +20,9 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.5",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.10.3"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
   }
 }
