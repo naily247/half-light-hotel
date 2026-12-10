@@ -1,21 +1,472 @@
-:root {
-  --color-midnight: #1d2530;
-  --color-pearl: #f4f0e9;
-  --color-peach-stone: #c69c8e;
-  --color-shell: #d9c3b9;
-  --color-silver: #a8adb0;
-  --color-graphite: #29292b;
-  --color-white: #ffffff;
+/* =========================================================
+   HALF LIGHT — V2.0
+   COMPLETE COASTAL DESIGN SYSTEM
 
-  --font-display: "Bodoni Moda", Georgia, serif;
-  --font-body: "Manrope", Arial, sans-serif;
+   Daylight × Afterglow × Lunar Metallic
+   ========================================================= */
+
+:root {
+  /* =======================================================
+     01 — CORAL TIDE EDITORIAL
+     ======================================================= */
+
+  --hl-deep-ocean: #102f33;
+  --hl-muted-teal: #416b6d;
+  --hl-burnt-coral: #ad5147;
+  --hl-dusty-coral: #cb8875;
+  --hl-shell-beige: #e3cec0;
+  --hl-warm-pearl: #f7f2e9;
+
+  /* =======================================================
+     02 — AFTERGLOW
+     ======================================================= */
+
+  --hl-midnight-tide: #10282e;
+  --hl-evening-teal: #245358;
+  --hl-deep-ember: #873d37;
+  --hl-terracotta: #bd6951;
+  --hl-golden-sand: #dcc3ad;
+  --hl-ivory: #faf4e8;
+
+  /* =======================================================
+     03 — LUNAR METALLIC
+     ======================================================= */
+
+  --hl-celadon: #a9cdbe;
+  --hl-champagne-gold: #e5c28a;
+  --hl-antique-gold: #a6783e;
+  --hl-lunar-copper: #b8734e;
+  --hl-luminous-pearl: #fff1d6;
+
+  /* =======================================================
+     04 — SUPPORTING NEUTRALS
+     ======================================================= */
+
+  --hl-white: #ffffff;
+  --hl-ink: #182d2e;
+  --hl-muted-ink: #506563;
+  --hl-soft-neutral: #eee7dd;
+  --hl-stone: #b6afa4;
+  --hl-border: #d5cec3;
+
+  /* =======================================================
+     05 — SEMANTIC SURFACES
+     ======================================================= */
+
+  --surface-page: var(--hl-warm-pearl);
+  --surface-light: var(--hl-ivory);
+  --surface-white: var(--hl-white);
+  --surface-secondary: var(--hl-shell-beige);
+  --surface-muted: var(--hl-soft-neutral);
+
+  --surface-dark: var(--hl-deep-ocean);
+  --surface-coastal: var(--hl-evening-teal);
+  --surface-evening: var(--hl-midnight-tide);
+  --surface-dining: var(--hl-deep-ember);
+
+  /* =======================================================
+     06 — SEMANTIC TEXT
+     ======================================================= */
+
+  --text-primary: var(--hl-deep-ocean);
+  --text-secondary: var(--hl-muted-ink);
+  --text-heading: var(--hl-deep-ocean);
+
+  --text-inverse: var(--hl-warm-pearl);
+  --text-inverse-muted: var(--hl-shell-beige);
+
+  --text-accent: var(--hl-deep-ember);
+  --text-accent-light: var(--hl-dusty-coral);
+
+  --text-signature: var(--hl-celadon);
+  --text-metallic: var(--hl-champagne-gold);
+
+  /* =======================================================
+     07 — INTERACTIVE COLOURS
+     ======================================================= */
+
+  --action-primary: var(--hl-deep-ocean);
+  --action-primary-hover: var(--hl-evening-teal);
+  --action-primary-text: var(--hl-warm-pearl);
+
+  --action-reservation: var(--hl-deep-ember);
+  --action-reservation-hover: var(--hl-burnt-coral);
+  --action-reservation-text: var(--hl-white);
+
+  --action-inverse: var(--hl-warm-pearl);
+  --action-inverse-hover: var(--hl-shell-beige);
+  --action-inverse-text: var(--hl-deep-ocean);
+
+  --action-disabled: #dedad2;
+  --action-disabled-text: #666963;
+
+  /* =======================================================
+     08 — BORDERS AND FOCUS
+     ======================================================= */
+
+  --border-default: var(--hl-border);
+  --border-strong: var(--hl-muted-teal);
+
+  --border-subtle: rgba(16, 47, 51, 0.12);
+  --border-dark: rgba(247, 242, 233, 0.18);
+  --border-dark-strong: rgba(247, 242, 233, 0.38);
+
+  --focus-color: var(--hl-deep-ember);
+  --focus-color-dark: var(--hl-celadon);
+
+  --focus-ring:
+    0 0 0 2px var(--hl-warm-pearl),
+    0 0 0 4px var(--hl-deep-ember);
+
+  /* =======================================================
+     09 — FUNCTIONAL STATUS COLOURS
+     ======================================================= */
+
+  --status-success: #286449;
+  --status-success-surface: #e4f1e8;
+
+  --status-warning: #8c5c18;
+  --status-warning-surface: #faf0da;
+
+  --status-error: #a33333;
+  --status-error-surface: #fae7e4;
+
+  --status-info: #315f78;
+  --status-info-surface: #e5eef4;
+
+  /* =======================================================
+     10 — TYPOGRAPHY
+     ======================================================= */
+
+  --font-display:
+    "Begies",
+    "Bodoni Moda",
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  --font-editorial:
+    "Begies",
+    "Bodoni Moda",
+    Georgia,
+    serif;
+
+  --font-body:
+    "Pogonia",
+    "Manrope",
+    Arial,
+    sans-serif;
+
+  --font-ui: var(--font-body);
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --type-hero: clamp(3rem, 7.2vw, 7rem);
+  --type-page-title: clamp(2.5rem, 5.5vw, 5rem);
+  --type-section-title: clamp(2rem, 4.2vw, 4rem);
+  --type-content-title: clamp(1.5rem, 2.6vw, 2.25rem);
+
+  --type-body-lg: 1.125rem;
+  --type-body: 1rem;
+  --type-body-sm: 0.875rem;
+
+  --type-label: 0.8125rem;
+  --type-caption: 0.75rem;
+
+  --leading-display: 1.04;
+  --leading-heading: 1.15;
+  --leading-body: 1.7;
+  --leading-compact: 1.4;
+
+  --tracking-display: -0.025em;
+  --tracking-label: 0.12em;
+
+  /* =======================================================
+     11 — SPACING SYSTEM
+     ======================================================= */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+  --space-32: 128px;
+
+  --section-space-lg: clamp(72px, 8vw, 128px);
+  --section-space-md: clamp(56px, 6vw, 96px);
+  --section-space-sm: clamp(40px, 4.5vw, 64px);
+
+  /* =======================================================
+     12 — LAYOUT
+     ======================================================= */
 
   --container-max: 1440px;
+  --container-wide: 1600px;
+  --container-narrow: 920px;
 
-  --section-space-lg: 120px;
-  --section-space-md: 88px;
-  --section-space-sm: 64px;
+  --page-gutter: clamp(18px, 4vw, 64px);
 
-  --transition-fast: 180ms ease;
-  --transition-base: 300ms ease;
+  --header-height: 96px;
+  --header-height-mobile: 76px;
+
+  --control-height: 48px;
+  --control-height-lg: 54px;
+
+  /* =======================================================
+     13 — COMPONENT GEOMETRY
+     ======================================================= */
+
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --shadow-sm:
+    0 3px 12px rgba(16, 47, 51, 0.06);
+
+  --shadow-md:
+    0 12px 30px rgba(16, 47, 51, 0.12);
+
+  --shadow-overlay:
+    0 20px 60px rgba(16, 40, 46, 0.18);
+
+  /* =======================================================
+     14 — MOTION
+     ======================================================= */
+
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 500ms;
+  --duration-editorial: 800ms;
+
+  --transition-fast:
+    var(--duration-fast) var(--ease-standard);
+
+  --transition-base:
+    var(--duration-base) var(--ease-standard);
+
+  --transition-slow:
+    var(--duration-slow) var(--ease-enter);
+
+  --theme-transition-duration: 650ms;
+
+  --theme-transition:
+    var(--theme-transition-duration)
+    var(--ease-standard);
+
+  /* =======================================================
+     15 — LAYERING
+     ======================================================= */
+
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-header: 1000;
+  --z-navigation: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+
+  /* =======================================================
+     16 — LEGACY COMPATIBILITY
+
+     Retain until every existing component is migrated.
+     ======================================================= */
+
+  --color-midnight: var(--hl-deep-ocean);
+  --color-pearl: var(--hl-warm-pearl);
+  --color-peach-stone: var(--hl-dusty-coral);
+  --color-shell: var(--hl-shell-beige);
+  --color-silver: var(--hl-stone);
+  --color-graphite: var(--hl-ink);
+  --color-white: var(--hl-white);
+}
+
+/* =========================================================
+   17 — DAYLIGHT THEME
+   ========================================================= */
+
+:root,
+:root[data-theme="daylight"] {
+  color-scheme: light;
+
+  --theme-page: #f7f2e9;
+  --theme-surface: #faf4e8;
+  --theme-surface-raised: #ffffff;
+  --theme-surface-secondary: #e3cec0;
+  --theme-surface-muted: #eee7dd;
+
+  --theme-heading: #102f33;
+  --theme-text: #182d2e;
+  --theme-text-muted: #506563;
+
+  --theme-accent: #873d37;
+  --theme-accent-secondary: #416b6d;
+
+  --theme-border: #d5cec3;
+  --theme-border-subtle: rgba(16, 47, 51, 0.12);
+
+  --theme-header: #102f33;
+  --theme-header-text: #f7f2e9;
+
+  --theme-menu: #f7f2e9;
+  --theme-menu-text: #102f33;
+  --theme-menu-muted: #506563;
+  --theme-menu-accent: #873d37;
+  --theme-menu-border: rgba(16, 47, 51, 0.14);
+
+  --theme-button: #102f33;
+  --theme-button-text: #f7f2e9;
+  --theme-button-hover: #245358;
+
+  --theme-reserve: #a9cdbe;
+  --theme-reserve-text: #102f33;
+
+  --theme-hero-text: #faf4e8;
+  --theme-hero-accent: #fff1d6;
+  --theme-hero-muted: #f7f2e9;
+
+  --theme-booking-surface: #f7f2e9;
+  --theme-booking-header: #102f33;
+  --theme-booking-header-text: #faf4e8;
+  --theme-booking-input: #faf8f3;
+  --theme-booking-text: #102f33;
+  --theme-booking-muted: #506563;
+  --theme-booking-border: #d5cec3;
+
+  --theme-footer: #102f33;
+  --theme-footer-text: #f7f2e9;
+
+  --theme-focus: #873d37;
+
+  --theme-shadow:
+    0 16px 48px rgba(16, 47, 51, 0.12);
+
+  --theme-switch-track: #e3cec0;
+  --theme-switch-thumb: #f7f2e9;
+  --theme-switch-sun: #a6783e;
+  --theme-switch-moon: #416b6d;
+}
+
+/* =========================================================
+   18 — AFTERGLOW THEME
+   ========================================================= */
+
+:root[data-theme="afterglow"] {
+  color-scheme: dark;
+
+  --theme-page: #10282e;
+  --theme-surface: #16343a;
+  --theme-surface-raised: #1c3d42;
+  --theme-surface-secondary: #245358;
+  --theme-surface-muted: #19373b;
+
+  --theme-heading: #faf4e8;
+  --theme-text: #f7f2e9;
+  --theme-text-muted: #dcc3ad;
+
+  --theme-accent: #e5c28a;
+  --theme-accent-secondary: #a9cdbe;
+
+  --theme-border: rgba(220, 195, 173, 0.3);
+  --theme-border-subtle: rgba(220, 195, 173, 0.15);
+
+  --theme-header: #10282e;
+  --theme-header-text: #faf4e8;
+
+  --theme-menu: #16343a;
+  --theme-menu-text: #faf4e8;
+  --theme-menu-muted: #dcc3ad;
+  --theme-menu-accent: #e5c28a;
+  --theme-menu-border: rgba(220, 195, 173, 0.18);
+
+  --theme-button: #a9cdbe;
+  --theme-button-text: #10282e;
+  --theme-button-hover: #e5c28a;
+
+  --theme-reserve: #e5c28a;
+  --theme-reserve-text: #10282e;
+
+  --theme-hero-text: #faf4e8;
+  --theme-hero-accent: #e5c28a;
+  --theme-hero-muted: #f7f2e9;
+
+  --theme-booking-surface: #16343a;
+  --theme-booking-header: #10282e;
+  --theme-booking-header-text: #faf4e8;
+  --theme-booking-input: #1c3d42;
+  --theme-booking-text: #faf4e8;
+  --theme-booking-muted: #dcc3ad;
+  --theme-booking-border: rgba(220, 195, 173, 0.3);
+
+  --theme-footer: #0d2228;
+  --theme-footer-text: #faf4e8;
+
+  --theme-focus: #e5c28a;
+
+  --theme-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.28);
+
+  --theme-switch-track: #245358;
+  --theme-switch-thumb: #10282e;
+  --theme-switch-sun: #dcc3ad;
+  --theme-switch-moon: #e5c28a;
+}
+
+/* =========================================================
+   19 — RESPONSIVE TOKENS
+   ========================================================= */
+
+@media (max-width: 1099px) {
+  :root {
+    --header-height: var(--header-height-mobile);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: 18px;
+
+    --type-hero: clamp(2.75rem, 10vw, 3.5rem);
+    --type-page-title: clamp(2.375rem, 8vw, 3rem);
+    --type-section-title: clamp(1.875rem, 6vw, 2.5rem);
+
+    --type-body-lg: 1rem;
+
+    --section-space-lg: 72px;
+    --section-space-md: 56px;
+    --section-space-sm: 40px;
+
+    --header-height: var(--header-height-mobile);
+  }
+}
+
+/* =========================================================
+   20 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-editorial: 0ms;
+
+    --theme-transition-duration: 0ms;
+  }
 }

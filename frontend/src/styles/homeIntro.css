@@ -1,0 +1,661 @@
+/* =========================================================
+   HALF LIGHT V2.0
+   SECTION 02 — THE HALF LIGHT WAY
+
+   Horizontal brand composition
+   Daylight × Afterglow
+   ========================================================= */
+
+.home-intro {
+  --intro-accent: var(--hl-deep-ember);
+  --intro-line: rgba(16, 47, 51, 0.16);
+  --intro-line-strong: rgba(16, 47, 51, 0.3);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding:
+    clamp(76px, 7vw, 110px)
+    0
+    clamp(48px, 5vw, 76px);
+
+  background: var(--theme-page);
+  color: var(--theme-heading);
+
+  scroll-margin-top: var(--header-height);
+
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+:root[data-theme="afterglow"] .home-intro {
+  --intro-accent: var(--hl-champagne-gold);
+  --intro-line: rgba(220, 195, 173, 0.2);
+  --intro-line-strong: rgba(220, 195, 173, 0.35);
+}
+
+.home-intro__inner {
+  position: relative;
+}
+
+
+/* =========================================================
+   01 — EDITORIAL MASTHEAD
+   ========================================================= */
+
+.home-intro__masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: clamp(38px, 4vw, 60px);
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid var(--intro-line);
+
+  transition:
+    border-color var(--theme-transition);
+}
+
+.home-intro__eyebrow,
+.home-intro__location {
+  display: block;
+
+  margin: 0;
+
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+.home-intro__eyebrow {
+  color: var(--intro-accent);
+}
+
+.home-intro__location {
+  color: var(--theme-text-muted);
+
+  font-weight: 400;
+  text-align: right;
+}
+
+
+/* =========================================================
+   02 — MAIN COMPOSITION
+   ========================================================= */
+
+.home-intro__composition {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.25fr);
+
+  align-items: center;
+
+  gap: clamp(40px, 5vw, 85px);
+}
+
+.home-intro__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 0;
+}
+
+
+/* =========================================================
+   03 — BRAND NARRATIVE
+   ========================================================= */
+
+.home-intro__statement {
+  width: 100%;
+  max-width: 550px;
+
+  margin: 0;
+  padding: 4px 0 4px 25px;
+
+  border-left: 1px solid var(--intro-line-strong);
+
+  transition:
+    border-color var(--theme-transition);
+}
+
+.home-intro__number {
+  display: block;
+
+  margin-bottom: 22px;
+
+  color: var(--intro-accent);
+
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+.home-intro__statement p {
+  max-width: none;
+
+  margin: 0 0 22px;
+
+  color: var(--theme-text-muted);
+
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.28vw, 1.2rem);
+  font-weight: 400;
+
+  line-height: 1.85;
+
+  transition:
+    color var(--theme-transition);
+}
+
+.home-intro__statement p:last-of-type {
+  margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   04 — STORY CTA
+   ========================================================= */
+
+.home-intro__link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: fit-content;
+  min-height: 52px;
+
+  gap: 30px;
+
+  padding: 0 22px;
+
+  border: 1px solid var(--intro-line-strong);
+  border-radius: 14px;
+
+  background: transparent;
+  color: var(--theme-heading);
+
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+
+  text-decoration: none;
+  text-transform: none;
+
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.home-intro__link::after {
+  display: none;
+}
+
+.home-intro__link svg {
+  flex-shrink: 0;
+
+  color: var(--intro-accent);
+
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.home-intro__link:hover {
+  background: var(--theme-reserve);
+  color: var(--theme-reserve-text);
+
+  border-color: var(--theme-reserve);
+
+  transform: translateY(-2px);
+}
+
+.home-intro__link:hover svg {
+  color: var(--theme-reserve-text);
+
+  transform: translateX(4px);
+}
+
+.home-intro__link:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 5px;
+}
+
+
+/* =========================================================
+   05 — COMPLETE BRAND COMPOSITION
+   ========================================================= */
+
+.home-intro__brand-column {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  align-self: stretch;
+
+  width: 100%;
+  min-width: 0;
+
+  container-type: inline-size;
+}
+
+.home-intro__brand {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 18px 0;
+}
+
+
+/* =========================================================
+   06 — HORIZONTAL BRAND HEADLINE
+   ========================================================= */
+
+.home-intro__heading {
+  position: relative;
+
+  width: 100%;
+
+  margin: 0 0 12px;
+
+  text-align: center;
+}
+
+.home-intro__title {
+  width: 100%;
+
+  margin: 0;
+
+  color: var(--theme-heading);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 3.6rem);
+  font-size: clamp(1.8rem, 7.2cqw, 3.6rem);
+  font-weight: 400;
+
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--theme-transition);
+}
+
+.home-intro__title .home-intro__title-soft {
+  display: inline;
+
+  margin: 0;
+
+  color: var(--intro-accent);
+
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+
+  transition:
+    color var(--theme-transition);
+}
+
+
+/* =========================================================
+   07 — HORIZONTAL BRAND IMAGE
+   ========================================================= */
+
+.home-intro__brand-lockup {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.home-intro__brand-image {
+  display: block;
+
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+
+  margin-inline: auto;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  filter:
+    drop-shadow(
+      0 8px 18px rgba(16, 47, 51, 0.07)
+    );
+
+  transition:
+    filter var(--theme-transition);
+}
+
+:root[data-theme="afterglow"]
+.home-intro__brand-image {
+  filter:
+    drop-shadow(
+      0 10px 24px rgba(0, 0, 0, 0.15)
+    );
+}
+
+
+/* =========================================================
+   08 — SIGNATURE TAGLINE
+   ========================================================= */
+
+.home-intro__brand-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+
+  margin-top: -4px;
+
+  text-align: center;
+}
+
+.home-intro__brand-rule {
+  display: block;
+
+  width: 52px;
+  height: 1px;
+
+  margin-bottom: 20px;
+
+  background: var(--intro-accent);
+
+  opacity: 0.65;
+
+  transition:
+    background-color var(--theme-transition);
+}
+
+.home-intro__brand-caption p {
+  margin: 0;
+
+  color: var(--theme-heading);
+
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.05vw, 2rem);
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  transition:
+    color var(--theme-transition);
+}
+
+.home-intro__brand-caption em {
+  color: var(--intro-accent);
+
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+
+  transition:
+    color var(--theme-transition);
+}
+
+
+/* =========================================================
+   09 — EDITORIAL SECTION CLOSURE
+   ========================================================= */
+
+.home-intro__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-top: clamp(44px, 5vw, 72px);
+  padding-top: 20px;
+
+  border-top: 1px solid var(--intro-line);
+
+  color: var(--theme-text-muted);
+
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+
+  transition:
+    color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+
+/* =========================================================
+   10 — TABLET
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .home-intro {
+    padding-top: 76px;
+  }
+
+  .home-intro__composition {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+
+    gap: 28px;
+  }
+
+  .home-intro__statement {
+    padding-left: 18px;
+  }
+
+  .home-intro__statement p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .home-intro__number {
+    font-size: 0.72rem;
+  }
+
+  .home-intro__title {
+    font-size: clamp(1.4rem, 7.2cqw, 2.6rem);
+  }
+
+  .home-intro__brand-caption p {
+    font-size: 1.35rem;
+  }
+}
+
+
+/* =========================================================
+   11 — MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .home-intro {
+    padding: 58px 0 42px;
+  }
+
+  .home-intro__masthead {
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 34px;
+    padding-bottom: 18px;
+  }
+
+  .home-intro__eyebrow,
+  .home-intro__location {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .home-intro__composition {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 34px;
+  }
+
+  /* Brand identity appears first on mobile */
+
+  .home-intro__brand-column {
+    grid-row: 1;
+  }
+
+  .home-intro__brand {
+    padding: 8px 0 14px;
+  }
+
+  .home-intro__heading {
+    margin-bottom: 8px;
+  }
+
+  .home-intro__title {
+    font-size: clamp(1.8rem, 7cqw, 3rem);
+
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .home-intro__brand-image {
+    max-width: 560px;
+  }
+
+  .home-intro__brand-caption {
+    margin-top: 0;
+  }
+
+  .home-intro__brand-rule {
+    width: 40px;
+
+    margin-bottom: 14px;
+  }
+
+  .home-intro__brand-caption p {
+    font-size: 1.3rem;
+  }
+
+  .home-intro__statement {
+    max-width: 550px;
+
+    padding-left: 18px;
+  }
+
+  .home-intro__number {
+    margin-bottom: 16px;
+
+    font-size: 0.72rem;
+  }
+
+  .home-intro__statement p {
+    margin-bottom: 18px;
+
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .home-intro__link {
+    min-height: 48px;
+
+    gap: 20px;
+
+    padding-inline: 18px;
+
+    font-size: 0.85rem;
+  }
+
+  .home-intro__footer {
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-top: 36px;
+    padding-top: 17px;
+
+    font-size: 0.59rem;
+    letter-spacing: 0.09em;
+  }
+
+  .home-intro__footer > span:last-child {
+    text-align: right;
+  }
+}
+
+
+/* =========================================================
+   12 — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+  .home-intro__title {
+    font-size: 1.7rem;
+  }
+
+  .home-intro__location {
+    max-width: 105px;
+  }
+
+  .home-intro__brand-caption p {
+    font-size: 1.15rem;
+  }
+}
+
+
+/* =========================================================
+   13 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-intro,
+  .home-intro *,
+  .home-intro *::before,
+  .home-intro *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

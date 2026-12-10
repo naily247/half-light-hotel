@@ -1,0 +1,809 @@
+
+/* =========================================================
+   HALF LIGHT V2
+
+   OFFERS & ESCAPES
+
+   Editorial brand composition
+   Coastal hospitality identity
+   ========================================================= */
+
+
+/* =========================================================
+   01 — GLOBAL THEME FOUNDATION
+   ========================================================= */
+
+.hl-offers {
+  --offers-ink:
+    var(--theme-text, #102f33);
+
+  --offers-accent:
+    #873d37;
+
+  --offers-muted:
+    color-mix(
+      in srgb,
+      var(--offers-ink) 74%,
+      transparent
+    );
+
+  --offers-line:
+    color-mix(
+      in srgb,
+      var(--offers-ink) 19%,
+      transparent
+    );
+
+  --offers-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+
+  width: 100%;
+
+  padding: 52px 0 34px;
+
+  background:
+    var(--theme-page, #f7f2e9);
+
+  color:
+    var(--offers-ink);
+
+  font-family:
+    var(--font-body);
+
+  scroll-margin-top:
+    var(--header-height, 88px);
+
+  transition:
+    background-color 650ms ease,
+    color 650ms ease;
+}
+
+
+/* =========================================================
+   02 — AFTERGLOW THEME
+   ========================================================= */
+
+[data-theme="dark"] .hl-offers,
+[data-theme="afterglow"] .hl-offers,
+[data-theme="night"] .hl-offers,
+.dark .hl-offers,
+.afterglow .hl-offers {
+  --offers-ink:
+    #faf4e8;
+
+  --offers-accent:
+    #e5c28a;
+}
+
+
+/* =========================================================
+   03 — SECTION CONTAINER
+   ========================================================= */
+
+.hl-offers__container {
+  position: relative;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   04 — SECTION TOPLINE
+   ========================================================= */
+
+.hl-offers__topline {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding-bottom: 19px;
+
+  border-bottom:
+    1px solid var(--offers-line);
+
+  font-family:
+    var(--font-ui, var(--font-body));
+
+  font-size: 0.65rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.15em;
+
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+.hl-offers__eyebrow {
+  color:
+    var(--offers-accent);
+}
+
+.hl-offers__topline-note {
+  color:
+    var(--offers-muted);
+
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   05 — EDITORIAL COMPOSITION
+
+   Brand artwork on the left.
+   Editorial information on the right.
+   ========================================================= */
+
+.hl-offers__composition {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.05fr);
+
+  align-items: center;
+
+  gap:
+    clamp(35px, 6vw, 100px);
+
+  padding: 32px 0 28px;
+
+  border-bottom:
+    1px solid var(--offers-line);
+}
+
+
+/* =========================================================
+   06 — BRAND ARTWORK
+
+   No photographic background.
+   No additional decorative container.
+   ========================================================= */
+
+.hl-offers__artwork {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-width: 0;
+}
+
+.hl-offers__artwork-stage {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  height:
+    clamp(320px, 34vw, 445px);
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   07 — TRANSPARENT BRAND IMAGE
+   ========================================================= */
+
+.hl-offers__brand-image {
+  position: relative;
+
+  display: block;
+
+  width: auto;
+
+  height: 100%;
+
+  max-width: 100%;
+
+  object-fit: contain;
+
+  object-position: center;
+
+  transform-origin:
+    50% 65%;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  filter:
+    drop-shadow(
+      0 14px 13px
+      rgba(5, 20, 22, 0.15)
+    );
+}
+
+[data-theme="dark"] .hl-offers__brand-image,
+[data-theme="afterglow"] .hl-offers__brand-image,
+[data-theme="night"] .hl-offers__brand-image,
+.dark .hl-offers__brand-image,
+.afterglow .hl-offers__brand-image {
+  filter:
+    drop-shadow(
+      0 14px 14px
+      rgba(0, 0, 0, 0.28)
+    );
+}
+
+
+/* =========================================================
+   08 — ARTWORK CAPTION
+   ========================================================= */
+
+.hl-offers__artwork-caption {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  width: 100%;
+
+  margin-top: 15px;
+
+  color:
+    var(--offers-muted);
+
+  font-family:
+    var(--font-ui, var(--font-body));
+
+  font-size: 0.58rem;
+
+  font-weight: 400;
+
+  letter-spacing: 0.15em;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+  text-transform: uppercase;
+}
+
+.hl-offers__caption-line {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 24px;
+
+  height: 1px;
+
+  background:
+    var(--offers-accent);
+
+  opacity: 0.55;
+}
+
+
+/* =========================================================
+   09 — EDITORIAL CONTENT
+   ========================================================= */
+
+.hl-offers__content {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  width: 100%;
+
+  max-width: 590px;
+
+  min-width: 0;
+
+  padding: 10px 0;
+}
+
+.hl-offers__content-label {
+  display: block;
+
+  margin-bottom: 22px;
+
+  color:
+    var(--offers-accent);
+
+  font-family:
+    var(--font-ui, var(--font-body));
+
+  font-size: 0.65rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.17em;
+
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   10 — MAIN HEADING
+   ========================================================= */
+
+.hl-offers__content h2 {
+  margin: 0;
+
+  color:
+    var(--offers-ink);
+
+  font-family:
+    var(--font-display);
+
+  font-size:
+    clamp(3.6rem, 5.5vw, 6.2rem);
+
+  font-weight: 400;
+
+  letter-spacing: -0.045em;
+
+  line-height: 0.99;
+}
+
+.hl-offers__content h2 em {
+  display: inline-block;
+
+  margin-top: 8px;
+
+  color:
+    var(--offers-accent);
+
+  font-weight: 400;
+
+  font-style: italic;
+}
+
+
+/* =========================================================
+   11 — DESCRIPTION
+   ========================================================= */
+
+.hl-offers__description {
+  max-width: 480px;
+
+  margin: 26px 0 0;
+
+  color:
+    var(--offers-ink);
+
+  font-size:
+    clamp(0.9rem, 1.1vw, 1.06rem);
+
+  font-weight: 400;
+
+  line-height: 1.85;
+}
+
+.hl-offers__secondary-copy {
+  max-width: 460px;
+
+  margin: 12px 0 0;
+
+  color:
+    var(--offers-muted);
+
+  font-size:
+    clamp(0.8rem, 0.95vw, 0.92rem);
+
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   12 — PRIMARY ACTION
+   ========================================================= */
+
+.hl-offers__action {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+
+  min-height: 49px;
+
+  margin-top: 25px;
+
+  padding: 12px 18px;
+
+  border:
+    1px solid var(--offers-line);
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  color:
+    var(--offers-ink);
+
+  font-family:
+    var(--font-body);
+
+  font-size: 0.81rem;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+.hl-offers__action svg {
+  flex-shrink: 0;
+
+  color:
+    var(--offers-accent);
+
+  transition:
+    color 300ms ease,
+    transform 350ms var(--offers-ease);
+}
+
+.hl-offers__action:hover {
+  background:
+    var(--offers-accent);
+
+  border-color:
+    var(--offers-accent);
+
+  color:
+    var(--theme-page, #f7f2e9);
+}
+
+.hl-offers__action:hover svg {
+  color: inherit;
+
+  transform:
+    translate(3px, -3px);
+}
+
+.hl-offers__action:focus-visible {
+  outline:
+    2px solid var(--offers-accent);
+
+  outline-offset: 5px;
+}
+
+
+/* =========================================================
+   13 — GEOGRAPHICAL IDENTITY
+   ========================================================= */
+
+.hl-offers__location {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 24px;
+
+  color:
+    var(--offers-muted);
+
+  font-family:
+    var(--font-ui, var(--font-body));
+
+  font-size: 0.6rem;
+
+  font-weight: 400;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1.6;
+
+  text-transform: uppercase;
+}
+
+.hl-offers__location-dot {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    var(--offers-accent);
+}
+
+
+/* =========================================================
+   14 — COMPACT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media
+  (min-width: 1001px)
+  and (max-height: 850px) {
+
+  .hl-offers {
+    padding: 38px 0 25px;
+  }
+
+  .hl-offers__composition {
+    gap:
+      clamp(35px, 5.5vw, 85px);
+
+    padding: 24px 0 22px;
+  }
+
+  .hl-offers__artwork-stage {
+    height:
+      clamp(310px, 29vw, 370px);
+  }
+
+  .hl-offers__content-label {
+    margin-bottom: 17px;
+  }
+
+  .hl-offers__content h2 {
+    font-size:
+      clamp(3.4rem, 5.2vw, 5.3rem);
+  }
+
+  .hl-offers__description {
+    margin-top: 20px;
+  }
+
+  .hl-offers__secondary-copy {
+    margin-top: 9px;
+  }
+
+  .hl-offers__action {
+    margin-top: 20px;
+  }
+
+  .hl-offers__location {
+    margin-top: 19px;
+  }
+
+}
+
+
+/* =========================================================
+   15 — TABLET / SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .hl-offers {
+    padding: 44px 0 28px;
+  }
+
+  .hl-offers__composition {
+    gap: 30px;
+
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+
+    padding: 28px 0 24px;
+  }
+
+  .hl-offers__artwork-stage {
+    height:
+      clamp(270px, 38vw, 390px);
+  }
+
+  .hl-offers__content h2 {
+    font-size:
+      clamp(3rem, 6vw, 4.7rem);
+  }
+
+  .hl-offers__content-label {
+    font-size: 0.6rem;
+  }
+
+  .hl-offers__description {
+    margin-top: 21px;
+
+    font-size: 0.9rem;
+  }
+
+  .hl-offers__secondary-copy {
+    font-size: 0.8rem;
+  }
+
+  .hl-offers__action {
+    gap: 17px;
+
+    font-size: 0.74rem;
+  }
+
+}
+
+
+/* =========================================================
+   16 — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .hl-offers {
+    padding: 40px 0 24px;
+  }
+
+  .hl-offers__topline {
+    gap: 12px;
+
+    padding-bottom: 16px;
+
+    font-size: 0.56rem;
+
+    letter-spacing: 0.11em;
+  }
+
+  .hl-offers__topline-note {
+    font-size: 0.51rem;
+
+    text-align: right;
+  }
+
+  .hl-offers__composition {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 24px;
+
+    padding: 24px 0 29px;
+  }
+
+  .hl-offers__artwork-stage {
+    height:
+      clamp(260px, 76vw, 365px);
+  }
+
+  .hl-offers__artwork-caption {
+    margin-top: 9px;
+
+    font-size: 0.52rem;
+  }
+
+  .hl-offers__content {
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 0;
+
+    text-align: center;
+  }
+
+  .hl-offers__content-label {
+    margin-bottom: 16px;
+
+    font-size: 0.58rem;
+  }
+
+  .hl-offers__content h2 {
+    font-size:
+      clamp(3.25rem, 11vw, 5rem);
+
+    line-height: 1.02;
+  }
+
+  .hl-offers__content h2 em {
+    margin-top: 4px;
+  }
+
+  .hl-offers__description {
+    max-width: 430px;
+
+    margin-top: 20px;
+
+    font-size: 0.9rem;
+
+    line-height: 1.8;
+  }
+
+  .hl-offers__secondary-copy {
+    max-width: 400px;
+
+    margin-top: 10px;
+
+    font-size: 0.8rem;
+
+    line-height: 1.75;
+  }
+
+  .hl-offers__action {
+    justify-content: space-between;
+
+    gap: 26px;
+
+    min-height: 46px;
+
+    margin-top: 22px;
+
+    padding: 12px 17px;
+
+    font-size: 0.77rem;
+  }
+
+  .hl-offers__location {
+    justify-content: center;
+
+    margin-top: 19px;
+
+    font-size: 0.54rem;
+
+    letter-spacing: 0.1em;
+  }
+
+}
+
+
+/* =========================================================
+   17 — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+  .hl-offers__topline {
+    font-size: 0.52rem;
+  }
+
+  .hl-offers__topline-note {
+    font-size: 0.47rem;
+  }
+
+  .hl-offers__content h2 {
+    font-size: 3.15rem;
+  }
+
+  .hl-offers__artwork-stage {
+    height: 265px;
+  }
+
+}
+
+
+/* =========================================================
+   18 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hl-offers *,
+  .hl-offers *::before,
+  .hl-offers *::after {
+    transition-duration:
+      0.01ms !important;
+
+    animation-duration:
+      0.01ms !important;
+  }
+
+}
