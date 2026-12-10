@@ -25,3 +25,17 @@ yarn-error.log*
 
 # VS Code
 .vscode/
+
+# Local typography assets — pending commercial licensing
+/frontend/public/fonts/
+
+# Local ZIP archives
+*.zip
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS system files
+.DS_Store

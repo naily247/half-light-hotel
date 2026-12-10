@@ -1,131 +1,1400 @@
+/* =========================================================
+   HALF LIGHT — NAVIGATION SYSTEM
+   Coral Tide Editorial × Afterglow
+   ========================================================= */
+
+/* =========================================================
+   01 — HEADER
+   ========================================================= */
+
 .site-navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+
   width: 100%;
-  color: var(--color-pearl);
+
+  color: var(--hl-warm-pearl);
+  font-family: var(--font-ui);
+
   transition:
     background-color var(--transition-base),
-    color var(--transition-base),
     border-color var(--transition-base);
 }
 
-.site-navbar__inner {
-  min-height: 92px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 32px;
+.site-navbar--transparent {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 40, 46, 0.78),
+    rgba(16, 40, 46, 0)
+  );
 }
 
-.site-navbar__brand {
-  justify-self: start;
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  line-height: 1;
-  letter-spacing: -0.025em;
+.site-navbar--scrolled {
+  background: var(--hl-deep-ocean);
+  border-bottom: 1px solid var(--border-dark);
 }
+
+.site-navbar__inner {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+
+  min-height: var(--header-height);
+
+  gap: clamp(32px, 4vw, 64px);
+}
+
+/* =========================================================
+   02 — APPROVED BRAND MARK
+   ========================================================= */
+
+.site-navbar__brand {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+
+  width: 84px;
+  height: 84px;
+}
+
+.site-navbar__logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transform: scale(1.6);
+  transform-origin: center;
+  pointer-events: none;
+
+  transition: transform var(--transition-base);
+}
+
+.site-navbar__brand:hover .site-navbar__logo {
+  transform: scale(1.68);
+}
+
+/* =========================================================
+   03 — DESKTOP NAVIGATION
+   ========================================================= */
 
 .site-navbar__nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(24px, 2.5vw, 44px);
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+  gap: clamp(16px, 2vw, 32px);
 }
 
-.site-navbar__nav a {
+.site-navbar__group {
+  position: static;
+  flex-shrink: 0;
+}
+
+.site-navbar__nav-trigger {
   position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+
   padding: 8px 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 7px;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--hl-warm-pearl);
+
+  font-family: var(--font-ui);
+  font-size: clamp(0.875rem, 1.05vw, 1rem);
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition: color var(--transition-fast);
 }
 
-.site-navbar__nav a::after {
+.site-navbar__nav-trigger::after {
   content: "";
+
   position: absolute;
   right: 0;
-  bottom: 2px;
+  bottom: 0;
   left: 0;
+
   height: 1px;
-  background: currentColor;
+
+  background: var(--hl-celadon);
+
   transform: scaleX(0);
-  transform-origin: right;
+  transform-origin: right center;
+
   transition: transform var(--transition-base);
 }
 
-.site-navbar__nav a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.site-navbar__nav-trigger:hover,
+.site-navbar__nav-trigger.is-active {
+  color: var(--hl-celadon);
 }
 
-.site-navbar__actions {
-  justify-self: end;
+.site-navbar__nav-trigger:hover::after,
+.site-navbar__nav-trigger.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.site-navbar__nav-trigger svg {
+  flex-shrink: 0;
+
+  transition: transform var(--transition-base);
+}
+
+.site-navbar__nav-trigger.is-active svg {
+  transform: rotate(180deg);
+}
+
+.site-navbar__chapter,
+.site-navbar__mobile-intro {
+  display: none;
+}
+
+/* =========================================================
+   04 — RESERVE GATEWAY
+   ========================================================= */
+
+.site-navbar__group--reserve {
+  margin-left: 0;
+}
+
+.site-navbar__reserve-trigger {
+  justify-content: space-between;
+
+  min-width: 148px;
+  min-height: 48px;
+
+  padding: 12px 19px;
+  gap: 28px;
+
+  background: var(--hl-celadon);
+  border: 1px solid var(--hl-celadon);
+
+  color: var(--hl-deep-ocean);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.site-navbar__reserve-trigger::after {
+  display: none;
+}
+
+.site-navbar__reserve-trigger:hover,
+.site-navbar__reserve-trigger.is-active {
+  background: var(--hl-warm-pearl);
+  border-color: var(--hl-warm-pearl);
+  color: var(--hl-deep-ocean);
+}
+
+.site-navbar__reserve-trigger.is-active svg {
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   05 — PANEL CONTAINER
+   ========================================================= */
+
+.site-navbar__panel {
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  max-height: calc(100dvh - var(--header-height));
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--hl-warm-pearl);
+
+  border-bottom: 1px solid var(--border-default);
+
+  color: var(--hl-deep-ocean);
+
+  box-shadow: var(--shadow-overlay);
+
+  animation:
+    hl-mega-enter
+    320ms
+    var(--ease-enter)
+    both;
+}
+
+.site-navbar__panel[hidden] {
+  display: none;
+}
+
+/* =========================================================
+   06 — EDITORIAL MEGA MENU
+   ========================================================= */
+
+.hl-mega {
+  position: relative;
+}
+
+.hl-mega__inner {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.65fr)
+    minmax(0, 0.95fr);
+
+  align-items: start;
+
+  column-gap: clamp(25px, 3.2vw, 56px);
+
+  padding-block: 42px 48px;
+}
+
+/* =========================================================
+   07 — EDITORIAL INTRODUCTION
+   ========================================================= */
+
+.hl-mega__intro {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.hl-mega__eyebrow {
   display: flex;
   align-items: center;
-  gap: 20px;
-}
 
-.site-navbar__booking {
-  padding: 13px 18px;
-  border: 1px solid rgba(244, 240, 233, 0.55);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1;
+  gap: 10px;
+
+  margin-bottom: 24px;
+
+  color: var(--hl-deep-ember);
+
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+
   text-transform: uppercase;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast);
 }
 
-.site-navbar__booking:hover {
-  background-color: var(--color-pearl);
-  border-color: var(--color-pearl);
-  color: var(--color-midnight);
+.hl-mega__chapter {
+  color: var(--hl-muted-teal);
+}
+
+.hl-mega__chapter::after {
+  content: "/";
+
+  display: inline-block;
+
+  margin-left: 10px;
+
+  color: var(--hl-border);
+}
+
+.hl-mega__heading {
+  margin: 0 0 22px;
+
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.15vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.hl-mega__heading > span,
+.hl-mega__heading > em {
+  display: block;
+}
+
+.hl-mega__heading > em {
+  color: var(--hl-deep-ember);
+
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hl-mega__description {
+  max-width: 270px;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.hl-mega__intro-cta {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  margin-top: 25px;
+  gap: 14px;
+
+  color: var(--hl-deep-ember);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hl-mega__intro-cta:hover {
+  color: var(--hl-deep-ocean);
+}
+
+/* =========================================================
+   08 — SERVICE GROUPS
+   ========================================================= */
+
+.hl-mega__content {
+  min-width: 0;
+}
+
+.hl-mega__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 26px;
+  row-gap: 30px;
+}
+
+.hl-mega__group {
+  min-width: 0;
+}
+
+.hl-mega__group-header {
+  min-height: 38px;
+
+  padding-bottom: 12px;
+  margin-bottom: 5px;
+
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hl-mega__group-header h3 {
+  margin: 0;
+
+  color: var(--hl-deep-ember);
+
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+.hl-mega__group-header p {
+  margin: 6px 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.hl-mega__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.hl-mega__link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 43px;
+
+  padding: 9px 0;
+  gap: 8px;
+
+  border-bottom: 1px solid var(--border-subtle);
+
+  color: var(--hl-deep-ocean);
+
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  transition:
+    color var(--transition-fast),
+    padding var(--transition-base);
+}
+
+.hl-mega__link-text {
+  min-width: 0;
+}
+
+.hl-mega__link svg {
+  flex-shrink: 0;
+
+  color: var(--hl-deep-ember);
+
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+a.hl-mega__link:hover,
+a.hl-mega__link:focus-visible {
+  padding-left: 5px;
+  color: var(--hl-deep-ember);
+}
+
+a.hl-mega__link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Temporary indicators for unfinished routes */
+
+.hl-mega__link--pending {
+  color: var(--hl-muted-ink);
+  cursor: default;
+}
+
+.hl-mega__coming-soon {
+  flex-shrink: 0;
+
+  color: var(--hl-muted-ink);
+
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   09 — CONTEXTUAL PHOTOGRAPHY
+   ========================================================= */
+
+.hl-mega__visual {
+  min-width: 0;
+  margin: 0;
+}
+
+.hl-mega__image-frame {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+
+  overflow: hidden;
+
+  background: var(--hl-shell-beige);
+}
+
+.hl-mega__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  animation:
+    hl-mega-image-enter
+    360ms
+    var(--ease-enter)
+    both;
+}
+
+.hl-mega__image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(16, 40, 46, 0.18),
+    transparent 40%
+  );
+
+  pointer-events: none;
+}
+
+.hl-mega__visual figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 43px;
+
+  padding-top: 12px;
+  gap: 15px;
+
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hl-mega__image-caption {
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.hl-mega__image-mark {
+  color: var(--hl-deep-ember);
+
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* =========================================================
+   10 — EXPERIENCES MEGA MENU
+   ========================================================= */
+
+.hl-mega--experiences .hl-mega__inner {
+  grid-template-columns:
+    minmax(0, 0.7fr)
+    minmax(0, 1.85fr)
+    minmax(0, 0.85fr);
+}
+
+.hl-mega--experiences .hl-mega__groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hl-mega--experiences .hl-mega__group-header {
+  min-height: 52px;
+}
+
+.hl-mega--experiences .hl-mega__group-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+
+  text-transform: none;
+}
+
+.hl-mega--experiences
+.hl-mega__group:last-child
+.hl-mega__group-header h3 {
+  color: var(--hl-deep-ocean);
+}
+
+.hl-mega--experiences .hl-mega__visual {
+  align-self: stretch;
+}
+
+.hl-mega--experiences .hl-mega__image-frame {
+  aspect-ratio: 3 / 5;
+}
+
+/* =========================================================
+   11 — RESERVATION MENU
+   ========================================================= */
+
+.hl-mega--reservation .hl-mega__inner {
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+}
+
+.hl-reserve__options {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hl-reserve__link {
+  display: grid;
+
+  grid-template-columns:
+    24px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  min-height: 66px;
+
+  padding: 13px 7px;
+  gap: 16px;
+
+  border-bottom: 1px solid var(--border-subtle);
+
+  color: var(--hl-deep-ocean);
+
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+a.hl-reserve__link:hover {
+  background: var(--hl-soft-neutral);
+  color: var(--hl-deep-ember);
+}
+
+.hl-reserve__number {
+  color: var(--hl-muted-teal);
+
+  font-size: 0.75rem;
+}
+
+.hl-reserve__details {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 4px;
+}
+
+.hl-reserve__name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hl-reserve__description {
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.hl-reserve__link svg {
+  color: var(--hl-deep-ember);
+}
+
+.hl-reserve__link--pending {
+  color: var(--hl-muted-ink);
+}
+
+/* =========================================================
+   12 — MOBILE CONTROLS
+   ========================================================= */
+
+.site-navbar__mobile-actions {
+  display: none;
 }
 
 .site-navbar__menu {
-  display: none;
-  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+
   background: transparent;
-  color: inherit;
-  cursor: pointer;
+  border: 1px solid var(--border-dark-strong);
+
+  color: var(--hl-warm-pearl);
 }
 
-.site-navbar--scrolled {
-  background: rgba(244, 240, 233, 0.96);
-  border-bottom: 1px solid rgba(41, 41, 43, 0.1);
-  color: var(--color-midnight);
+/* =========================================================
+   13 — ACCESSIBILITY
+   ========================================================= */
+
+.site-navbar__brand:focus-visible,
+.site-navbar__nav-trigger:focus-visible,
+.site-navbar__menu:focus-visible,
+.site-navbar__quick-booking:focus-visible {
+  outline: 2px solid var(--hl-celadon);
+  outline-offset: 4px;
 }
 
-.site-navbar--scrolled .site-navbar__booking {
-  border-color: rgba(29, 37, 48, 0.35);
+.site-navbar__reserve-trigger:focus-visible {
+  outline-color: var(--hl-champagne-gold);
 }
 
-.site-navbar--scrolled .site-navbar__booking:hover {
-  background-color: var(--color-midnight);
-  border-color: var(--color-midnight);
-  color: var(--color-pearl);
+.hl-mega a:focus-visible {
+  outline: 2px solid var(--hl-deep-ember);
+  outline-offset: 3px;
 }
 
-@media (max-width: 991px) {
-  .site-navbar__inner {
-    min-height: 76px;
-    grid-template-columns: 1fr auto;
+/* =========================================================
+   14 — ANIMATION
+   ========================================================= */
+
+@keyframes hl-mega-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
 
-  .site-navbar__nav,
-  .site-navbar__booking {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hl-mega-image-enter {
+  from {
+    opacity: 0.35;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   15 — COMPACT DESKTOP
+   ========================================================= */
+
+@media (min-width: 1100px) and (max-width: 1280px) {
+  .site-navbar__inner {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .site-navbar__nav {
+    gap: 18px;
+  }
+
+  .site-navbar__reserve-trigger {
+    min-width: 130px;
+  }
+
+  .hl-mega__inner {
+    column-gap: 24px;
+  }
+
+  .hl-mega__groups {
+    column-gap: 18px;
+  }
+}
+
+/* =========================================================
+   16 — MOBILE AND TABLET NAVIGATION
+   ========================================================= */
+
+@media (max-width: 1099px) {
+  .site-navbar__inner {
+    grid-template-columns: 1fr auto;
+
+    min-height: var(--header-height-mobile);
+
+    gap: 12px;
+  }
+
+  .site-navbar__brand {
+    width: 68px;
+    height: 68px;
+  }
+
+  .site-navbar__logo {
+    transform: scale(1.4);
+  }
+
+  .site-navbar__brand:hover .site-navbar__logo {
+    transform: scale(1.46);
+  }
+
+  /* Mobile header actions */
+
+  .site-navbar__mobile-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+
+    gap: 12px;
+  }
+
+  .site-navbar__quick-booking {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 44px;
+
+    padding: 10px 15px;
+    gap: 14px;
+
+    background: var(--hl-celadon);
+    color: var(--hl-deep-ocean);
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .site-navbar__quick-booking:hover {
+    background: var(--hl-warm-pearl);
+    color: var(--hl-deep-ocean);
+  }
+
+  /* Full mobile navigation surface */
+
+  .site-navbar__nav {
     display: none;
   }
 
+  .site-navbar__nav.is-mobile-open {
+    position: absolute;
+
+    top: 100%;
+    right: 0;
+    left: 0;
+
+    display: block;
+
+    max-height: calc(
+      100dvh - var(--header-height-mobile)
+    );
+
+    padding:
+      25px
+      var(--page-gutter)
+      40px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: var(--hl-deep-ocean);
+
+    border-top: 1px solid var(--border-dark);
+
+    animation:
+      hl-mega-enter
+      280ms
+      var(--ease-enter)
+      both;
+  }
+
+  .site-navbar__mobile-intro {
+    display: block;
+
+    max-width: 760px;
+
+    margin: 0 auto 26px;
+  }
+
+  .site-navbar__mobile-intro > span {
+    color: var(--hl-celadon);
+
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+  }
+
+  .site-navbar__mobile-intro > p {
+    margin: 12px 0 0;
+
+    color: var(--hl-warm-pearl);
+
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 6vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .site-navbar__mobile-intro em {
+    color: var(--hl-dusty-coral);
+  }
+
+  .site-navbar__group {
+    max-width: 760px;
+
+    margin-inline: auto;
+
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .site-navbar__group:last-child {
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .site-navbar__nav-trigger {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+
+    width: 100%;
+    min-height: 68px;
+
+    padding: 12px 0;
+    gap: 12px;
+
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 400;
+
+    text-align: left;
+  }
+
+  .site-navbar__nav-trigger::after {
+    display: none;
+  }
+
+  .site-navbar__nav-trigger svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .site-navbar__chapter {
+    display: inline-block;
+
+    color: var(--hl-celadon);
+
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+  }
+
+  /* Inline mobile mega menu */
+
+  .site-navbar__panel {
+    position: static;
+
+    max-height: none;
+
+    overflow: visible;
+
+    background: transparent;
+    border: 0;
+
+    color: var(--hl-warm-pearl);
+    box-shadow: none;
+  }
+
+  .hl-mega__inner,
+  .hl-mega--experiences .hl-mega__inner,
+  .hl-mega--reservation .hl-mega__inner {
+    display: block;
+
+    width: 100%;
+
+    padding: 8px 0 26px 36px;
+  }
+
+  .hl-mega__intro,
+  .hl-mega__visual {
+    display: none;
+  }
+
+  .hl-mega__groups,
+  .hl-mega--experiences .hl-mega__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+  }
+
+  .hl-mega__group-header,
+  .hl-mega--experiences .hl-mega__group-header {
+    min-height: auto;
+
+    border-color: var(--border-dark);
+  }
+
+  .hl-mega__group-header h3 {
+    color: var(--hl-celadon);
+    font-size: 0.72rem;
+  }
+
+  .hl-mega--experiences .hl-mega__group-header h3,
+  .hl-mega--experiences
+  .hl-mega__group:last-child
+  .hl-mega__group-header h3 {
+    color: var(--hl-celadon);
+    font-size: 1.5rem;
+  }
+
+  .hl-mega__group-header p {
+    color: var(--hl-shell-beige);
+  }
+
+  .hl-mega__link {
+    min-height: 44px;
+
+    border-color: var(--border-dark);
+
+    color: var(--hl-warm-pearl);
+    font-size: 0.875rem;
+  }
+
+  .hl-mega__link--pending {
+    color: var(--hl-shell-beige);
+  }
+
+  a.hl-mega__link:hover,
+  a.hl-mega__link:focus-visible {
+    color: var(--hl-celadon);
+  }
+
+  .hl-mega__link svg {
+    color: var(--hl-celadon);
+  }
+
+  .hl-mega__coming-soon {
+    color: var(--hl-shell-beige);
+    font-size: 0.6rem;
+  }
+
+  /* Reserve on mobile */
+
+  .site-navbar__group--reserve {
+    margin-top: 20px;
+
+    border: 0;
+  }
+
+  .site-navbar__reserve-trigger {
+    min-height: 58px;
+
+    padding: 12px 16px;
+
+    background: var(--hl-celadon);
+    color: var(--hl-deep-ocean);
+
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .site-navbar__reserve-trigger .site-navbar__chapter {
+    color: var(--hl-deep-ocean);
+  }
+
+  .hl-reserve__options {
+    border-color: var(--border-dark);
+  }
+
+  .hl-reserve__link {
+    border-color: var(--border-dark);
+
+    color: var(--hl-warm-pearl);
+  }
+
+  .hl-reserve__number,
+  .hl-reserve__link svg {
+    color: var(--hl-celadon);
+  }
+
+  .hl-reserve__description {
+    color: var(--hl-shell-beige);
+  }
+
+  .hl-reserve__link--pending {
+    color: var(--hl-shell-beige);
+  }
+
+  a.hl-reserve__link:hover {
+    background: var(--hl-evening-teal);
+    color: var(--hl-celadon);
+  }
+
+  .hl-mega a:focus-visible {
+    outline-color: var(--hl-celadon);
+  }
+}
+
+/* =========================================================
+   17 — SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .hl-mega__groups,
+  .hl-mega--experiences .hl-mega__groups {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-navbar__brand {
+    width: 64px;
+    height: 64px;
+  }
+
+  .site-navbar__logo {
+    transform: scale(1.3);
+  }
+
+  .site-navbar__brand:hover .site-navbar__logo {
+    transform: scale(1.36);
+  }
+
+  .site-navbar__mobile-actions {
+    gap: 9px;
+  }
+
+  .site-navbar__quick-booking {
+    padding-inline: 11px;
+    gap: 9px;
+
+    font-size: 0.75rem;
+  }
+
   .site-navbar__menu {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-navbar__nav-trigger {
+    font-size: 1.75rem;
+  }
+
+  .site-navbar__reserve-trigger {
+    font-size: 1rem;
+  }
+
+  .hl-mega__inner,
+  .hl-mega--experiences .hl-mega__inner,
+  .hl-mega--reservation .hl-mega__inner {
+    padding-left: 20px;
+  }
+
+  .hl-reserve__link {
+    gap: 10px;
+    padding-inline: 0;
+  }
+}
+
+/* =========================================================
+   18 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar *,
+  .site-navbar *::before,
+  .site-navbar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   DAYLIGHT × AFTERGLOW — NAVIGATION INTEGRATION
+   ========================================================= */
+
+.site-navbar {
+  color: var(--theme-header-text);
+
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.site-navbar--scrolled {
+  background: var(--theme-header);
+}
+
+.site-navbar__nav-trigger {
+  color: var(--theme-header-text);
+}
+
+.site-navbar__theme-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+/* Reservation CTA */
+
+.site-navbar__reserve-trigger,
+.site-navbar__quick-booking {
+  background: var(--theme-reserve);
+  color: var(--theme-reserve-text);
+  border-color: var(--theme-reserve);
+  border-radius: 18px;
+
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition),
+    border-color var(--theme-transition),
+    border-radius var(--theme-transition);
+}
+
+.site-navbar__reserve-trigger:hover,
+.site-navbar__reserve-trigger.is-active,
+.site-navbar__quick-booking:hover {
+  background: var(--hl-ivory);
+  color: var(--hl-deep-ocean);
+  border-color: var(--hl-ivory);
+}
+
+/* =========================================================
+   DESKTOP MEGA MENU THEME
+   ========================================================= */
+
+@media (min-width: 1100px) {
+  .site-navbar__inner {
+    grid-template-columns: 100px minmax(0, 1fr);
+
+    gap: clamp(24px, 3vw, 48px);
+  }
+
+  .site-navbar__nav {
+    justify-content: space-between;
+
+    gap: clamp(10px, 1.3vw, 24px);
+  }
+
+  .site-navbar__nav-trigger {
+    font-size: clamp(0.8rem, 1vw, 0.95rem);
+  }
+
+  .site-navbar__reserve-trigger {
+    min-width: 132px;
+    gap: 18px;
+  }
+
+  .site-navbar__panel {
+    background: var(--theme-menu);
+    color: var(--theme-menu-text);
+
+    border-color: var(--theme-menu-border);
+    box-shadow: var(--theme-shadow);
+
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition);
+  }
+
+  .hl-mega__heading {
+    color: var(--theme-menu-text);
+  }
+
+  .hl-mega__eyebrow,
+  .hl-mega__heading > em,
+  .hl-mega__intro-cta,
+  .hl-mega__group-header h3,
+  .hl-mega__link svg,
+  .hl-mega__image-mark,
+  .hl-reserve__link svg {
+    color: var(--theme-menu-accent);
+  }
+
+  .hl-mega__description,
+  .hl-mega__group-header p,
+  .hl-mega__image-caption,
+  .hl-mega__coming-soon,
+  .hl-reserve__description {
+    color: var(--theme-menu-muted);
+  }
+
+  .hl-mega__chapter,
+  .hl-reserve__number {
+    color: var(--theme-accent-secondary);
+  }
+
+  .hl-mega__link,
+  .hl-reserve__link {
+    color: var(--theme-menu-text);
+    border-color: var(--theme-menu-border);
+  }
+
+  .hl-mega__link--pending,
+  .hl-reserve__link--pending {
+    color: var(--theme-menu-muted);
+  }
+
+  .hl-mega__group-header,
+  .hl-mega__visual figcaption,
+  .hl-reserve__options {
+    border-color: var(--theme-menu-border);
+  }
+
+  a.hl-mega__link:hover,
+  a.hl-mega__link:focus-visible {
+    color: var(--theme-menu-accent);
+  }
+
+  a.hl-reserve__link:hover {
+    background: var(--theme-surface-muted);
+    color: var(--theme-menu-accent);
+  }
+
+  .hl-mega__intro-cta:hover {
+    color: var(--theme-menu-text);
+  }
+
+  .hl-mega--experiences
+  .hl-mega__group:last-child
+  .hl-mega__group-header h3 {
+    color: var(--theme-menu-text);
+  }
+
+  .hl-mega a:focus-visible {
+    outline-color: var(--theme-focus);
+  }
+}
+
+/* Compact desktop */
+
+@media (min-width: 1100px) and (max-width: 1250px) {
+  .site-navbar__inner {
+    grid-template-columns: 85px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .site-navbar__nav {
+    gap: 10px;
+  }
+
+  .site-navbar__nav-trigger {
+    font-size: 0.78rem;
+  }
+
+  .site-navbar__reserve-trigger {
+    min-width: 110px;
+    padding-inline: 12px;
+  }
+
+  .site-navbar__theme-desktop
+  .hl-theme-switch {
+    width: 72px;
+  }
+}
+
+/* =========================================================
+   MOBILE THEME SWITCH
+   ========================================================= */
+
+@media (max-width: 1099px) {
+  .site-navbar__theme-desktop {
+    display: none;
+  }
+
+  .site-navbar__nav.is-mobile-open {
+    background: var(--theme-header);
+  }
+}
+
+/* Prevent overcrowding on narrow mobile screens */
+
+@media (max-width: 420px) {
+  .site-navbar__quick-booking {
+    display: none;
+  }
+
+  .site-navbar__mobile-actions {
+    gap: 14px;
   }
 }

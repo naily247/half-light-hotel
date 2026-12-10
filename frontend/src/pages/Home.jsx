@@ -5,22 +5,28 @@ import { ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import heroImage from "../assets/images/half-light-exterior-hero.png";
-import lobbyDetailImage from "../assets/images/half-light-lobby-detail.png";
+import daylightHero from "../assets/images/hero/hero-daylight.png";
+import afterglowHero from "../assets/images/hero/hero-afterglow.png";
+
+import { useTheme } from "../context/themeContext.js";
+import brandLockup from "../assets/images/branding/half-light-brand-lockup.png";
 
 import HeroReservation from "../components/booking/HeroReservation.jsx";
 import RoomShowcase from "../components/rooms/RoomShowcase.jsx";
 import DiningShowcase from "../components/dining/DiningShowcase.jsx";
 import FacilitiesShowcase from "../components/facilities/FacilitiesShowcase.jsx";
 import EventsShowcase from "../components/events/EventsShowcase.jsx";
-
+import OffersShowcase from "../components/home/OffersShowcase";
 import "../styles/home.css";
+import "../styles/homeIntro.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function Home() {
   const homeRef = useRef(null);
   const heroRef = useRef(null);
+
+  const { isAfterglow } = useTheme();
 
   useEffect(() => {
     const context = gsap.context(() => {
@@ -39,10 +45,10 @@ function Home() {
       timeline
         .fromTo(
           ".home-hero__image",
-          { scale: 1.045 },
+          { scale: 1.025 },
           {
-            scale: 1.01,
-            duration: 1.8,
+            scale: 1,
+            duration: 1.6,
             ease: "power2.out",
           },
           0
@@ -105,50 +111,51 @@ function Home() {
           0.85
         );
 
-      // Hero parallax
-      gsap.to(".home-hero__image-frame", {
-        yPercent: 2,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
 
-      // Introduction photograph reveal
-      gsap.fromTo(
-        ".home-intro__image-reveal",
-        {
-          clipPath: "inset(100% 0% 0% 0%)",
-        },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.25,
-          ease: "power3.inOut",
-          scrollTrigger: {
-            trigger: ".home-intro__image-column",
-            start: "top 82%",
-            once: true,
-          },
-        }
-      );
+// Introduction — signature brand reveal
 
-      gsap.fromTo(
-        ".home-intro__image",
-        { scale: 1.08 },
-        {
-          scale: 1,
-          duration: 1.5,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".home-intro__image-column",
-            start: "top 82%",
-            once: true,
-          },
-        }
-      );
+gsap.fromTo(
+  ".home-intro__brand-lockup",
+  {
+    opacity: 0,
+    y: 24,
+    scale: 0.98,
+  },
+  {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: 1.3,
+    ease: "power3.out",
+    clearProps: "opacity,transform",
+    scrollTrigger: {
+      trigger: ".home-intro__brand",
+      start: "top 88%",
+      once: true,
+    },
+  }
+);
+
+gsap.fromTo(
+  ".home-intro__brand-caption",
+  {
+    opacity: 0,
+    y: 12,
+  },
+  {
+    opacity: 1,
+    y: 0,
+    duration: 0.9,
+    delay: 0.2,
+    ease: "power3.out",
+    clearProps: "opacity,transform",
+    scrollTrigger: {
+      trigger: ".home-intro__brand",
+      start: "top 85%",
+      once: true,
+    },
+  }
+);
 
       // Introduction typography
       gsap.fromTo(
@@ -185,167 +192,303 @@ function Home() {
           SECTION 01 — HERO
           ===================================================== */}
 
-      <section className="home-hero" ref={heroRef}>
-        <div className="home-hero__image-frame">
-          <img
-            className="home-hero__image"
-            src={heroImage}
-            alt="Half Light boutique hotel illuminated at dusk"
-            fetchPriority="high"
-            decoding="async"
+<section
+  ref={heroRef}
+  className={[
+    "home-hero",
+    isAfterglow
+      ? "home-hero--afterglow"
+      : "home-hero--daylight",
+  ].join(" ")}
+>
+  {/* Theme-dependent photography */}
+
+  <div
+    className="home-hero__image-frame"
+    aria-hidden="true"
+  >
+    <img
+      src={daylightHero}
+      alt=""
+      className="
+        home-hero__image
+        home-hero__image--daylight
+      "
+      fetchPriority={isAfterglow ? "low" : "high"}
+      decoding="async"
+    />
+
+    <img
+      src={afterglowHero}
+      alt=""
+      className="
+        home-hero__image
+        home-hero__image--afterglow
+      "
+      fetchPriority={isAfterglow ? "high" : "low"}
+      decoding="async"
+    />
+  </div>
+
+  {/* Photographic contrast */}
+
+  <div
+    className="home-hero__overlay"
+    aria-hidden="true"
+  >
+    <div className="home-hero__shade home-hero__shade--daylight" />
+    <div className="home-hero__shade home-hero__shade--afterglow" />
+  </div>
+
+  {/* Editorial hero content */}
+
+  <div className="home-hero__content site-container">
+    <div className="home-hero__copy">
+
+      <p className="home-hero__eyebrow">
+        Stay · Discover · Celebrate
+      </p>
+
+      <h1 className="home-hero__title">
+        <span className="home-hero__title-line">
+          <span className="home-hero__title-main">
+            From first light
+          </span>
+        </span>
+
+        <span
+          className="
+            home-hero__title-line
+            home-hero__title-line--soft
+          "
+        >
+          <span className="home-hero__title-soft">
+            to afterglow.
+          </span>
+        </span>
+      </h1>
+
+      <div className="home-hero__intro">
+        <p>
+          Slow mornings by the sea, days filled with
+          discovery, and evenings worth staying for.
+          Find your own rhythm at Half Light.
+        </p>
+
+        <Link
+          to="/about"
+          className="home-hero__discover"
+        >
+          <span>Discover Half Light</span>
+
+          <ArrowRight
+            size={18}
+            strokeWidth={1.5}
+            aria-hidden="true"
           />
-        </div>
+        </Link>
+      </div>
 
-        <div className="home-hero__overlay" />
+    </div>
+  </div>
 
-        <div className="home-hero__content site-container">
-          <div className="home-hero__copy">
-            <p className="home-hero__eyebrow">
-              Hotel · Dining · Gatherings
-            </p>
+  {/* Editorial photograph identifier */}
 
-            <h1 className="home-hero__title">
-              <span className="home-hero__title-line">
-                <span className="home-hero__title-main">
-                  Between the rush
-                </span>
-              </span>
+  <div
+    className="home-hero__signature site-container"
+    aria-hidden="true"
+  >
+    <div className="home-hero__signature-inner">
+      <span className="home-hero__signature-rule" />
 
-              <span className="home-hero__title-line home-hero__title-line--soft">
-                <span className="home-hero__title-soft">
-                  and the quiet.
-                </span>
-              </span>
-            </h1>
+      <div className="home-hero__signature-text">
+        <span>
+          {isAfterglow
+            ? "02 / AFTERGLOW"
+            : "01 / DAYLIGHT"}
+        </span>
 
-            <div className="home-hero__intro">
-              <p>
-                Thoughtfully designed rooms, memorable dining,
-                and spaces to come together. A quieter side of
-                the city awaits.
-              </p>
+        <span>
+          {isAfterglow
+            ? "The Lunar Pavilion"
+            : "Life along the coast"}
+        </span>
+      </div>
+    </div>
+  </div>
 
-              <Link
-                to="/about"
-                className="home-hero__discover"
-              >
-                <span>Explore the hotel</span>
-                <ArrowRight
-                  size={17}
-                  strokeWidth={1.5}
-                />
-              </Link>
-            </div>
-          </div>
-        </div>
+  {/* Room reservation interface */}
 
-        <div className="home-hero__booking-wrap">
-          <div className="site-container">
-            <HeroReservation />
-          </div>
-        </div>
-      </section>
+  <div
+    id="reservation"
+    className="home-hero__booking-wrap"
+  >
+    <div className="site-container">
+      <HeroReservation />
+    </div>
+  </div>
+</section>
 
 
       {/* =====================================================
           SECTION 02 — INTRODUCTION
           ===================================================== */}
 
-      <section className="home-intro">
-        <div className="home-intro__inner site-container">
-          <div className="home-intro__composition">
-            {/* Left — Editorial content */}
+<section
+  id="welcome"
+  className="home-intro"
+  aria-labelledby="half-light-intro-title"
+>
+  <div className="home-intro__inner site-container">
 
-            <div className="home-intro__content">
-              <div className="home-intro__heading">
-                <p className="eyebrow home-intro__eyebrow">
-                  02 / Welcome to Half Light
-                </p>
+    {/* Editorial masthead */}
 
-                <h2 className="home-intro__title">
-                  <span>A quieter</span>
+    <div className="home-intro__masthead">
+      <span className="home-intro__eyebrow">
+        02 / The Half Light Way
+      </span>
 
-                  <span className="home-intro__title-soft">
-                    way to stay
-                  </span>
+      <span className="home-intro__location">
+        Sri Lanka · By the sea
+      </span>
+    </div>
 
-                  <span>in the city.</span>
-                </h2>
-              </div>
+    {/* Main composition */}
 
-              <div className="home-intro__statement">
-                <span className="home-intro__number">
-                  Our philosophy
-                </span>
+    <div className="home-intro__composition">
 
-                <p>
-                  Between the energy of the city and moments
-                  of calm, Half Light offers thoughtfully
-                  designed spaces for staying, dining and
-                  gathering.
-                </p>
+      {/* Left — Brand philosophy */}
 
-                <Link
-                  to="/about"
-                  className="home-intro__link"
-                >
-                  <span>Our story</span>
+      <div className="home-intro__content">
 
-                  <ArrowRight
-                    size={17}
-                    strokeWidth={1.5}
-                  />
-                </Link>
-              </div>
-            </div>
+        <div className="home-intro__statement">
 
-            {/* Right — Hotel photograph */}
+          <span className="home-intro__number">
+            A different kind of escape
+          </span>
 
-            <div className="home-intro__image-column">
-              <div className="home-intro__image-reveal">
-                <img
-                  src={lobbyDetailImage}
-                  alt="Warmly illuminated entrance and lobby at Half Light"
-                  className="home-intro__image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+          <p>
+            Somewhere between the rhythm of the ocean
+            and the warmth of island hospitality,
+            there's a place to feel entirely at ease.
+          </p>
 
-              <div className="home-intro__caption">
-                <span>Half Light</span>
-                <span>City · Evening</span>
-              </div>
-            </div>
+          <p>
+            At Half Light, thoughtful stays, distinctive
+            dining and moments of discovery come together
+            naturally. Whether you come to unwind,
+            reconnect or celebrate, the coast is yours
+            to experience.
+          </p>
+
+          <Link
+            to="/about"
+            className="home-intro__link"
+          >
+            <span>The Half Light story</span>
+
+            <ArrowRight
+              size={19}
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </Link>
+
+        </div>
+      </div>
+
+      {/* Right — Complete brand composition */}
+
+      <div className="home-intro__brand-column">
+
+        <div className="home-intro__brand">
+
+          {/* Horizontal editorial headline */}
+
+          <div className="home-intro__heading">
+            <h2
+              id="half-light-intro-title"
+              className="home-intro__title"
+            >
+              Life feels{" "}
+              <em className="home-intro__title-soft">
+                different
+              </em>{" "}
+              by the sea.
+            </h2>
           </div>
 
-          <div className="home-intro__footer">
-            <span>Stay · Dine · Gather</span>
-            <span>Discover Half Light</span>
+          {/* Approved horizontal brand lockup */}
+
+          <div className="home-intro__brand-lockup">
+
+            <img
+              src={brandLockup}
+              alt="Half Light — signature lunar monogram and wordmark"
+              className="home-intro__brand-image"
+              loading="lazy"
+              decoding="async"
+            />
+
+          </div>
+
+          {/* Signature tagline */}
+
+          <div className="home-intro__brand-caption">
+
+            <span
+              className="home-intro__brand-rule"
+              aria-hidden="true"
+            />
+
+            <p>
+              A place to find
+              <em> your own rhythm.</em>
+            </p>
+
           </div>
         </div>
-      </section>
+
+      </div>
+    </div>
+
+    {/* Editorial section closure */}
+
+    <div className="home-intro__footer">
+      <span>Coastal living</span>
+
+      <span>Island hospitality</span>
+    </div>
+
+  </div>
+</section>
 
 
       {/* =====================================================
           SECTION 03 — ROOMS & SUITES
           ===================================================== */}
-
-        <RoomShowcase />
+        <div id="accommodation">
+          <RoomShowcase />
+        </div>  
 
       {/* =====================================================
         SECTION 04 — EAT & DRINK
         ===================================================== */}
-
+      <div id="dining">
         <DiningShowcase />
-
+      </div>
         {/* SECTION 05 — FACILITIES & EXPERIENCES */}
-
+      <div id="experiences">
         <FacilitiesShowcase />
-
-      {/* SECTION 06 — GATHERINGS & EVENTS */}
-
-      <EventsShowcase />
+      </div>  
+      {/* SECTION 06 — OFFERS & PACKAGES */}
+      <div id="offers">
+        <OffersShowcase />
+      </div>
+      {/* SECTION 07 — GATHERINGS & EVENTS */}
+      <div id="gatherings">
+        <EventsShowcase />
+      </div>
     </main>
   );
 }

@@ -1,0 +1,2967 @@
+
+/* =========================================================
+   HALF LIGHT — LOCATION & DIRECTIONS
+   ========================================================= */
+
+
+/* =========================================================
+   01 — THEME FOUNDATION
+   ========================================================= */
+
+.hl-location {
+  --location-bg:
+    var(--theme-page, #f7f2e9);
+
+  --location-ink:
+    var(--theme-heading, #102f33);
+
+  --location-text:
+    var(--theme-text, #102f33);
+
+  --location-muted:
+    var(--theme-text-muted, #526563);
+
+  --location-accent:
+    var(--theme-accent, #873d37);
+
+  --location-line:
+    var(--theme-border, #d3c9bb);
+
+  --location-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --location-section-gap:
+    clamp(45px, 5vw, 75px);
+
+  position: relative;
+
+  width: 100%;
+
+  background: var(--location-bg);
+  color: var(--location-text);
+
+  font-family: var(--font-body);
+
+  transition:
+    background-color 400ms ease,
+    color 400ms ease;
+}
+
+.hl-location,
+.hl-location *,
+.hl-location *::before,
+.hl-location *::after {
+  box-sizing: border-box;
+}
+
+.hl-location button {
+  font-family: inherit;
+}
+
+.hl-location h1,
+.hl-location h2,
+.hl-location h3 {
+  margin: 0;
+
+  color: var(--location-ink);
+
+  font-family: var(--font-display);
+  font-weight: 400;
+
+  letter-spacing: -0.035em;
+}
+
+.hl-location h1 em,
+.hl-location h2 em,
+.hl-location h3 em {
+  color: var(--location-accent);
+
+  font-weight: 400;
+}
+
+.hl-location a:focus-visible,
+.hl-location button:focus-visible {
+  outline: 2px solid var(--location-accent);
+
+  outline-offset: 4px;
+}
+
+.hl-location section[id] {
+  scroll-margin-top:
+    calc(var(--header-height, 88px) + 20px);
+}
+
+.hl-location__section {
+  padding-top: var(--location-section-gap);
+}
+
+
+/* =========================================================
+   02 — SHARED EDITORIAL ELEMENTS
+   ========================================================= */
+
+.hl-location__chapter-label {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-bottom: 14px;
+
+  border-bottom:
+    1px solid var(--location-line);
+
+  color: var(--location-accent);
+
+  font-family:
+    var(--font-ui, var(--font-body));
+
+  font-size: 0.65rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.13em;
+
+  line-height: 1.6;
+
+  text-transform: uppercase;
+}
+
+.hl-location__chapter-label b {
+  color: var(--location-muted);
+
+  font-weight: 400;
+}
+
+.hl-location__slash {
+  margin: 0 9px;
+
+  opacity: 0.6;
+}
+
+.hl-location__chapter-note {
+  color: var(--location-muted);
+
+  font-weight: 400;
+
+  text-align: right;
+}
+
+.hl-location__kicker {
+  display: block;
+
+  color: var(--location-accent);
+
+  font-family:
+    var(--font-ui, var(--font-body));
+
+  font-size: 0.65rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+
+  line-height: 1.5;
+}
+
+.hl-location__section-heading {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding: 23px 0;
+}
+
+.hl-location__section-heading h2 {
+  font-size:
+    clamp(2.6rem, 3.8vw, 4rem);
+
+  line-height: 1.1;
+}
+
+.hl-location__section-heading > p {
+  max-width: 285px;
+
+  margin: 0 0 3px;
+
+  color: var(--location-muted);
+
+  font-size: 0.88rem;
+
+  line-height: 1.75;
+}
+
+.hl-location__text-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: fit-content;
+
+  padding-bottom: 6px;
+
+  border-bottom:
+    1px solid var(--location-line);
+
+  color: var(--location-ink);
+
+  font-size: 0.78rem;
+
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.hl-location__text-link svg {
+  flex-shrink: 0;
+
+  color: var(--location-accent);
+
+  transition:
+    transform 350ms var(--location-ease);
+}
+
+.hl-location__text-link:hover {
+  color: var(--location-accent);
+
+  border-color: var(--location-accent);
+}
+
+.hl-location__text-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+
+/* =========================================================
+   03 — DESTINATION INTRODUCTION
+   ========================================================= */
+
+.hl-location__intro {
+  padding-top:
+    calc(var(--header-height, 88px) + 24px);
+}
+
+.hl-location__intro-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
+  align-items: center;
+
+  gap: clamp(30px, 7vw, 100px);
+
+  padding: 30px 0 35px;
+}
+
+.hl-location__intro-heading
+.hl-location__kicker {
+  margin-bottom: 13px;
+}
+
+.hl-location__intro-heading h1 {
+  font-size:
+    clamp(3.6rem, 5.2vw, 5.6rem);
+
+  letter-spacing: -0.045em;
+
+  line-height: 1.04;
+}
+
+.hl-location__intro-copy {
+  padding-left: 25px;
+
+  border-left:
+    1px solid var(--location-line);
+}
+
+.hl-location__coordinates {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 10px;
+
+  color: var(--location-accent);
+
+  font-size: 0.68rem;
+
+  letter-spacing: 0.13em;
+}
+
+.hl-location__intro-copy h2 {
+  font-size:
+    clamp(1.8rem, 2.6vw, 2.8rem);
+
+  line-height: 1.15;
+}
+
+.hl-location__intro-copy p {
+  max-width: 420px;
+
+  margin: 13px 0 15px;
+
+  color: var(--location-muted);
+
+  font-size: 0.94rem;
+
+  line-height: 1.8;
+}
+
+.hl-location__scroll-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--location-ink);
+
+  font-size: 0.77rem;
+
+  cursor: pointer;
+}
+
+.hl-location__scroll-link > span {
+  display: grid;
+
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  border:
+    1px solid var(--location-line);
+
+  border-radius: 50%;
+
+  color: var(--location-accent);
+
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.hl-location__scroll-link:hover > span {
+  color: var(--location-bg);
+
+  background: var(--location-accent);
+
+  border-color: var(--location-accent);
+}
+
+
+/* =========================================================
+   04 — MAP SECTION
+   ========================================================= */
+
+.hl-location__map-section {
+  position: relative;
+
+  padding-top: 5px;
+}
+
+.hl-location-map {
+  position: relative;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   05 — MAP FILTER TOOLBAR
+   ========================================================= */
+
+.hl-location-map__toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 0 0 14px;
+}
+
+.hl-location-map__groups {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.hl-location-map__groups button {
+  min-height: 40px;
+
+  padding: 9px 19px;
+
+  border:
+    1px solid var(--location-line);
+
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: var(--location-muted);
+
+  font-size: 0.77rem;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+
+.hl-location-map__groups button:hover {
+  border-color: var(--location-accent);
+
+  color: var(--location-accent);
+}
+
+.hl-location-map__groups button.is-active {
+  background: var(--location-ink);
+
+  border-color: var(--location-ink);
+
+  color: var(--location-bg);
+}
+
+.hl-location-map__reset {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--location-muted);
+
+  font-size: 0.72rem;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+}
+
+.hl-location-map__reset svg {
+  color: var(--location-accent);
+}
+
+
+/* =========================================================
+   06 — MAP COMPOSITION
+   ========================================================= */
+
+.hl-location-map__composition {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.8fr)
+    minmax(290px, 0.75fr);
+
+  border:
+    1px solid var(--location-line);
+
+  min-height: 470px;
+}
+
+.hl-location-map__canvas {
+  position: relative;
+
+  min-width: 0;
+  min-height: 470px;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  background: #b6c8c9;
+}
+
+.hl-location-map__leaflet {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  background: #b6c8c9;
+
+  font-family: var(--font-body);
+}
+
+
+/* =========================================================
+   07 — BASE MAP COLOUR TREATMENT
+
+   Only geographical tiles are affected.
+
+   Markers, tooltips and attribution remain
+   unaffected by the filters.
+   ========================================================= */
+
+.hl-location-map__leaflet
+.leaflet-tile-pane {
+  filter:
+    saturate(0.65)
+    contrast(0.96);
+
+  transition:
+    filter 350ms ease;
+}
+
+:is(
+  [data-theme="dark"],
+  [data-theme="afterglow"],
+  [data-theme="night"],
+  .dark,
+  .afterglow
+)
+.hl-location-map__leaflet
+.leaflet-tile-pane {
+  filter:
+    brightness(0.73)
+    saturate(0.55)
+    contrast(1.08);
+}
+
+
+/* =========================================================
+   08 — CUSTOM MAP MARKERS
+   ========================================================= */
+
+.hl-map-marker-wrapper {
+  background: transparent;
+
+  border: 0;
+}
+
+.hl-map-marker {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border:
+    2px solid #faf4e8;
+
+  border-radius: 50%;
+
+  background: #873d37;
+
+  color: #faf4e8;
+
+  font-family: var(--font-body);
+
+  font-size: 0.7rem;
+
+  font-weight: 600;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.23);
+
+  transition:
+    transform 250ms var(--location-ease);
+}
+
+.hl-map-marker--destination {
+  width: 48px;
+  height: 48px;
+
+  background: #102f33;
+
+  border-color: #e5c28a;
+
+  color: #e5c28a;
+
+  font-family: var(--font-display);
+
+  font-size: 1.3rem;
+
+  font-weight: 400;
+}
+
+.hl-map-marker--transport {
+  background: #315b63;
+
+  border-color: #faf4e8;
+}
+
+.hl-map-marker.is-active::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -7px;
+
+  border:
+    1px solid #e5c28a;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.hl-map-marker:hover {
+  transform: scale(1.08);
+}
+
+.hl-map-tooltip {
+  padding: 8px 11px;
+
+  border: 1px solid #526563;
+
+  border-radius: 4px;
+
+  background: #102f33;
+
+  color: #faf4e8;
+
+  font-family: var(--font-body);
+
+  font-size: 11px;
+
+  box-shadow: none;
+}
+
+.hl-map-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #102f33;
+}
+
+
+/* =========================================================
+   09 — MAP CONTROLS
+   ========================================================= */
+
+.hl-location-map__controls {
+  position: absolute;
+
+  top: 15px;
+  right: 15px;
+
+  z-index: 500;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1px;
+
+  overflow: hidden;
+
+  border: 1px solid #cec9b9;
+
+  border-radius: 5px;
+
+  background: #cec9b9;
+
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.hl-location-map__controls button {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: #f7f2e9;
+
+  color: #102f33;
+
+  cursor: pointer;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.hl-location-map__controls button:hover {
+  background: #102f33;
+
+  color: #e5c28a;
+}
+
+.hl-location-map__controls button:focus-visible {
+  position: relative;
+
+  z-index: 2;
+
+  outline-offset: -3px;
+}
+
+.hl-location-map__leaflet
+.leaflet-control-attribution {
+  padding: 3px 7px;
+
+  background: rgba(247, 242, 233, 0.95);
+
+  color: #102f33;
+
+  font-size: 10px;
+}
+
+.hl-location-map__leaflet
+.leaflet-control-attribution a {
+  color: #102f33;
+
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   10 — MAP LOADING AND ERROR STATE
+   ========================================================= */
+
+.hl-location-map__loading {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 10;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: var(--location-muted);
+
+  background: var(--location-bg);
+
+  font-size: 0.8rem;
+}
+
+.hl-location-map__error {
+  position: absolute;
+
+  bottom: 35px;
+  left: 15px;
+  right: 15px;
+
+  z-index: 500;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 8px 15px;
+
+  padding: 12px;
+
+  background: #102f33;
+
+  color: #faf4e8;
+
+  font-size: 0.75rem;
+}
+
+.hl-location-map__error a {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: #e5c28a;
+}
+
+
+/* =========================================================
+   11 — MAP INFORMATION PANEL
+   ========================================================= */
+
+.hl-location-map__information {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding:
+    clamp(20px, 2.3vw, 32px);
+
+  border-left:
+    1px solid var(--location-line);
+
+  background: var(--location-bg);
+}
+
+.hl-location-map__selected {
+  padding-bottom: 25px;
+}
+
+.hl-location-map__selected-label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 13px;
+
+  color: var(--location-accent);
+
+  font-size: 0.61rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.12em;
+}
+
+.hl-location-map__selected h3 {
+  overflow-wrap: anywhere;
+
+  font-size:
+    clamp(1.9rem, 2.8vw, 2.8rem);
+
+  line-height: 1.14;
+}
+
+.hl-location-map__region {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--location-accent);
+
+  font-size: 0.72rem;
+}
+
+.hl-location-map__selected > p {
+  margin: 15px 0 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.83rem;
+
+  line-height: 1.8;
+}
+
+.hl-location-map__selected
+.hl-location-map__note {
+  padding-left: 10px;
+
+  border-left:
+    1px solid var(--location-line);
+
+  font-size: 0.71rem;
+
+  line-height: 1.65;
+}
+
+.hl-location-map__directions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  width: fit-content;
+
+  margin-top: 20px;
+
+  padding: 10px 13px;
+
+  border:
+    1px solid var(--location-line);
+
+  border-radius: 5px;
+
+  color: var(--location-ink);
+
+  font-size: 0.74rem;
+
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.hl-location-map__directions svg:last-child {
+  margin-left: 8px;
+}
+
+.hl-location-map__directions:hover {
+  background: var(--location-accent);
+
+  border-color: var(--location-accent);
+
+  color: var(--location-bg);
+}
+
+
+/* =========================================================
+   12 — MAP DESTINATION INDEX
+   ========================================================= */
+
+.hl-location-map__places {
+  margin-top: auto;
+
+  padding-top: 19px;
+
+  border-top:
+    1px solid var(--location-line);
+}
+
+.hl-location-map__places-title {
+  display: block;
+
+  margin-bottom: 13px;
+
+  color: var(--location-accent);
+
+  font-size: 0.62rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+}
+
+.hl-location-map__place {
+  display: grid;
+
+  grid-template-columns:
+    24px
+    minmax(0, 1fr)
+    17px;
+
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  min-height: 43px;
+
+  padding: 9px 0;
+
+  border: 0;
+
+  border-bottom:
+    1px solid var(--location-line);
+
+  background: transparent;
+
+  color: var(--location-muted);
+
+  font-size: 0.76rem;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: color 250ms ease;
+}
+
+.hl-location-map__place-number {
+  color: var(--location-accent);
+
+  font-size: 0.65rem;
+}
+
+.hl-location-map__place svg {
+  opacity: 0.35;
+
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.hl-location-map__place:hover,
+.hl-location-map__place.is-active {
+  color: var(--location-accent);
+}
+
+.hl-location-map__place:hover svg,
+.hl-location-map__place.is-active svg {
+  opacity: 1;
+}
+
+.hl-location-map__place:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.hl-location-map__footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 11px 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.62rem;
+
+  letter-spacing: 0.09em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   13 — GETTING HERE
+   ========================================================= */
+
+.hl-location__transport-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: clamp(25px, 4vw, 55px);
+}
+
+.hl-location__transport-item {
+  min-width: 0;
+
+  border-top:
+    1px solid var(--location-accent);
+}
+
+.hl-location__transport-item article {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  height: 100%;
+
+  padding-top: 19px;
+}
+
+.hl-location__transport-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  margin-bottom: 16px;
+
+  color: var(--location-accent);
+}
+
+.hl-location__transport-top span {
+  font-size: 0.66rem;
+
+  letter-spacing: 0.12em;
+}
+
+.hl-location__transport-item h3 {
+  font-size:
+    clamp(2rem, 2.8vw, 2.8rem);
+
+  color: var(--location-accent);
+
+  font-style: italic;
+
+  line-height: 1.15;
+}
+
+.hl-location__transport-subtitle {
+  display: block;
+
+  margin-top: 9px;
+
+  color: var(--location-ink);
+
+  font-size: 0.86rem;
+}
+
+.hl-location__transport-item p {
+  margin: 12px 0 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.88rem;
+
+  line-height: 1.8;
+}
+
+.hl-location__transport-item
+.hl-location__transport-note {
+  margin-top: 11px;
+
+  font-size: 0.73rem;
+
+  line-height: 1.65;
+}
+
+.hl-location__transport-item
+.hl-location__text-link {
+  margin-top: 18px;
+}
+
+
+/* =========================================================
+   14 — COASTAL DISCOVERIES
+   ========================================================= */
+
+.hl-location__discovery-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  align-items: start;
+
+  gap: clamp(35px, 7vw, 100px);
+
+  padding-top: 26px;
+}
+
+.hl-location__discovery-intro
+.hl-location__kicker {
+  margin-bottom: 14px;
+}
+
+.hl-location__discovery-intro h2 {
+  font-size:
+    clamp(2.8rem, 4.3vw, 4.6rem);
+
+  line-height: 1.08;
+}
+
+.hl-location__discovery-intro p {
+  max-width: 340px;
+
+  margin: 17px 0 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.93rem;
+
+  line-height: 1.85;
+}
+
+.hl-location__discovery-signature {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-top: 25px;
+
+  color: var(--location-accent);
+}
+
+.hl-location__discovery-signature span {
+  font-size: 0.72rem;
+}
+
+.hl-location__discovery-list {
+  border-top:
+    1px solid var(--location-line);
+}
+
+.hl-location__discovery-row {
+  display: grid;
+
+  grid-template-columns:
+    28px
+    minmax(0, 1fr)
+    40px;
+
+  align-items: center;
+
+  gap: 17px;
+
+  padding: 21px 0;
+
+  border-bottom:
+    1px solid var(--location-line);
+}
+
+.hl-location__discovery-number {
+  align-self: start;
+
+  padding-top: 5px;
+
+  color: var(--location-accent);
+
+  font-size: 0.68rem;
+}
+
+.hl-location__discovery-copy > span {
+  color: var(--location-accent);
+
+  font-size: 0.58rem;
+
+  letter-spacing: 0.12em;
+}
+
+.hl-location__discovery-copy h3 {
+  margin-top: 6px;
+
+  font-size:
+    clamp(1.65rem, 2.4vw, 2.5rem);
+
+  line-height: 1.1;
+}
+
+.hl-location__discovery-copy p {
+  max-width: 480px;
+
+  margin: 9px 0 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.82rem;
+
+  line-height: 1.75;
+}
+
+.hl-location__discovery-arrow {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border:
+    1px solid var(--location-line);
+
+  border-radius: 50%;
+
+  color: var(--location-accent);
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.hl-location__discovery-arrow:hover {
+  background: var(--location-accent);
+
+  border-color: var(--location-accent);
+
+  color: var(--location-bg);
+}
+
+
+/* =========================================================
+   15 — JOURNEY CLOSING
+   ========================================================= */
+
+.hl-location__closing {
+  padding-bottom: 28px;
+}
+
+.hl-location__closing-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
+  align-items: center;
+
+  gap: 35px;
+
+  padding: 30px 0;
+}
+
+.hl-location__closing-grid
+.hl-location__kicker {
+  margin-bottom: 12px;
+}
+
+.hl-location__closing-grid h2 {
+  font-size:
+    clamp(2.8rem, 4.2vw, 4.5rem);
+
+  line-height: 1.1;
+}
+
+.hl-location__closing-copy p {
+  max-width: 430px;
+
+  margin: 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.91rem;
+
+  line-height: 1.8;
+}
+
+.hl-location__closing-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 15px 22px;
+
+  margin-top: 20px;
+}
+
+.hl-location__primary-action {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 16px;
+
+  border: 1px solid var(--location-ink);
+
+  border-radius: 6px;
+
+  background: var(--location-ink);
+
+  color: var(--location-bg);
+
+  font-size: 0.77rem;
+
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.hl-location__primary-action:hover {
+  background: var(--location-accent);
+
+  border-color: var(--location-accent);
+}
+
+.hl-location__closing-note {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 15px 0;
+
+  border-top:
+    1px solid var(--location-line);
+
+  border-bottom:
+    1px solid var(--location-line);
+
+  color: var(--location-muted);
+
+  font-size: 0.62rem;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   16 — TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .hl-location {
+    --location-section-gap: 48px;
+  }
+
+  .hl-location__intro-grid {
+    gap: 28px;
+  }
+
+  .hl-location__intro-heading h1 {
+    font-size:
+      clamp(3.2rem, 6vw, 4.8rem);
+  }
+
+  .hl-location__intro-copy {
+    padding-left: 18px;
+  }
+
+  .hl-location-map__composition {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(250px, 0.85fr);
+  }
+
+  .hl-location-map__canvas {
+    min-height: 440px;
+  }
+
+  .hl-location-map__information {
+    padding: 20px;
+  }
+
+  .hl-location__transport-grid {
+    gap: 25px;
+  }
+
+  .hl-location__discovery-grid {
+    gap: 30px;
+  }
+
+  .hl-location__closing-grid {
+    gap: 28px;
+  }
+}
+
+
+/* =========================================================
+   17 — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .hl-location {
+    --location-section-gap: 42px;
+  }
+
+  .hl-location__intro {
+    padding-top:
+      calc(var(--header-height, 88px) + 18px);
+  }
+
+  .hl-location__chapter-label {
+    align-items: start;
+
+    gap: 10px;
+
+    padding-bottom: 12px;
+
+    font-size: 0.55rem;
+
+    letter-spacing: 0.09em;
+  }
+
+  .hl-location__chapter-note {
+    max-width: 120px;
+  }
+
+  .hl-location__slash {
+    margin: 0 5px;
+  }
+
+  .hl-location__kicker {
+    font-size: 0.58rem;
+  }
+
+  .hl-location__intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 20px;
+
+    padding: 23px 0 27px;
+  }
+
+  .hl-location__intro-heading h1 {
+    font-size:
+      clamp(2.9rem, 9.5vw, 4rem);
+  }
+
+  .hl-location__intro-copy {
+    padding-left: 14px;
+  }
+
+  .hl-location__intro-copy h2 {
+    font-size: 2rem;
+  }
+
+  .hl-location__intro-copy p {
+    font-size: 0.88rem;
+  }
+
+  .hl-location__section-heading {
+    align-items: start;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 20px 0;
+  }
+
+  .hl-location__section-heading h2 {
+    font-size:
+      clamp(2.3rem, 7.6vw, 3.3rem);
+  }
+
+  .hl-location__section-heading > p {
+    max-width: 100%;
+
+    font-size: 0.84rem;
+  }
+
+
+  /* Map toolbar */
+
+  .hl-location-map__toolbar {
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding-bottom: 11px;
+  }
+
+  .hl-location-map__groups {
+    flex: 1;
+
+    gap: 5px;
+  }
+
+  .hl-location-map__groups button {
+    min-height: 37px;
+
+    padding: 8px 10px;
+
+    font-size: 0.67rem;
+  }
+
+  .hl-location-map__reset {
+    min-height: 37px;
+
+    padding: 0 3px;
+  }
+
+  .hl-location-map__reset span {
+    display: none;
+  }
+
+
+  /* Map composition */
+
+  .hl-location-map__composition {
+    grid-template-columns: minmax(0, 1fr);
+
+    min-height: 0;
+  }
+
+  .hl-location-map__canvas {
+    min-height: 360px;
+  }
+
+  .hl-location-map__information {
+    padding: 19px;
+
+    border-left: 0;
+
+    border-top:
+      1px solid var(--location-line);
+  }
+
+  .hl-location-map__selected {
+    padding-bottom: 19px;
+  }
+
+  .hl-location-map__selected h3 {
+    font-size: 2.3rem;
+  }
+
+  .hl-location-map__places {
+    padding-top: 15px;
+  }
+
+  .hl-location-map__controls {
+    top: 10px;
+    right: 10px;
+  }
+
+  .hl-location-map__controls button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hl-location-map__footer {
+    font-size: 0.52rem;
+  }
+
+
+  /* Transport */
+
+  .hl-location__transport-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 25px;
+  }
+
+  .hl-location__transport-item article {
+    padding-top: 15px;
+  }
+
+  .hl-location__transport-top {
+    margin-bottom: 10px;
+  }
+
+  .hl-location__transport-item h3 {
+    font-size: 2.3rem;
+  }
+
+  .hl-location__transport-item p {
+    margin-top: 9px;
+  }
+
+
+  /* Discoveries */
+
+  .hl-location__discovery-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 23px;
+
+    padding-top: 21px;
+  }
+
+  .hl-location__discovery-intro h2 {
+    font-size:
+      clamp(2.8rem, 9vw, 3.8rem);
+  }
+
+  .hl-location__discovery-intro p {
+    max-width: 100%;
+
+    font-size: 0.88rem;
+  }
+
+  .hl-location__discovery-signature {
+    margin-top: 17px;
+  }
+
+  .hl-location__discovery-row {
+    grid-template-columns:
+      20px
+      minmax(0, 1fr)
+      34px;
+
+    gap: 12px;
+
+    padding: 17px 0;
+  }
+
+  .hl-location__discovery-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hl-location__discovery-arrow svg {
+    width: 17px;
+  }
+
+
+  /* Closing */
+
+  .hl-location__closing {
+    padding-bottom: 22px;
+  }
+
+  .hl-location__closing-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 17px;
+
+    padding: 23px 0;
+  }
+
+  .hl-location__closing-grid h2 {
+    font-size:
+      clamp(2.8rem, 8vw, 3.7rem);
+  }
+
+  .hl-location__closing-note {
+    font-size: 0.52rem;
+
+    gap: 12px;
+
+    line-height: 1.6;
+  }
+
+  .hl-location__closing-note
+  span:last-child {
+    text-align: right;
+  }
+}
+
+
+/* =========================================================
+   18 — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+  .hl-location-map__groups button {
+    font-size: 0.62rem;
+
+    padding: 8px;
+  }
+
+  .hl-location-map__canvas {
+    min-height: 320px;
+  }
+
+  .hl-location__intro-heading h1 {
+    font-size: 2.85rem;
+  }
+}
+
+
+/* =========================================================
+   19 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hl-location *,
+  .hl-location *::before,
+  .hl-location *::after {
+    transition-duration: 0.01ms !important;
+
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   HALF LIGHT
+   LOCATION & DIRECTIONS — V1.1
+
+   UEE & EDITORIAL LAYOUT REFINEMENT
+
+   - Purposeful use of space
+   - Balanced typography
+   - Stable map composition
+   - Compact information hierarchy
+   - Accessible controls
+   ========================================================= */
+
+
+/* =========================================================
+   01 — REFINED DESIGN TOKENS
+   ========================================================= */
+
+.hl-location--refined {
+  --location-section-gap:
+    clamp(36px, 4vw, 58px);
+
+  --location-title-size:
+    clamp(3rem, 4.2vw, 4.2rem);
+
+  --location-heading-size:
+    clamp(2.15rem, 3vw, 3.15rem);
+
+  --location-subheading-size:
+    clamp(1.55rem, 2.1vw, 2.2rem);
+
+  --location-body-size: 0.95rem;
+
+  --location-caption-size: 0.68rem;
+}
+
+
+/* =========================================================
+   02 — SHARED TYPOGRAPHY & SPACING
+   ========================================================= */
+
+.hl-location--refined
+.hl-location__chapter-label {
+  padding-bottom: 13px;
+
+  font-size: 0.66rem;
+
+  letter-spacing: 0.11em;
+}
+
+.hl-location--refined
+.hl-location__kicker {
+  font-size: 0.66rem;
+
+  letter-spacing: 0.12em;
+}
+
+.hl-location--refined
+.hl-location__section-heading {
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 21px 0 22px;
+}
+
+.hl-location--refined
+.hl-location__section-heading h2 {
+  font-size: var(--location-heading-size);
+
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+}
+
+.hl-location--refined
+.hl-location__section-heading > p {
+  max-width: 340px;
+
+  margin: 0;
+
+  font-size: 0.87rem;
+
+  line-height: 1.65;
+}
+
+.hl-location--refined
+.hl-location__text-link {
+  gap: 9px;
+
+  min-height: 36px;
+
+  align-items: center;
+
+  padding-bottom: 4px;
+
+  font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   03 — UNIFIED INTRODUCTION
+
+   Keep the map close to the top of the page.
+   ========================================================= */
+
+.hl-location--refined
+.hl-location__intro--unified {
+  padding-top:
+    calc(var(--header-height, 88px) + 22px);
+}
+
+.hl-location--refined
+.hl-location__intro-grid {
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  align-items: center;
+
+  gap: clamp(30px, 5vw, 75px);
+
+  padding: 22px 0 24px;
+}
+
+.hl-location--refined
+.hl-location__intro-heading
+.hl-location__kicker {
+  margin-bottom: 10px;
+}
+
+.hl-location--refined
+.hl-location__intro-heading h1 {
+  margin: 0;
+
+  font-size: var(--location-title-size);
+
+  line-height: 1.02;
+
+  letter-spacing: -0.035em;
+}
+
+.hl-location--refined
+.hl-location__intro-copy {
+  width: 100%;
+
+  padding: 4px 0 4px 24px;
+}
+
+.hl-location--refined
+.hl-location__coordinates {
+  margin-bottom: 8px;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.1em;
+}
+
+.hl-location--refined
+.hl-location__intro-copy h2 {
+  font-size:
+    clamp(1.75rem, 2.35vw, 2.55rem);
+
+  line-height: 1.1;
+}
+
+.hl-location--refined
+.hl-location__intro-copy p {
+  max-width: 440px;
+
+  margin: 10px 0 0;
+
+  font-size: var(--location-body-size);
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   04 — INTEGRATED MAP
+   ========================================================= */
+
+.hl-location__integrated-map {
+  min-width: 0;
+
+  scroll-margin-top:
+    calc(var(--header-height, 88px) + 20px);
+}
+
+.hl-location__map-heading {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 17px 0 16px;
+
+  border-top:
+    1px solid var(--location-line);
+}
+
+.hl-location__map-heading
+.hl-location__kicker {
+  margin-bottom: 7px;
+}
+
+.hl-location__map-heading h2 {
+  font-size:
+    clamp(1.9rem, 2.65vw, 2.8rem);
+
+  line-height: 1.1;
+}
+
+.hl-location__map-heading > p {
+  max-width: 345px;
+
+  margin: 0;
+
+  color: var(--location-muted);
+
+  font-size: 0.84rem;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   05 — MAP FILTER CONTROLS
+
+   Comfortable click targets.
+   No oversized decorative containers.
+   ========================================================= */
+
+.hl-location--refined
+.hl-location-map__toolbar {
+  gap: 15px;
+
+  padding-bottom: 11px;
+}
+
+.hl-location--refined
+.hl-location-map__groups {
+  gap: 7px;
+}
+
+.hl-location--refined
+.hl-location-map__groups button {
+  min-height: 44px;
+
+  padding: 9px 17px;
+
+  font-size: 0.81rem;
+
+  border-radius: 4px;
+}
+
+.hl-location--refined
+.hl-location-map__reset {
+  min-height: 44px;
+
+  font-size: 0.76rem;
+}
+
+
+/* =========================================================
+   06 — MAP COMPOSITION
+
+   Stable dimensions across destination selections.
+   More usable geographical space.
+   ========================================================= */
+
+.hl-location--refined
+.hl-location-map__composition {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    clamp(300px, 29%, 375px);
+
+  align-items: stretch;
+
+  height:
+    clamp(440px, 53svh, 560px);
+
+  min-height: 0;
+}
+
+.hl-location--refined
+.hl-location-map__canvas {
+  height: 100%;
+
+  min-height: 0;
+}
+
+.hl-location--refined
+.hl-location-map__information {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  height: 100%;
+
+  padding: clamp(19px, 2vw, 27px);
+
+  overflow-y: auto;
+
+  overscroll-behavior-y: auto;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--location-line)
+    transparent;
+}
+
+.hl-location--refined
+.hl-location-map__selected {
+  flex-shrink: 0;
+
+  padding-bottom: 18px;
+}
+
+.hl-location--refined
+.hl-location-map__selected-label {
+  margin-bottom: 10px;
+
+  font-size: 0.64rem;
+}
+
+.hl-location--refined
+.hl-location-map__selected h3 {
+  font-size:
+    clamp(1.7rem, 2.3vw, 2.35rem);
+
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
+}
+
+.hl-location--refined
+.hl-location-map__region {
+  margin-top: 7px;
+
+  font-size: 0.76rem;
+}
+
+.hl-location--refined
+.hl-location-map__selected > p {
+  margin-top: 12px;
+
+  font-size: 0.88rem;
+
+  line-height: 1.7;
+}
+
+.hl-location--refined
+.hl-location-map__selected
+.hl-location-map__note {
+  margin-top: 10px;
+
+  font-size: 0.74rem;
+
+  line-height: 1.6;
+}
+
+.hl-location--refined
+.hl-location-map__directions {
+  min-height: 44px;
+
+  margin-top: 15px;
+
+  padding: 10px 12px;
+
+  font-size: 0.8rem;
+}
+
+
+/* =========================================================
+   07 — MAP DESTINATION INDEX
+   ========================================================= */
+
+.hl-location--refined
+.hl-location-map__places {
+  flex-shrink: 0;
+
+  margin-top: auto;
+
+  padding-top: 14px;
+}
+
+.hl-location--refined
+.hl-location-map__places-title {
+  margin-bottom: 8px;
+
+  font-size: 0.65rem;
+}
+
+.hl-location--refined
+.hl-location-map__place {
+  min-height: 44px;
+
+  gap: 8px;
+
+  padding: 8px 0;
+
+  font-size: 0.81rem;
+}
+
+.hl-location--refined
+.hl-location-map__place-number {
+  font-size: 0.67rem;
+}
+
+.hl-location--refined
+.hl-location-map__footer {
+  padding: 10px 0 0;
+
+  font-size: 0.64rem;
+}
+
+.hl-location--refined
+.hl-location-map__controls button {
+  width: 44px;
+  height: 44px;
+}
+
+
+/* =========================================================
+   08 — GETTING HERE
+
+   Horizontal title alignment.
+   Balanced descriptions and actions.
+   ========================================================= */
+
+.hl-location--refined
+.hl-location__transport-grid {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: clamp(25px, 3.5vw, 50px);
+
+  align-items: stretch;
+}
+
+.hl-location--refined
+.hl-location__transport-item {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  border-top:
+    1px solid var(--location-line);
+}
+
+.hl-location--refined
+.hl-location__transport-item article {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  flex: 1;
+
+  padding: 17px 0 0;
+
+  height: auto;
+}
+
+.hl-location--refined
+.hl-location__transport-top {
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 11px;
+}
+
+.hl-location__transport-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+}
+
+.hl-location__transport-title svg {
+  flex-shrink: 0;
+}
+
+.hl-location--refined
+.hl-location__transport-item h3 {
+  font-size: var(--location-subheading-size);
+
+  line-height: 1.15;
+
+  letter-spacing: -0.02em;
+}
+
+.hl-location__transport-number {
+  color: var(--location-muted);
+
+  font-size: 0.66rem;
+
+  letter-spacing: 0.1em;
+}
+
+.hl-location__transport-content {
+  flex: 1;
+
+  width: 100%;
+
+  padding-bottom: 12px;
+}
+
+.hl-location--refined
+.hl-location__transport-subtitle {
+  margin-top: 0;
+
+  font-size: 0.88rem;
+
+  line-height: 1.55;
+}
+
+.hl-location--refined
+.hl-location__transport-item p {
+  margin: 10px 0 0;
+
+  font-size: var(--location-body-size);
+
+  line-height: 1.75;
+}
+
+.hl-location--refined
+.hl-location__transport-item
+.hl-location__transport-note {
+  margin-top: 10px;
+
+  color: var(--location-muted);
+
+  font-size: 0.76rem;
+
+  line-height: 1.6;
+}
+
+.hl-location--refined
+.hl-location__transport-item
+.hl-location__text-link {
+  margin-top: auto;
+}
+
+
+/* =========================================================
+   09 — COASTAL DISCOVERIES
+
+   A compact editorial index.
+   No boxed cards or redundant introduction.
+   ========================================================= */
+
+.hl-location--refined
+.hl-location__discovery-grid--editorial {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 0;
+
+  padding: 0;
+
+  border-top:
+    1px solid var(--location-line);
+
+  border-bottom:
+    1px solid var(--location-line);
+}
+
+.hl-location__destination-item {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding:
+    20px
+    clamp(18px, 2.5vw, 35px);
+}
+
+.hl-location__destination-item:first-child {
+  padding-left: 0;
+}
+
+.hl-location__destination-item:last-child {
+  padding-right: 0;
+}
+
+.hl-location__destination-item + 
+.hl-location__destination-item {
+  border-left:
+    1px solid var(--location-line);
+}
+
+.hl-location__destination-item article {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.hl-location__destination-meta {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-height: 20px;
+
+  margin-bottom: 12px;
+
+  color: var(--location-accent);
+
+  font-size: 0.62rem;
+
+  letter-spacing: 0.08em;
+
+  line-height: 1.5;
+}
+
+.hl-location__destination-meta svg {
+  flex-shrink: 0;
+}
+
+.hl-location--refined
+.hl-location__destination-item h3 {
+  font-size: var(--location-subheading-size);
+
+  line-height: 1.1;
+
+  letter-spacing: -0.025em;
+}
+
+.hl-location__destination-region {
+  display: block;
+
+  margin-top: 6px;
+
+  color: var(--location-accent);
+
+  font-size: 0.76rem;
+}
+
+.hl-location__destination-item p {
+  flex: 1;
+
+  margin: 11px 0 15px;
+
+  color: var(--location-muted);
+
+  font-size: var(--location-body-size);
+
+  line-height: 1.75;
+}
+
+.hl-location__destination-item
+.hl-location__text-link {
+  margin-top: auto;
+}
+
+
+/* =========================================================
+   10 — JOURNEY CLOSING
+
+   Compact, functional final section.
+   ========================================================= */
+
+.hl-location--refined
+.hl-location__closing {
+  padding-bottom: 24px;
+}
+
+.hl-location--refined
+.hl-location__closing-grid {
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 25px 0;
+}
+
+.hl-location--refined
+.hl-location__closing-grid h2 {
+  font-size: var(--location-heading-size);
+
+  line-height: 1.1;
+}
+
+.hl-location__closing-intro {
+  max-width: 520px;
+
+  margin: 10px 0 0;
+
+  color: var(--location-muted);
+
+  font-size: var(--location-body-size);
+
+  line-height: 1.7;
+}
+
+.hl-location--refined
+.hl-location__closing-actions {
+  justify-content: flex-end;
+
+  gap: 14px 20px;
+
+  margin-top: 0;
+}
+
+.hl-location--refined
+.hl-location__primary-action {
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  font-size: 0.81rem;
+}
+
+.hl-location--refined
+.hl-location__closing-note {
+  padding: 13px 0;
+
+  font-size: 0.64rem;
+}
+
+
+/* =========================================================
+   11 — SHORT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media
+  (min-width: 1001px)
+  and (max-height: 850px) {
+
+  .hl-location--refined {
+    --location-section-gap: 42px;
+
+    --location-title-size:
+      clamp(2.9rem, 3.8vw, 3.7rem);
+
+    --location-heading-size:
+      clamp(2.15rem, 2.85vw, 2.9rem);
+  }
+
+  .hl-location--refined
+  .hl-location__intro-grid {
+    padding: 18px 0 20px;
+  }
+
+  .hl-location--refined
+  .hl-location__intro--unified {
+    padding-top:
+      calc(var(--header-height, 88px) + 18px);
+  }
+
+  .hl-location__map-heading {
+    padding: 14px 0;
+  }
+
+  .hl-location--refined
+  .hl-location-map__composition {
+    height:
+      clamp(420px, 51svh, 490px);
+  }
+
+  .hl-location--refined
+  .hl-location-map__information {
+    padding: 18px;
+  }
+}
+
+
+/* =========================================================
+   12 — TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .hl-location--refined {
+    --location-section-gap: 40px;
+
+    --location-title-size:
+      clamp(2.8rem, 5.3vw, 4rem);
+
+    --location-heading-size:
+      clamp(2.1rem, 4vw, 3rem);
+
+    --location-subheading-size:
+      clamp(1.6rem, 2.8vw, 2rem);
+  }
+
+  .hl-location--refined
+  .hl-location__intro-grid {
+    gap: 25px;
+  }
+
+  .hl-location--refined
+  .hl-location__intro-copy {
+    padding-left: 20px;
+  }
+
+  .hl-location--refined
+  .hl-location-map__composition {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(260px, 33%);
+
+    height: 480px;
+  }
+
+  .hl-location--refined
+  .hl-location-map__information {
+    padding: 17px;
+  }
+
+  .hl-location--refined
+  .hl-location__transport-grid {
+    gap: 22px;
+  }
+
+  .hl-location__transport-title {
+    gap: 8px;
+  }
+
+  .hl-location__transport-title svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .hl-location__destination-item {
+    padding: 17px 18px;
+  }
+
+  .hl-location--refined
+  .hl-location__closing-actions {
+    justify-content: flex-start;
+  }
+}
+
+
+/* =========================================================
+   13 — MOBILE
+
+   Natural document flow.
+   No compressed text or nested information scrolling.
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .hl-location--refined {
+    --location-section-gap: 36px;
+
+    --location-title-size:
+      clamp(2.7rem, 8.5vw, 3.5rem);
+
+    --location-heading-size:
+      clamp(2rem, 6.8vw, 2.7rem);
+
+    --location-subheading-size:
+      clamp(1.7rem, 5.5vw, 2.1rem);
+
+    --location-body-size: 0.94rem;
+  }
+
+  .hl-location--refined
+  .hl-location__intro--unified {
+    padding-top:
+      calc(var(--header-height, 88px) + 17px);
+  }
+
+  .hl-location--refined
+  .hl-location__chapter-label {
+    font-size: 0.57rem;
+
+    letter-spacing: 0.08em;
+  }
+
+  .hl-location--refined
+  .hl-location__chapter-note {
+    max-width: 135px;
+  }
+
+  .hl-location--refined
+  .hl-location__intro-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 19px;
+
+    padding: 21px 0;
+  }
+
+  .hl-location--refined
+  .hl-location__intro-copy {
+    padding: 0 0 0 14px;
+  }
+
+  .hl-location--refined
+  .hl-location__intro-copy h2 {
+    font-size: 1.9rem;
+  }
+
+  .hl-location--refined
+  .hl-location__coordinates {
+    font-size: 0.67rem;
+  }
+
+  .hl-location__map-heading {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    padding: 16px 0 13px;
+  }
+
+  .hl-location__map-heading h2 {
+    font-size: 2rem;
+  }
+
+  .hl-location__map-heading > p {
+    max-width: 100%;
+
+    font-size: 0.85rem;
+  }
+
+  .hl-location--refined
+  .hl-location__section-heading {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    padding: 18px 0;
+  }
+
+  .hl-location--refined
+  .hl-location__section-heading > p {
+    max-width: 100%;
+  }
+
+
+  /* Map */
+
+  .hl-location--refined
+  .hl-location-map__toolbar {
+    gap: 6px;
+  }
+
+  .hl-location--refined
+  .hl-location-map__groups {
+    gap: 5px;
+  }
+
+  .hl-location--refined
+  .hl-location-map__groups button {
+    min-height: 44px;
+
+    padding: 7px 9px;
+
+    font-size: 0.71rem;
+  }
+
+  .hl-location--refined
+  .hl-location-map__reset {
+    flex-shrink: 0;
+
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .hl-location--refined
+  .hl-location-map__composition {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    height: auto;
+
+    min-height: 0;
+  }
+
+  .hl-location--refined
+  .hl-location-map__canvas {
+    height: clamp(310px, 48svh, 420px);
+
+    min-height: 0;
+  }
+
+  .hl-location--refined
+  .hl-location-map__information {
+    height: auto;
+
+    padding: 18px;
+
+    overflow: visible;
+  }
+
+  .hl-location--refined
+  .hl-location-map__selected h3 {
+    font-size: 2rem;
+  }
+
+  .hl-location--refined
+  .hl-location-map__selected > p {
+    font-size: 0.89rem;
+  }
+
+  .hl-location--refined
+  .hl-location-map__footer {
+    font-size: 0.55rem;
+  }
+
+
+  /* Transport */
+
+  .hl-location--refined
+  .hl-location__transport-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .hl-location--refined
+  .hl-location__transport-item article {
+    padding-top: 15px;
+  }
+
+  .hl-location--refined
+  .hl-location__transport-top {
+    margin-bottom: 8px;
+  }
+
+  .hl-location__transport-content {
+    padding-bottom: 8px;
+  }
+
+
+  /* Destinations */
+
+  .hl-location--refined
+  .hl-location__discovery-grid--editorial {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .hl-location__destination-item,
+  .hl-location__destination-item:first-child,
+  .hl-location__destination-item:last-child {
+    padding: 18px 0;
+  }
+
+  .hl-location__destination-item +
+  .hl-location__destination-item {
+    border-left: 0;
+
+    border-top:
+      1px solid var(--location-line);
+  }
+
+  .hl-location__destination-meta {
+    margin-bottom: 9px;
+  }
+
+  .hl-location__destination-item p {
+    margin: 9px 0 10px;
+  }
+
+
+  /* Closing */
+
+  .hl-location--refined
+  .hl-location__closing-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 14px;
+
+    padding: 20px 0;
+  }
+
+  .hl-location--refined
+  .hl-location__closing-actions {
+    justify-content: flex-start;
+
+    gap: 10px 18px;
+  }
+
+  .hl-location--refined
+  .hl-location__closing-note {
+    font-size: 0.55rem;
+
+    gap: 12px;
+  }
+}
+
+
+/* =========================================================
+   14 — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 390px) {
+
+  .hl-location--refined
+  .hl-location-map__toolbar {
+    flex-wrap: wrap;
+  }
+
+  .hl-location--refined
+  .hl-location-map__groups {
+    flex: 1 1 auto;
+  }
+
+  .hl-location--refined
+  .hl-location-map__groups button {
+    font-size: 0.66rem;
+
+    padding: 7px 8px;
+  }
+
+  .hl-location--refined
+  .hl-location-map__canvas {
+    height: 320px;
+  }
+}
+
+
+/* =========================================================
+   15 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hl-location--refined *,
+  .hl-location--refined *::before,
+  .hl-location--refined *::after {
+    transition-duration: 0.01ms !important;
+
+    animation-duration: 0.01ms !important;
+  }
+}

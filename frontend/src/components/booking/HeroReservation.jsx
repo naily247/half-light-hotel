@@ -217,7 +217,7 @@ function GuestCounter({
           type="button"
           onClick={onDecrease}
           disabled={!canDecrease}
-          aria-label={`Remove ${label.toLowerCase().slice(0, -1)}`}
+          aria-label={`Remove ${label === "Children" ? "child" : "adult"}`}
         >
           <Minus size={15} />
         </button>
@@ -228,7 +228,7 @@ function GuestCounter({
           type="button"
           onClick={onIncrease}
           disabled={!canIncrease}
-          aria-label={`Add ${label.toLowerCase().slice(0, -1)}`}
+          aria-label={`Add ${label === "Children" ? "child" : "adult"}`}
         >
           <Plus size={15} />
         </button>
@@ -332,7 +332,7 @@ function HeroReservation() {
       guests: String(totalGuests),
     });
 
-    navigate(`/booking?${params.toString()}`);
+    navigate(`/?${params.toString()}#accommodation`);
   };
 
   const togglePanel = (name) => {
@@ -346,19 +346,25 @@ function HeroReservation() {
       className="hero-reservation"
       ref={panelRef}
     >
-      <div className="hero-reservation__heading">
-        <div>
-          <span className="hero-reservation__eyebrow">
-            Reservations / Half Light
-          </span>
+<div className="hero-reservation__heading">
+  <div className="hero-reservation__heading-copy">
+    <span className="hero-reservation__eyebrow">
+      Your time at Half Light
+    </span>
 
-          <h2>Make room for a little quiet.</h2>
-        </div>
+    <h2>
+      A stay, <em>your way.</em>
+    </h2>
+  </div>
 
-        <span className="hero-reservation__aside">
-          Your stay begins here.
-        </span>
-      </div>
+  <div className="hero-reservation__aside">
+    <span className="hero-reservation__aside-rule" />
+
+    <span>
+      Make the coast your own.
+    </span>
+  </div>
+</div>
 
       <form
         className="hero-reservation__form"
@@ -376,7 +382,7 @@ function HeroReservation() {
             aria-label={`Arrival: ${formatDate(checkIn)}`}
           >
             <span className="hero-reservation__label">
-              Arrival
+              Check-in
             </span>
 
             <span className="hero-reservation__value">
@@ -411,7 +417,7 @@ function HeroReservation() {
             aria-label={`Departure: ${formatDate(checkOut)}`}
           >
             <span className="hero-reservation__label">
-              Departure
+              Check-out
             </span>
 
             <span className="hero-reservation__value">
@@ -518,7 +524,7 @@ function HeroReservation() {
           type="submit"
           className="hero-reservation__submit"
         >
-          <span>Check availability</span>
+          <span>Explore stays</span>
           <ArrowUpRight
             size={19}
             strokeWidth={1.5}

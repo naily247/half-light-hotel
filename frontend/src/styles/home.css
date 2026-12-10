@@ -607,3 +607,609 @@
     letter-spacing: 0.08em;
   }
 }
+
+/* =========================================================
+   HALF LIGHT V2.0
+   DAYLIGHT × AFTERGLOW CINEMATIC HERO
+   ========================================================= */
+
+.home-page {
+  background: var(--theme-page);
+}
+
+/* =========================================================
+   01 — HERO COMPOSITION
+   ========================================================= */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100svh;
+
+  background: var(--hl-midnight-tide);
+  color: var(--theme-hero-text);
+
+  overflow: visible;
+}
+
+/* =========================================================
+   02 — THEME PHOTOGRAPHY
+   ========================================================= */
+
+.home-hero__image-frame {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  transform-origin: center center;
+}
+
+.home-hero__image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  object-fit: cover;
+
+  transform: none;
+
+  transition:
+    opacity 1100ms
+    var(--ease-standard);
+}
+
+.home-hero__image--daylight {
+  z-index: 0;
+  opacity: 1;
+
+  object-position: center center;
+}
+
+.home-hero__image--afterglow {
+  z-index: 1;
+  opacity: 0;
+
+  object-position: center center;
+}
+
+.home-hero--afterglow
+.home-hero__image--afterglow {
+  opacity: 1;
+}
+
+/* =========================================================
+   03 — PHOTOGRAPHIC OVERLAYS
+   ========================================================= */
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background: none;
+  pointer-events: none;
+}
+
+.home-hero__shade {
+  position: absolute;
+  inset: 0;
+
+  transition:
+    opacity 1100ms
+    var(--ease-standard);
+}
+
+/* Daylight: preserve the natural coastal colours */
+
+.home-hero__shade--daylight {
+  opacity: 1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 26, 28, 0.73) 0%,
+      rgba(8, 26, 28, 0.44) 29%,
+      rgba(8, 26, 28, 0.08) 65%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 26, 28, 0.30) 0%,
+      transparent 25%,
+      transparent 75%,
+      rgba(8, 26, 28, 0.35) 100%
+    );
+}
+
+/* Afterglow: preserve the sculpture illumination */
+
+.home-hero__shade--afterglow {
+  opacity: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 14, 23, 0.30) 0%,
+      rgba(4, 14, 23, 0.10) 40%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 14, 23, 0.18) 0%,
+      transparent 30%,
+      transparent 85%,
+      rgba(4, 14, 23, 0.18) 100%
+    );
+}
+
+.home-hero--afterglow
+.home-hero__shade--daylight {
+  opacity: 0;
+}
+
+.home-hero--afterglow
+.home-hero__shade--afterglow {
+  opacity: 1;
+}
+
+/* =========================================================
+   04 — EDITORIAL CONTENT
+   ========================================================= */
+
+.home-hero__content {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 100svh;
+
+  padding-top: calc(var(--header-height) + 32px);
+  padding-bottom: 190px;
+}
+
+.home-hero__copy {
+  width: min(720px, 53%);
+}
+
+.home-hero__eyebrow {
+  margin-top: -40px;
+  margin-bottom: 26px;
+  margin-left: -40px;
+
+  color: var(--hl-luminous-pearl);
+
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+  letter-spacing: 0.19em;
+
+  text-transform: uppercase;
+
+  transition: color var(--theme-transition);
+}
+
+.home-hero--afterglow
+.home-hero__eyebrow {
+  color: var(--hl-champagne-gold);
+}
+
+/* =========================================================
+   05 — SIGNATURE HEADLINE
+   ========================================================= */
+
+.home-hero__title {
+  width: 100%;
+  max-width: none;
+
+  margin: 0 0 32px;
+
+  color: var(--theme-hero-text);
+
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 6.5vw, 7rem);
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.home-hero__title-line {
+  display: block;
+
+  padding-bottom: 0.15em;
+
+  overflow: hidden;
+}
+
+.home-hero__title-line--soft {
+  margin-top: -0.065em;
+}
+
+.home-hero__title-main,
+.home-hero__title-soft {
+  display: block;
+
+  white-space: normal;
+
+  overflow-wrap: normal;
+  will-change: auto;
+}
+
+.home-hero__title-soft {
+  margin-left: clamp(25px, 4vw, 65px);
+
+  color: var(--theme-hero-accent);
+
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+
+  transition: color var(--theme-transition);
+}
+
+/* =========================================================
+   06 — SUPPORTING COPY
+   ========================================================= */
+
+.home-hero__intro {
+  width: min(430px, 100%);
+
+  margin-left: clamp(25px, 4vw, 65px);
+  padding-left: 22px;
+
+  border-left: 1px solid
+    rgba(247, 242, 233, 0.42);
+}
+
+.home-hero__intro p {
+  max-width: 440px;
+
+  margin: 0 0 26px;
+
+  color: var(--theme-hero-muted);
+
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.home-hero__discover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+
+  gap: 14px;
+  padding: 0 18px;
+
+  border: 1px solid rgba(247, 242, 233, 0.36);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+
+  color: var(--theme-hero-text);
+
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.home-hero__discover:hover {
+  color: var(--hl-deep-ocean);
+  background: var(--hl-luminous-pearl);
+  border-color: var(--hl-luminous-pearl);
+  transform: translateY(-1px);
+}
+
+.home-hero__discover svg {
+  transition: transform var(--transition-base);
+}
+
+.home-hero__discover:hover svg {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   07 — PHOTOGRAPHIC SIGNATURE
+   ========================================================= */
+
+.home-hero__signature {
+  position: absolute;
+
+  right: 0;
+  bottom: 114px;
+  left: 0;
+
+  z-index: 2;
+
+  display: flex;
+  justify-content: flex-end;
+
+  pointer-events: none;
+}
+
+.home-hero__signature-inner {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.home-hero__signature-rule {
+  width: 36px;
+  height: 1px;
+
+  background: var(--hl-champagne-gold);
+}
+
+.home-hero__signature-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  color: var(--theme-hero-text);
+}
+
+.home-hero__signature-text span:first-child {
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.home-hero__signature-text span:last-child {
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+/* =========================================================
+   08 — COASTAL RESERVATION TRANSITION
+   ========================================================= */
+
+.home-hero__booking-wrap {
+  position: relative;
+
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  z-index: 5;
+
+  margin-top: -126px;
+
+  padding-bottom: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 126px,
+    var(--theme-page) 126px
+  );
+}
+
+.home-hero__booking-wrap .site-container {
+  position: relative;
+
+  width: min(
+    calc(100% - (var(--page-gutter) * 2)),
+    var(--container-max)
+  );
+
+  margin-inline: auto;
+}
+
+/* Spacing before the welcome section */
+
+.home-intro {
+  padding-top: clamp(76px, 7vw, 110px);
+
+  background: var(--theme-page);
+  color: var(--theme-heading);
+
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+/* =========================================================
+   09 — TABLET
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .home-hero__copy {
+    width: min(620px, 72%);
+  }
+
+  .home-hero__title {
+    font-size: clamp(3.5rem, 7vw, 5.8rem);
+  }
+
+  .home-hero__content {
+    padding-bottom: 200px;
+  }
+
+  .home-hero__signature {
+    bottom: 135px;
+  }
+
+  .home-hero__image--afterglow {
+    object-position: 60% center;
+  }
+
+.home-hero__booking-wrap {
+  bottom: auto;
+
+  margin-top: -110px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 110px,
+    var(--theme-page) 110px
+  );
+}
+
+.home-intro {
+  padding-top: 85px;
+}
+}
+
+/* =========================================================
+   10 — MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .home-hero__content {
+    min-height: max(650px, 90svh);
+
+    align-items: flex-end;
+
+    padding-top: 110px;
+    padding-bottom: 85px;
+  }
+
+  .home-hero__copy {
+    width: 100%;
+  }
+
+  .home-hero__image-frame,
+  .home-hero__overlay {
+    bottom: auto;
+
+    height: max(650px, 90svh);
+  }
+
+  .home-hero__image--daylight {
+    object-position: 65% center;
+  }
+
+  .home-hero__image--afterglow {
+    object-position: 77% center;
+  }
+
+  .home-hero__shade--daylight {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 26, 28, 0.30),
+        transparent 30%,
+        rgba(8, 26, 28, 0.12) 45%,
+        rgba(8, 26, 28, 0.88) 100%
+      );
+  }
+
+  .home-hero__shade--afterglow {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 14, 23, 0.22),
+        transparent 35%,
+        rgba(4, 14, 23, 0.18) 48%,
+        rgba(4, 14, 23, 0.90) 100%
+      );
+  }
+
+.home-hero__eyebrow {
+  margin-bottom: 16px;
+  margin-left: 0;
+  font-size: 0.72rem;
+}
+
+  .home-hero__title {
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    line-height: 1.04;
+
+    margin-bottom: 22px;
+  }
+
+  .home-hero__title-soft {
+    margin-left: 0;
+  }
+
+  .home-hero__intro {
+    width: 100%;
+
+    margin-left: 0;
+    padding-left: 15px;
+  }
+
+.home-hero__intro p {
+  max-width: 340px;
+
+  margin-bottom: 16px;
+
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+  .home-hero__signature {
+    display: none;
+  }
+
+.home-hero__booking-wrap {
+  position: relative;
+
+  inset: auto;
+
+  margin-top: -28px;
+  padding-bottom: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 28px,
+    var(--theme-page) 28px
+  );
+}
+
+.home-hero__booking-wrap .site-container {
+  width: calc(100% - 36px);
+}
+
+.home-intro {
+  padding-top: 64px;
+}
+}
+.home-hero__discover {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.74rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__image,
+  .home-hero__shade,
+  .home-hero__title-soft,
+  .home-hero__eyebrow {
+    transition: none !important;
+  }
+}
+

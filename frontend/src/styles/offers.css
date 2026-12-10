@@ -1,0 +1,2593 @@
+
+/* =========================================================
+   HALF LIGHT — THE ESCAPE CATALOGUE V2
+   Compact, experience-focused offer discovery.
+   ========================================================= */
+
+
+/* =========================================================
+   01 — PAGE FOUNDATION
+   ========================================================= */
+
+.escape-page {
+  --escape-gutter: clamp(24px, 4.2vw, 80px);
+  --escape-max-width: 1500px;
+  --escape-header: var(--header-height, 96px);
+
+  --escape-bg: var(--theme-page, #f7f2e9);
+  --escape-text: var(--theme-heading, #102f33);
+  --escape-muted: var(--theme-text-muted, #506563);
+  --escape-accent: #873d37;
+  --escape-surface: #ece7dc;
+
+  --escape-line: color-mix(
+    in srgb,
+    var(--escape-text) 17%,
+    transparent
+  );
+
+  width: 100%;
+  position: relative;
+
+  background: var(--escape-bg);
+  color: var(--escape-text);
+
+  font-family: var(--font-body, Georgia, serif);
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+
+.escape-page--afterglow {
+  --escape-bg: #10282e;
+  --escape-text: #f7f2e9;
+  --escape-muted: #b9c8c2;
+  --escape-accent: #e5c28a;
+  --escape-surface: #19343a;
+
+  color-scheme: dark;
+}
+
+
+.escape-page *,
+.escape-page *::before,
+.escape-page *::after {
+  box-sizing: border-box;
+}
+
+
+.escape-page :is(
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  dl,
+  dd
+) {
+  margin: 0;
+}
+
+
+.escape-page :is(h1, h2, h3) {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: inherit;
+}
+
+
+.escape-page em {
+  font-family: var(--font-editorial, Georgia, serif);
+  font-weight: 400;
+  font-style: italic;
+}
+
+
+.escape-page p {
+  line-height: 1.65;
+}
+
+
+.escape-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.escape-page ul {
+  list-style: none;
+  padding: 0;
+}
+
+
+.escape-page :is(
+  button,
+  input,
+  select,
+  textarea
+) {
+  font: inherit;
+}
+
+
+.escape-page button {
+  cursor: pointer;
+}
+
+
+.escape-page button svg,
+.escape-page a svg {
+  flex-shrink: 0;
+}
+
+
+.escape-page :is(
+  button,
+  a,
+  input,
+  textarea
+):focus-visible {
+  outline: 2px solid var(--escape-accent);
+  outline-offset: 4px;
+}
+
+
+.escape-page [hidden] {
+  display: none !important;
+}
+
+
+.escape-container {
+  width: min(
+    calc(100% - var(--escape-gutter) * 2),
+    var(--escape-max-width)
+  );
+
+  margin-inline: auto;
+}
+
+
+.escape-kicker {
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5 !important;
+
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   02 — COMPACT OPENING
+
+   No full-screen hero or decorative counter.
+   ========================================================= */
+
+.escape-opening {
+  padding-top: calc(
+    var(--escape-header) + 24px
+  );
+
+  padding-bottom: 24px;
+}
+
+
+.escape-breadcrumb {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--escape-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+  font-size: 11px;
+}
+
+
+.escape-breadcrumb a:hover {
+  color: var(--escape-accent);
+}
+
+
+.escape-breadcrumb > span {
+  color: var(--escape-accent);
+}
+
+
+.escape-opening__composition {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding-top: clamp(24px, 2.8vw, 40px);
+}
+
+
+.escape-opening__composition > div:first-child {
+  min-width: 0;
+}
+
+
+.escape-opening__composition .escape-kicker {
+  margin-bottom: 12px;
+
+  color: var(--escape-accent);
+}
+
+
+.escape-opening h1 {
+  font-size: clamp(43px, 5vw, 82px);
+
+  line-height: 1.02;
+
+  letter-spacing: -0.045em;
+}
+
+
+.escape-opening h1 em {
+  color: var(--escape-accent);
+}
+
+
+.escape-opening__description {
+  max-width: 700px;
+
+  margin-top: 13px !important;
+
+  color: var(--escape-muted);
+
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+
+.escape-opening__location {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding-bottom: 4px;
+
+  color: var(--escape-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 11px;
+
+  white-space: nowrap;
+}
+
+
+.escape-opening__location svg {
+  color: var(--escape-accent);
+}
+
+
+/* =========================================================
+   03 — FILTER TOOLBAR
+   ========================================================= */
+
+.escape-collection {
+  padding-bottom: clamp(28px, 3.5vw, 55px);
+}
+
+
+.escape-toolbar {
+  display: flex;
+
+  align-items: center;
+
+  gap: 17px;
+
+  padding-block: 17px;
+
+  margin-bottom: 9px;
+
+  border-top: 1px solid var(--escape-line);
+  border-bottom: 1px solid var(--escape-line);
+}
+
+
+.escape-toolbar__heading {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 9px;
+
+  color: var(--escape-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 11px;
+}
+
+
+.escape-toolbar__heading svg {
+  color: var(--escape-accent);
+}
+
+
+.escape-filters {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 6px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.escape-filter {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 37px;
+
+  padding: 8px 15px;
+
+  border: 1px solid var(--escape-line);
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: var(--escape-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif) !important;
+
+  font-size: 11px !important;
+
+  white-space: nowrap;
+
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+
+.escape-filter:hover {
+  border-color: var(--escape-text);
+
+  color: var(--escape-text);
+}
+
+
+.escape-filter.is-active {
+  background: var(--escape-text);
+
+  border-color: var(--escape-text);
+
+  color: var(--escape-bg);
+}
+
+
+.escape-toolbar__results {
+  flex-shrink: 0;
+
+  color: var(--escape-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 11px;
+
+  white-space: nowrap;
+}
+
+
+.escape-toolbar__results strong {
+  color: var(--escape-accent);
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   04 — CATALOGUE GRID
+   ========================================================= */
+
+.escape-catalogue {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: clamp(18px, 1.8vw, 27px);
+
+  margin-top: 17px;
+}
+
+
+.escape-card {
+  --offer-line: color-mix(
+    in srgb,
+    var(--offer-text) 17%,
+    transparent
+  );
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--offer-line);
+
+  border-radius: 5px;
+
+  background: var(--offer-surface);
+
+  color: var(--offer-text);
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+
+.escape-card:focus-within {
+  border-color: var(--offer-accent);
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+  .escape-card:hover {
+    border-color: var(--offer-accent);
+
+    box-shadow:
+      0 8px 24px rgb(12 30 32 / 0.06);
+  }
+
+}
+
+
+/* =========================================================
+   05 — PHOTOGRAPHY
+
+   No repeated collection numbers or unnecessary text.
+   ========================================================= */
+
+.escape-card__visual {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 3;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 0;
+
+  overflow: hidden;
+
+  background: var(--offer-surface);
+
+  text-align: left;
+}
+
+
+.escape-card__visual img {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 650ms cubic-bezier(
+      0.22,
+      1,
+      0.36,
+      1
+    );
+}
+
+
+.escape-card__image-arrow {
+  position: absolute;
+
+  top: 13px;
+  right: 13px;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: #f7f2e9;
+
+  color: #10282e;
+
+  box-shadow:
+    0 2px 10px rgb(0 0 0 / 0.12);
+
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+  .escape-card__visual:hover img {
+    transform: scale(1.04);
+  }
+
+  .escape-card__visual:hover
+  .escape-card__image-arrow {
+    transform: rotate(8deg);
+
+    background: #10282e;
+
+    color: #f7f2e9;
+  }
+
+}
+
+
+.escape-card__visual:focus-visible {
+  outline-offset: -5px !important;
+}
+
+
+/* =========================================================
+   06 — OFFER INFORMATION
+
+   Natural spacing instead of artificial minimum heights.
+   ========================================================= */
+
+.escape-card__body {
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding: clamp(18px, 1.65vw, 25px);
+}
+
+
+.escape-card__category {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 11px;
+
+  color: var(--offer-accent);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+
+.escape-card__category-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--offer-accent);
+}
+
+
+.escape-card h2 {
+  font-size: clamp(29px, 2.45vw, 42px);
+
+  line-height: 1.08;
+
+  letter-spacing: -0.04em;
+
+  overflow-wrap: break-word;
+}
+
+
+.escape-card__tagline {
+  margin-top: 8px !important;
+
+  color: var(--offer-accent);
+
+  font-family: var(--font-editorial, Georgia, serif);
+
+  font-size: clamp(16px, 1.25vw, 20px);
+
+  font-style: italic;
+
+  line-height: 1.3 !important;
+}
+
+
+.escape-card__description {
+  margin-top: 12px !important;
+
+  color: var(--offer-muted);
+
+  font-size: 13px;
+
+  line-height: 1.6 !important;
+}
+
+
+/* =========================================================
+   07 — EXPERIENCE FACTS
+   ========================================================= */
+
+.escape-card__facts {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 9px 15px;
+
+  margin-top: 16px;
+
+  margin-bottom: 20px;
+}
+
+
+.escape-card__facts > span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--offer-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+
+.escape-card__facts svg {
+  color: var(--offer-accent);
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   08 — COMPACT CARD FOOTER
+
+   Flex spacing aligns the card actions without
+   separating headings, taglines and descriptions.
+   ========================================================= */
+
+.escape-card__footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-top: auto;
+
+  padding-top: 17px;
+
+  border-top: 1px solid var(--offer-line);
+}
+
+
+.escape-card__price {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+
+.escape-card__price > span {
+  color: var(--offer-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 9px;
+
+  letter-spacing: 0.05em;
+
+  text-transform: uppercase;
+}
+
+
+.escape-card__price strong {
+  color: var(--offer-text);
+
+  font-size: 12px;
+
+  line-height: 1.45;
+
+  font-weight: 500;
+}
+
+
+.escape-card__price small {
+  color: var(--offer-muted);
+
+  font-size: 10px;
+}
+
+
+.escape-card__action {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 10px;
+
+  min-height: 42px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--offer-accent);
+
+  border-radius: 3px;
+
+  background: transparent;
+
+  color: var(--offer-accent);
+
+  font-family: var(--font-ui, Arial, sans-serif) !important;
+
+  font-size: 11px !important;
+
+  font-weight: 500 !important;
+
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+
+.escape-card__action:hover {
+  background: var(--offer-accent);
+
+  color: var(--offer-surface);
+}
+
+
+.escape-card__action svg {
+  transition: transform 220ms ease;
+}
+
+
+.escape-card__action:hover svg {
+  transform: translate(2px, -2px);
+}
+
+
+.escape-collection__note {
+  margin-top: 21px !important;
+
+  color: var(--escape-muted);
+
+  font-size: 11px;
+
+  line-height: 1.6 !important;
+}
+
+
+/* =========================================================
+   09 — NATIVE PACKAGE DRAWER
+   ========================================================= */
+
+.escape-drawer {
+  --drawer-bg: #f7f2e9;
+  --drawer-text: #102f33;
+  --drawer-muted: #506563;
+  --drawer-accent: #873d37;
+  --drawer-surface: #eee8dd;
+
+  --drawer-line: color-mix(
+    in srgb,
+    var(--drawer-text) 17%,
+    transparent
+  );
+
+  position: fixed;
+
+  inset: 0 0 0 auto;
+
+  width: min(100%, 640px);
+
+  max-width: none;
+  max-height: none;
+
+  height: 100%;
+  height: 100dvh;
+
+  padding: 0;
+  margin: 0;
+
+  border: 0;
+
+  overflow: hidden;
+
+  background: transparent;
+
+  color: var(--drawer-text);
+}
+
+
+.escape-drawer--afterglow {
+  --drawer-bg: #10282e;
+  --drawer-text: #f7f2e9;
+  --drawer-muted: #b9c8c2;
+  --drawer-accent: #e5c28a;
+  --drawer-surface: #19343a;
+
+  color-scheme: dark;
+}
+
+
+.escape-drawer::backdrop {
+  background: rgb(5 20 23 / 0.60);
+
+  backdrop-filter: blur(3px);
+}
+
+
+.escape-drawer__shell {
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+
+  background: var(--drawer-bg);
+
+  color: var(--drawer-text);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   10 — DRAWER HEADER
+   ========================================================= */
+
+.escape-drawer__header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: 16px;
+
+  min-height: 60px;
+
+  padding: 10px 24px;
+
+  border-bottom: 1px solid var(--drawer-line);
+}
+
+
+.escape-drawer__back {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  min-height: 40px;
+
+  padding: 4px 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--drawer-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif) !important;
+
+  font-size: 12px !important;
+}
+
+
+.escape-drawer__back:hover {
+  color: var(--drawer-accent);
+}
+
+
+.escape-drawer__close {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid var(--drawer-line);
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--drawer-text);
+
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+
+.escape-drawer__close:hover {
+  background: var(--drawer-text);
+
+  color: var(--drawer-bg);
+}
+
+
+/* =========================================================
+   11 — SELECTED PACKAGE PHOTOGRAPH
+   ========================================================= */
+
+.escape-drawer__visual {
+  position: relative;
+
+  height: clamp(160px, 28dvh, 265px);
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+
+.escape-drawer__visual img {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+.escape-drawer__shade {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    rgb(8 25 31 / 0.12) 43%,
+    rgb(8 25 31 / 0.88) 100%
+  );
+}
+
+
+.escape-drawer__identity {
+  position: absolute;
+
+  right: 27px;
+  bottom: 23px;
+  left: 27px;
+
+  color: #fff8ef;
+}
+
+
+.escape-drawer__identity > span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #e5e8df;
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 10px;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+
+.escape-drawer__identity h2 {
+  color: #fff8ef;
+
+  font-size: clamp(34px, 4vw, 51px);
+
+  line-height: 1.03;
+}
+
+
+/* =========================================================
+   12 — DRAWER NAVIGATION
+   ========================================================= */
+
+.escape-drawer__tabs {
+  display: flex;
+
+  align-items: stretch;
+
+  flex-shrink: 0;
+
+  gap: 28px;
+
+  padding-inline: 27px;
+
+  border-bottom: 1px solid var(--drawer-line);
+
+  background: var(--drawer-bg);
+}
+
+
+.escape-drawer__tabs button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 52px;
+
+  padding: 10px 2px;
+
+  border: 0;
+
+  border-bottom: 2px solid transparent;
+
+  background: transparent;
+
+  color: var(--drawer-muted);
+
+  font-family: var(--font-ui, Arial, sans-serif) !important;
+
+  font-size: 12px !important;
+
+  font-weight: 500 !important;
+
+  transition:
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+
+.escape-drawer__tabs button:hover,
+.escape-drawer__tabs button.is-active {
+  color: var(--drawer-accent);
+}
+
+
+.escape-drawer__tabs button.is-active {
+  border-bottom-color: var(--drawer-accent);
+}
+
+
+/* =========================================================
+   13 — SCROLLABLE PACKAGE CONTENT
+   ========================================================= */
+
+.escape-drawer__content {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  padding: 25px 27px 32px;
+}
+
+
+.escape-overview__description {
+  color: var(--drawer-muted);
+
+  font-size: 14px;
+
+  line-height: 1.7 !important;
+}
+
+
+.escape-overview__facts {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 1px;
+
+  margin-top: 23px;
+
+  border: 1px solid var(--drawer-line);
+
+  background: var(--drawer-line);
+}
+
+
+.escape-overview__facts > div {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding: 14px 12px;
+
+  background: var(--drawer-bg);
+}
+
+
+.escape-overview__facts svg {
+  color: var(--offer-accent);
+}
+
+
+.escape-overview__facts span {
+  color: var(--drawer-muted);
+
+  font-size: 10px;
+}
+
+
+.escape-overview__facts strong {
+  color: var(--drawer-text);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  font-weight: 500;
+
+  overflow-wrap: break-word;
+}
+
+
+.escape-overview__section {
+  margin-top: 26px;
+}
+
+
+.escape-overview__section h3,
+.escape-package-enquiry h3 {
+  font-size: 29px;
+
+  letter-spacing: -0.025em;
+}
+
+
+.escape-overview__highlights {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 13px 16px;
+
+  margin-top: 17px !important;
+}
+
+
+.escape-overview__highlights li {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--drawer-text);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+.escape-overview__check {
+  display: grid;
+
+  place-items: center;
+
+  width: 23px;
+  height: 23px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--offer-surface);
+
+  color: var(--offer-accent);
+}
+
+
+/* =========================================================
+   14 — RATES AND CONDITIONS
+   ========================================================= */
+
+.escape-overview__conditions {
+  display: flex;
+
+  flex-direction: column;
+
+  margin-top: 15px !important;
+}
+
+
+.escape-overview__conditions > div {
+  display: flex;
+
+  align-items: baseline;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-block: 12px;
+
+  border-bottom: 1px solid var(--drawer-line);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+.escape-overview__conditions dt {
+  color: var(--drawer-muted);
+}
+
+
+.escape-overview__conditions dd {
+  color: var(--drawer-text);
+
+  font-weight: 500;
+
+  text-align: right;
+}
+
+
+.escape-overview__notice {
+  margin-top: 15px !important;
+
+  color: var(--drawer-muted);
+
+  font-size: 11px;
+
+  line-height: 1.65 !important;
+}
+
+
+.escape-overview__related {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 21px;
+
+  padding-bottom: 10px;
+
+  border-bottom:
+    1px solid var(--drawer-accent);
+
+  color: var(--drawer-accent) !important;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   15 — DRAWER FOOTER / PRIMARY ACTION
+   ========================================================= */
+
+.escape-drawer__footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: 17px;
+
+  padding: 17px 27px;
+
+  padding-bottom: max(
+    17px,
+    env(safe-area-inset-bottom)
+  );
+
+  border-top: 1px solid var(--drawer-line);
+
+  background: var(--drawer-bg);
+}
+
+
+.escape-drawer__footer > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+
+.escape-drawer__footer > div > span {
+  color: var(--drawer-muted);
+
+  font-size: 10px;
+}
+
+
+.escape-drawer__footer strong {
+  color: var(--drawer-text);
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  font-weight: 500;
+}
+
+
+.escape-primary-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 46px;
+
+  padding: 12px 18px;
+
+  border: 1px solid transparent;
+
+  border-radius: 3px;
+
+  background: var(--drawer-text);
+
+  color: var(--drawer-bg);
+
+  font-family: var(--font-ui, Arial, sans-serif) !important;
+
+  font-size: 12px !important;
+
+  font-weight: 500 !important;
+
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+
+.escape-primary-button:hover {
+  background: var(--drawer-accent);
+
+  color: var(--drawer-bg);
+}
+
+
+/* =========================================================
+   16 — CONTEXTUAL ENQUIRY
+   ========================================================= */
+
+.escape-package-enquiry__intro p {
+  margin-top: 12px;
+
+  color: var(--drawer-muted);
+
+  font-size: 13px;
+}
+
+
+.escape-package-form {
+  margin-top: 23px;
+}
+
+
+.escape-package-form__grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px 15px;
+}
+
+
+.escape-field {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+
+.escape-field--full {
+  grid-column: 1 / -1;
+}
+
+
+.escape-field label {
+  color: var(--drawer-text);
+
+  font-family: var(--font-ui, Arial, sans-serif);
+
+  font-size: 12px;
+}
+
+
+.escape-field :is(input, textarea) {
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 46px;
+
+  padding: 12px 13px;
+
+  border: 1px solid var(--drawer-line);
+
+  border-radius: 3px;
+
+  background: var(--drawer-surface);
+
+  color: var(--drawer-text);
+
+  font-size: 13px;
+}
+
+
+.escape-field :is(input, textarea):focus {
+  border-color: var(--drawer-accent);
+}
+
+
+.escape-field textarea {
+  min-height: 110px;
+
+  resize: vertical;
+
+  line-height: 1.6;
+}
+
+
+.escape-field :is(input, textarea)::placeholder {
+  color: var(--drawer-muted);
+}
+
+
+.escape-package-form__notice {
+  margin-top: 17px !important;
+
+  color: var(--drawer-muted);
+
+  font-size: 11px;
+
+  line-height: 1.6 !important;
+}
+
+
+.escape-package-form > .escape-primary-button {
+  width: 100%;
+
+  margin-top: 18px;
+}
+
+
+.escape-enquiry-draft {
+  margin-top: 25px;
+
+  padding: 18px;
+
+  border: 1px solid var(--drawer-line);
+
+  background: var(--drawer-surface);
+}
+
+
+.escape-enquiry-draft h3 {
+  font-size: 25px;
+}
+
+
+.escape-enquiry-draft textarea {
+  display: block;
+
+  width: 100%;
+
+  min-height: 180px;
+
+  margin-top: 15px;
+
+  padding: 12px;
+
+  border: 1px solid var(--drawer-line);
+
+  background: var(--drawer-bg);
+
+  color: var(--drawer-text);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+
+.escape-enquiry-draft .escape-primary-button {
+  width: 100%;
+
+  margin-top: 13px;
+}
+
+
+.escape-enquiry-draft p {
+  margin-top: 12px;
+
+  color: var(--drawer-accent);
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   17 — COMPACT PAGE ASSISTANCE
+
+   Replaces the oversized enquiry section
+   and duplicate closing invitation.
+   ========================================================= */
+
+.escape-assistance {
+  padding-bottom: clamp(28px, 3.5vw, 48px);
+}
+
+
+.escape-assistance__inner {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 23px 26px;
+
+  border: 1px solid var(--escape-line);
+
+  border-radius: 5px;
+
+  background: var(--escape-surface);
+}
+
+
+.escape-assistance__icon {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 56px;
+  height: 56px;
+
+  border: 1px solid var(--escape-line);
+
+  border-radius: 50%;
+
+  color: var(--escape-accent);
+}
+
+
+.escape-assistance__copy {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.escape-assistance__copy h2 {
+  font-size: clamp(25px, 2.5vw, 35px);
+}
+
+
+.escape-assistance__copy p {
+  margin-top: 6px;
+
+  color: var(--escape-muted);
+
+  font-size: 12px;
+}
+
+
+.escape-assistance__action {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 18px;
+
+  min-height: 44px;
+
+  padding: 11px 16px;
+
+  border: 1px solid var(--escape-accent);
+
+  border-radius: 3px;
+
+  color: var(--escape-accent) !important;
+
+  font-size: 11px;
+
+  flex-shrink: 0;
+
+  transition:
+    color 220ms ease,
+    background-color 220ms ease;
+}
+
+
+.escape-assistance__action:hover {
+  background: var(--escape-accent);
+
+  color: var(--escape-bg) !important;
+}
+
+
+/* =========================================================
+   18 — DESKTOP ADAPTATION
+   ========================================================= */
+
+@media (max-width: 1250px) {
+
+  .escape-toolbar__heading {
+    display: none;
+  }
+
+  .escape-card__footer {
+    gap: 9px;
+  }
+
+  .escape-card__action {
+    padding-inline: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   19 — TABLET ADAPTATION
+   ========================================================= */
+
+@media (max-width: 1099px) {
+
+  .escape-page {
+    --escape-header:
+      var(--header-height-mobile, 76px);
+
+    --escape-gutter:
+      clamp(22px, 4vw, 42px);
+  }
+
+  .escape-catalogue {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .escape-card h2 {
+    font-size:
+      clamp(29px, 3.6vw, 40px);
+  }
+
+  .escape-opening__location {
+    display: none;
+  }
+
+}
+
+
+@media (max-width: 850px) {
+
+  .escape-toolbar {
+    flex-wrap: wrap;
+
+    gap: 12px;
+  }
+
+  .escape-filters {
+    flex-basis: 100%;
+  }
+
+  .escape-card__footer {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .escape-card__action {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .escape-assistance__inner {
+    flex-wrap: wrap;
+  }
+
+  .escape-assistance__action {
+    margin-left: 76px;
+  }
+
+}
+
+
+/* =========================================================
+   20 — MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+  .escape-page {
+    --escape-gutter: 18px;
+  }
+
+  .escape-opening {
+    padding-top: calc(
+      var(--escape-header) + 18px
+    );
+
+    padding-bottom: 20px;
+  }
+
+  .escape-opening__composition {
+    padding-top: 22px;
+  }
+
+  .escape-opening h1 {
+    font-size: clamp(40px, 8.5vw, 65px);
+  }
+
+  .escape-opening__description {
+    font-size: 13px;
+  }
+
+  .escape-toolbar {
+    padding-block: 12px;
+  }
+
+  .escape-filters {
+    flex-wrap: nowrap;
+
+    width: 100%;
+
+    padding: 4px 4px 8px;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+  }
+
+  .escape-filter {
+    flex-shrink: 0;
+  }
+
+  .escape-toolbar__results {
+    font-size: 10px;
+  }
+
+  .escape-card__body {
+    padding: 16px;
+  }
+
+  .escape-card h2 {
+    font-size: clamp(27px, 4.5vw, 35px);
+  }
+
+  .escape-card__description {
+    font-size: 12px;
+  }
+
+  .escape-card__facts {
+    margin-bottom: 15px;
+  }
+
+  .escape-assistance__inner {
+    padding: 20px;
+
+    gap: 13px;
+  }
+
+  .escape-assistance__icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .escape-assistance__action {
+    margin-left: 56px;
+  }
+
+}
+
+
+/* =========================================================
+   21 — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 580px) {
+
+  .escape-catalogue {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .escape-card__body {
+    padding: 20px;
+  }
+
+  .escape-card h2 {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .escape-card__tagline {
+    font-size: 19px;
+  }
+
+  .escape-card__description {
+    font-size: 13px;
+  }
+
+  .escape-card__footer {
+    flex-direction: row;
+
+    align-items: center;
+  }
+
+  .escape-card__action {
+    width: auto;
+  }
+
+  .escape-assistance__copy h2 {
+    font-size: 25px;
+  }
+
+  .escape-assistance__action {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .escape-drawer {
+    width: 100%;
+  }
+
+  .escape-drawer__header {
+    min-height: 54px;
+
+    padding: 8px 18px;
+  }
+
+  .escape-drawer__visual {
+    height: clamp(140px, 23dvh, 220px);
+  }
+
+  .escape-drawer__identity {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .escape-drawer__identity h2 {
+    font-size: 36px;
+  }
+
+  .escape-drawer__tabs {
+    padding-inline: 18px;
+
+    gap: 25px;
+  }
+
+  .escape-drawer__tabs button {
+    min-height: 48px;
+  }
+
+  .escape-drawer__content {
+    padding: 20px 18px 25px;
+  }
+
+  .escape-overview__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-overview__facts > div {
+    display: grid;
+
+    grid-template-columns:
+      22px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 5px 10px;
+
+    padding: 12px;
+  }
+
+  .escape-overview__facts svg {
+    grid-row: 1 / 3;
+  }
+
+  .escape-overview__facts strong {
+    grid-column: 2;
+  }
+
+  .escape-overview__highlights {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .escape-drawer__footer {
+    padding: 13px 18px;
+
+    padding-bottom: max(
+      13px,
+      env(safe-area-inset-bottom)
+    );
+
+    gap: 12px;
+  }
+
+  .escape-drawer__footer strong {
+    font-size: 12px;
+  }
+
+  .escape-drawer__footer
+  .escape-primary-button {
+    padding: 11px 13px;
+
+    gap: 10px;
+  }
+
+  .escape-package-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .escape-field :is(input, textarea) {
+    font-size: 16px;
+  }
+
+}
+
+
+@media (max-width: 360px) {
+
+  .escape-card__footer {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .escape-card__action {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   22 — SHORT VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 650px) {
+
+  .escape-drawer__visual {
+    height: 125px;
+  }
+
+  .escape-drawer__identity h2 {
+    font-size: 30px;
+  }
+
+  .escape-drawer__identity {
+    bottom: 13px;
+  }
+
+}
+
+
+/* =========================================================
+   23 — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .escape-page *,
+  .escape-page *::before,
+  .escape-page *::after {
+    transition-duration: 0.01ms !important;
+
+    animation-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .escape-card__visual img,
+  .escape-card__image-arrow {
+    transform: none !important;
+  }
+
+}
+
+/* =========================================================
+   24 — TYPOGRAPHY & READABILITY REFINEMENT
+
+   Selectively improves supporting text and functional
+   controls without enlarging editorial headings,
+   photographs or the overall catalogue structure.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE INTRODUCTION
+   --------------------------------------------------------- */
+
+.escape-breadcrumb {
+  font-size: 13px;
+
+  gap: 10px;
+}
+
+
+.escape-opening__composition .escape-kicker {
+  font-size: 12px;
+
+  letter-spacing: 0.12em;
+}
+
+
+.escape-opening__description {
+  font-size: clamp(15px, 1.15vw, 17px);
+
+  line-height: 1.7 !important;
+
+  max-width: 760px;
+}
+
+
+.escape-opening__location {
+  font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   FILTER TOOLBAR
+   --------------------------------------------------------- */
+
+.escape-toolbar {
+  gap: 18px;
+}
+
+
+.escape-toolbar__heading {
+  font-size: 13px;
+
+  gap: 9px;
+}
+
+
+.escape-filter {
+  min-height: 42px;
+
+  padding: 9px 16px;
+
+  font-size: 13px !important;
+
+  font-weight: 500;
+}
+
+
+.escape-toolbar__results {
+  font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   OFFER CARD — CATEGORY & DESCRIPTION
+
+   Preserve the existing title and italic tagline sizes.
+   --------------------------------------------------------- */
+
+.escape-card__category {
+  font-size: 12px;
+
+  letter-spacing: 0.07em;
+
+  margin-bottom: 11px;
+}
+
+
+.escape-card__description {
+  font-size: 15px;
+
+  line-height: 1.65 !important;
+
+  margin-top: 12px !important;
+}
+
+
+/* ---------------------------------------------------------
+   EXPERIENCE INFORMATION
+   --------------------------------------------------------- */
+
+.escape-card__facts {
+  gap: 10px 15px;
+
+  margin-top: 18px;
+
+  margin-bottom: 20px;
+}
+
+
+.escape-card__facts > span {
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  gap: 7px;
+}
+
+
+.escape-card__facts svg {
+  width: 16px;
+
+  height: 16px;
+}
+
+
+/* ---------------------------------------------------------
+   PACKAGE RATES & ACTIONS
+   --------------------------------------------------------- */
+
+.escape-card__price {
+  gap: 5px;
+}
+
+
+.escape-card__price > span {
+  font-size: 11px;
+
+  letter-spacing: 0.04em;
+}
+
+
+.escape-card__price strong {
+  font-size: 14px;
+
+  line-height: 1.45;
+}
+
+
+.escape-card__price small {
+  font-size: 12px;
+}
+
+
+.escape-card__action {
+  min-height: 44px;
+
+  padding: 10px 15px;
+
+  font-size: 13px !important;
+
+  gap: 9px;
+}
+
+
+/* ---------------------------------------------------------
+   COLLECTION NOTE
+   --------------------------------------------------------- */
+
+.escape-collection__note {
+  font-size: 13px;
+
+  line-height: 1.65 !important;
+}
+
+
+/* ---------------------------------------------------------
+   ASSISTANCE STRIP
+   --------------------------------------------------------- */
+
+.escape-assistance__copy p {
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+.escape-assistance__action {
+  font-size: 13px;
+
+  min-height: 46px;
+
+  padding: 12px 17px;
+}
+
+
+/* =========================================================
+   25 — PACKAGE DRAWER READABILITY
+
+   Functional information should remain comfortable
+   to read inside the contextual package workspace.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   DRAWER NAVIGATION
+   --------------------------------------------------------- */
+
+.escape-drawer__back {
+  font-size: 14px !important;
+}
+
+
+.escape-drawer__identity > span {
+  font-size: 12px;
+}
+
+
+.escape-drawer__tabs button {
+  font-size: 14px !important;
+
+  min-height: 54px;
+}
+
+
+/* ---------------------------------------------------------
+   PACKAGE OVERVIEW
+   --------------------------------------------------------- */
+
+.escape-overview__description {
+  font-size: 16px;
+
+  line-height: 1.7 !important;
+}
+
+
+.escape-overview__facts span {
+  font-size: 12px;
+}
+
+
+.escape-overview__facts strong {
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+.escape-overview__highlights li {
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+.escape-overview__conditions > div {
+  font-size: 14px;
+}
+
+
+.escape-overview__notice {
+  font-size: 13px;
+
+  line-height: 1.65 !important;
+}
+
+
+.escape-overview__related {
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------------
+   DRAWER FOOTER
+   --------------------------------------------------------- */
+
+.escape-drawer__footer > div > span {
+  font-size: 12px;
+}
+
+
+.escape-drawer__footer strong {
+  font-size: 15px;
+}
+
+
+.escape-primary-button {
+  font-size: 14px !important;
+
+  min-height: 48px;
+}
+
+
+/* ---------------------------------------------------------
+   ENQUIRY FORM
+   --------------------------------------------------------- */
+
+.escape-package-enquiry__intro p {
+  font-size: 15px;
+}
+
+
+.escape-field label {
+  font-size: 14px;
+}
+
+
+.escape-field :is(input, textarea) {
+  font-size: 15px;
+
+  min-height: 48px;
+}
+
+
+.escape-package-form__notice {
+  font-size: 13px;
+}
+
+
+.escape-enquiry-draft textarea {
+  font-size: 14px;
+}
+
+
+.escape-enquiry-draft p {
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   26 — RESPONSIVE TYPOGRAPHY ADJUSTMENTS
+   ========================================================= */
+
+
+/* Prevent wider controls from overcrowding the toolbar. */
+
+@media (max-width: 1400px) {
+
+  .escape-toolbar__heading {
+    display: none;
+  }
+
+  .escape-card__action {
+    padding-inline: 12px;
+  }
+
+}
+
+
+/* Preserve comfortable card footers at narrower widths. */
+
+@media (min-width: 851px) and (max-width: 1200px) {
+
+  .escape-card__footer {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .escape-card__action {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+}
+
+
+@media (max-width: 767px) {
+
+  .escape-breadcrumb {
+    font-size: 12px;
+  }
+
+  .escape-opening__description {
+    font-size: 14px;
+  }
+
+  .escape-filter {
+    font-size: 12px !important;
+
+    min-height: 40px;
+
+    padding-inline: 14px;
+  }
+
+  .escape-toolbar__results {
+    font-size: 12px;
+  }
+
+  .escape-card__category {
+    font-size: 11px;
+  }
+
+  .escape-card__description {
+    font-size: 14px;
+  }
+
+  .escape-card__facts > span {
+    font-size: 12px;
+  }
+
+  .escape-assistance__copy p {
+    font-size: 13px;
+  }
+
+}
+
+
+@media (max-width: 580px) {
+
+  .escape-card__description {
+    font-size: 15px;
+  }
+
+  .escape-card__category {
+    font-size: 12px;
+  }
+
+  .escape-card__action {
+    font-size: 13px !important;
+  }
+
+  .escape-drawer__tabs {
+    gap: 18px;
+  }
+
+  .escape-drawer__tabs button {
+    font-size: 13px !important;
+  }
+
+  .escape-overview__description {
+    font-size: 15px;
+  }
+
+  .escape-drawer__footer strong {
+    font-size: 13px;
+  }
+
+  .escape-drawer__footer .escape-primary-button {
+    font-size: 13px !important;
+
+    gap: 9px;
+  }
+
+  .escape-field :is(input, textarea) {
+    font-size: 16px;
+  }
+
+}
+
+
+@media (max-width: 400px) {
+
+  .escape-card__footer {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .escape-card__action {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .escape-drawer__footer {
+    flex-wrap: wrap;
+  }
+
+  .escape-drawer__footer .escape-primary-button {
+    width: 100%;
+  }
+
+}
