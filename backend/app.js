@@ -48,6 +48,12 @@ import serviceRequestRoutes from "./routes/serviceRequestRoutes.js";
 import eventSpaceRoutes from "./routes/eventSpaceRoutes.js";
 import eventInquiryRoutes from "./routes/eventInquiryRoutes.js";
 
+import eventQuotationRoutes from "./routes/eventQuotationRoutes.js";
+import eventBookingRoutes from "./routes/eventBookingRoutes.js";
+
+import offerRoutes from "./routes/offerRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+
 // Guest communication
 import contactInquiryRoutes from "./routes/contactInquiryRoutes.js";
 
@@ -305,6 +311,38 @@ const createApp = () => {
     "/api/contact",
     contactInquiryRoutes
   );
+
+  // -------------------------------------------------------
+// EVENT OPERATIONS
+// -------------------------------------------------------
+
+app.use(
+  "/api/events/quotations",
+  eventQuotationRoutes
+);
+
+app.use(
+  "/api/events/bookings",
+  eventBookingRoutes
+);
+
+// -------------------------------------------------------
+// OFFERS AND PACKAGES
+// -------------------------------------------------------
+
+app.use(
+  "/api/offers",
+  offerRoutes
+);
+
+// -------------------------------------------------------
+// NOTIFICATION MANAGEMENT
+// -------------------------------------------------------
+
+app.use(
+  "/api/notifications",
+  notificationRoutes
+);
 
   // -------------------------------------------------------
   // ERROR HANDLING

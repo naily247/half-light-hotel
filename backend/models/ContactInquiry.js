@@ -1,6 +1,17 @@
 
 import mongoose from "mongoose";
 
+export const CONTACT_CATEGORIES = [
+  "General",
+  "Accommodation",
+  "Dining",
+  "Events",
+  "Facilities",
+  "Offers",
+  "Feedback",
+  "Other",
+];
+
 const contactInquirySchema = new mongoose.Schema(
   {
     name: {
@@ -42,6 +53,24 @@ const contactInquirySchema = new mongoose.Schema(
       maxlength: 3000,
     },
 
+    category:{
+      type: String,
+      enum: CONTACT_CATEGORIES,
+      default: "General",
+    },
+
+    assignedTo:{
+      type: String,
+      trim: true,
+      maxlength: 100,
+      default: "",
+    },
+
+    archivedAt:{
+      type: Date,
+      default: null,
+    },
+
     status: {
       type: String,
       enum: ["New", "In Progress", "Resolved"],
@@ -60,7 +89,10 @@ const contactInquirySchema = new mongoose.Schema(
       default: null,
     },
   },
-  { timestamps: true }
+  { 
+    timestamps: true,
+    optimisticConcurrency: true,
+  }
 );
 
 contactInquirySchema.index({ status: 1, createdAt: -1 });

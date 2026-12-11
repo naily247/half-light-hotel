@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -8,7 +7,13 @@ import {
   updateEventInquiry,
 } from "../controllers/eventInquiryController.js";
 
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  protect,
+} from "../middleware/authMiddleware.js";
+
+import {
+  requireAdmin,
+} from "../middleware/authorizeMiddleware.js";
 
 const router = express.Router();
 
@@ -20,16 +25,22 @@ const router = express.Router();
 router.post("/", createEventInquiry);
 
 // ---------------------------------------------------------
+// ADMIN AUTHENTICATION AND AUTHORIZATION
+// ---------------------------------------------------------
+
+router.use(protect, requireAdmin);
+
+// ---------------------------------------------------------
 // ADMIN ROUTES
 // ---------------------------------------------------------
 
 // View and filter all event inquiries
-router.get("/", protect, getEventInquiries);
+router.get("/", getEventInquiries);
 
 // View a specific event inquiry
-router.get("/:id", protect, getEventInquiryById);
+router.get("/:id", getEventInquiryById);
 
-// Update inquiry status and internal notes
-router.put("/:id", protect, updateEventInquiry);
+// Update inquiry status, notes and staff assignment
+router.put("/:id", updateEventInquiry);
 
 export default router;

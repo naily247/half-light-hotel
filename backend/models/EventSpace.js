@@ -87,9 +87,16 @@ const eventSpaceSchema = new mongoose.Schema(
       min: 0,
       default: 0,
     },
+
+    inventoryVersion: {
+      type: Number,
+      default: 0,
+      select: false,
+    },  
   },
   {
     timestamps: true,
+    optimisticConcurrency: true,
   }
 );
 

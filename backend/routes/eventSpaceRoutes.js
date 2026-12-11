@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -13,6 +12,10 @@ import {
 
 import { protect } from "../middleware/authMiddleware.js";
 
+import {
+  requireAdmin,
+} from "../middleware/authorizeMiddleware.js";
+
 const router = express.Router();
 
 // ---------------------------------------------------------
@@ -26,22 +29,28 @@ router.get("/", getPublicEventSpaces);
 router.get("/slug/:slug", getPublicEventSpaceBySlug);
 
 // ---------------------------------------------------------
+// ADMIN AUTHENTICATION AND AUTHORIZATION
+// ---------------------------------------------------------
+
+router.use(protect, requireAdmin);
+
+// ---------------------------------------------------------
 // ADMIN ROUTES
 // ---------------------------------------------------------
 
 // View all event spaces, including inactive spaces
-router.get("/admin", protect, getAdminEventSpaces);
+router.get("/admin", getAdminEventSpaces);
 
 // View a specific event space by ID
-router.get("/admin/:id", protect, getAdminEventSpaceById);
+router.get("/admin/:id", getAdminEventSpaceById);
 
 // Create an event space
-router.post("/", protect, createEventSpace);
+router.post("/", createEventSpace);
 
 // Update an event space
-router.put("/:id", protect, updateEventSpace);
+router.put("/:id", updateEventSpace);
 
 // Deactivate an event space without deleting its record
-router.delete("/:id", protect, deactivateEventSpace);
+router.delete("/:id", deactivateEventSpace);
 
 export default router;
