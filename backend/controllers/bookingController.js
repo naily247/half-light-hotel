@@ -11,6 +11,14 @@ import HousekeepingTask from
 
 import ApiError from "../utils/ApiError.js";
 
+import {
+  calculateAccommodationPrice,
+} from "../services/offerPricingService.js";
+
+import {
+  readSlug,
+} from "../utils/serviceValidation.js";
+
 import generateBookingReference from
   "../utils/generateBookingReference.js";
 
@@ -157,6 +165,7 @@ const validateBookingInput = (
     email,
     phone,
     specialRequests = "",
+    offerSlug,
   } = body;
 
   assertId(
@@ -251,7 +260,14 @@ const validateBookingInput = (
     phone: normalizePhone(phone),
 
     specialRequests:
-      specialRequests.trim(),
+  specialRequests.trim(),
+
+offerSlug:
+  offerSlug === undefined ||
+  offerSlug === null ||
+  offerSlug === ""
+    ? null
+    : readSlug(offerSlug),
   };
 };
 
@@ -357,16 +373,15 @@ export const createBooking = async (
             session
           );
 
-        const pricePerNight =
-          roomType.pricePerNight;
-
-        const totalAmount =
-          Math.round(
-            pricePerNight *
-              100
-          ) *
-          input.totalNights /
-          100;
+       const {
+  pricePerNight,
+  totalAmount,
+  offerSnapshot,
+} = await calculateAccommodationPrice({
+  roomType,
+  input,
+  session,
+});
 
         const expiresAt = new Date(
           Date.now() +
@@ -392,6 +407,7 @@ export const createBooking = async (
                 bookingReference,
                 pricePerNight,
                 totalAmount,
+                offerSnapshot,
 
                 currency: "LKR",
 
@@ -439,11 +455,30 @@ export const createBooking = async (
       pricePerNight:
         booking.pricePerNight,
 
-      totalAmount:
-        booking.totalAmount,
+totalAmount:
+  booking.totalAmount,
 
-      currency:
-        booking.currency,
+offer: booking.offerSnapshot
+  ? {
+      name: booking.offerSnapshot.name,
+      slug: booking.offerSnapshot.slug,
+
+      pricingType:
+        booking.offerSnapshot.pricingType,
+
+      discountValue:
+        booking.offerSnapshot.discountValue,
+
+      originalSubtotal:
+        booking.offerSnapshot.originalSubtotalMinor / 100,
+
+      discount:
+        booking.offerSnapshot.discountMinor / 100,
+    }
+  : null,
+
+currency:
+  booking.currency,
 
       status:
         booking.status,

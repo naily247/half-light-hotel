@@ -53,6 +53,7 @@ import eventBookingRoutes from "./routes/eventBookingRoutes.js";
 
 import offerRoutes from "./routes/offerRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
+import billingRoutes from "./routes/billingRoutes.js";
 
 // Guest communication
 import contactInquiryRoutes from "./routes/contactInquiryRoutes.js";
@@ -77,9 +78,9 @@ const createApp = () => {
     helmet({
       strictTransportSecurity: env.IS_PRODUCTION
         ? {
-            maxAge: 31536000,
-            includeSubDomains: true,
-          }
+          maxAge: 31536000,
+          includeSubDomains: true,
+        }
         : false,
 
       contentSecurityPolicy: {
@@ -313,36 +314,45 @@ const createApp = () => {
   );
 
   // -------------------------------------------------------
-// EVENT OPERATIONS
-// -------------------------------------------------------
+  // EVENT OPERATIONS
+  // -------------------------------------------------------
 
-app.use(
-  "/api/events/quotations",
-  eventQuotationRoutes
-);
+  app.use(
+    "/api/events/quotations",
+    eventQuotationRoutes
+  );
 
-app.use(
-  "/api/events/bookings",
-  eventBookingRoutes
-);
+  app.use(
+    "/api/events/bookings",
+    eventBookingRoutes
+  );
 
-// -------------------------------------------------------
-// OFFERS AND PACKAGES
-// -------------------------------------------------------
+  // -------------------------------------------------------
+  // OFFERS AND PACKAGES
+  // -------------------------------------------------------
 
-app.use(
-  "/api/offers",
-  offerRoutes
-);
+  app.use(
+    "/api/offers",
+    offerRoutes
+  );
 
-// -------------------------------------------------------
-// NOTIFICATION MANAGEMENT
-// -------------------------------------------------------
+  // -------------------------------------------------------
+  // NOTIFICATION MANAGEMENT
+  // -------------------------------------------------------
 
-app.use(
-  "/api/notifications",
-  notificationRoutes
-);
+  app.use(
+    "/api/notifications",
+    notificationRoutes
+  );
+
+  // -------------------------------------------------------
+  // PAYMENTS AND BILLING
+  // -------------------------------------------------------
+
+  app.use(
+    "/api/billing",
+    billingRoutes
+  );
 
   // -------------------------------------------------------
   // ERROR HANDLING

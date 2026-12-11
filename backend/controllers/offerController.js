@@ -5,6 +5,11 @@ import Offer, {
 
 import RoomType from "../models/RoomType.js";
 
+import {
+  isAccommodationOfferActive,
+  supportsAccommodationRedemption,
+} from "../services/offerPricingService.js";
+
 import ApiError from "../utils/ApiError.js";
 
 import {
@@ -55,7 +60,6 @@ const FIELDS = [
   "bookingEnabled",
   "displayOrder",
 ];
-
 function presentOffer(offer) {
   const data =
     typeof offer.toObject === "function"
@@ -64,23 +68,35 @@ function presentOffer(offer) {
 
   const now = new Date();
 
-  const commerciallyEligible =
+  const commerciallyEligible = Boolean(
     data.bookingEnabled &&
     data.isPublished &&
     data.validFrom &&
     data.validUntil &&
     new Date(data.validFrom) <= now &&
-    new Date(data.validUntil) > now;
+    new Date(data.validUntil) > now
+  );
+
+  const accommodationRedemptionAvailable =
+    isAccommodationOfferActive(data, now);
 
   return {
     ...data,
 
-    commerciallyEligible:
-      Boolean(commerciallyEligible),
+    commerciallyEligible,
 
-    // Checkout and payment integration
-    // have not been implemented yet.
-    bookingEnabled: false,
+    supportsAccommodationRedemption:
+      supportsAccommodationRedemption(data),
+
+    accommodationRedemptionAvailable,
+
+    // Supported offers can be redeemed when creating
+    // an accommodation reservation request.
+    bookingEnabled:
+      accommodationRedemptionAvailable,
+
+    // Actual online payment is not connected yet.
+    onlinePaymentEnabled: false,
   };
 }
 
