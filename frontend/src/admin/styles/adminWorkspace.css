@@ -2847,3 +2847,1712 @@
     transition: none !important;
   }
 }
+
+/* =========================================================
+   ACCOMMODATION — GUEST RELATIONSHIP MANAGEMENT
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   GUEST DIRECTORY
+   --------------------------------------------------------- */
+
+.ha-guests .ha-table {
+  min-width: 850px;
+}
+
+.ha-guests .ha-table td {
+  padding-block: 18px;
+}
+
+.ha-guests .ha-search {
+  width: min(100%, 380px);
+}
+
+.ha-guest-table-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ha-guest-table-name {
+  min-width: 0;
+}
+
+.ha-guest-table-name .ha-record-link,
+.ha-guest-table-name .ha-table-secondary {
+  overflow-wrap: anywhere;
+}
+
+.ha-guest-phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   GUEST AVATAR
+   --------------------------------------------------------- */
+
+.ha-guest-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  background: #d9e7df;
+  color: #31594f;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+[data-theme="afterglow"] .ha-guest-avatar {
+  background: #284d4c;
+  color: #b8d9ca;
+}
+
+.ha-guest-avatar--large {
+  width: 64px;
+  height: 64px;
+
+  font-size: 22px;
+}
+
+/* ---------------------------------------------------------
+   PROFILE IDENTITY
+   --------------------------------------------------------- */
+
+.ha-guest-profile-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  padding: 3px 0 5px;
+}
+
+.ha-guest-profile-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.hl-admin .ha-guest-profile-name h3 {
+  margin-bottom: 7px;
+
+  color: var(--ha-heading);
+
+  font-size: 22px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-guest-profile-name > span {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-guest-profile-name > span > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-guest-profile-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.ha-guest-returning {
+  padding: 6px 10px;
+
+  background: var(--ha-muted-surface);
+  color: var(--ha-accent);
+
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   BALANCED PROFILE SECTIONS
+   --------------------------------------------------------- */
+
+.ha-guest-profile-modal .ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-guest-profile-modal .ha-dialog-section {
+  height: 100%;
+}
+
+.ha-guest-profile-modal .ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-guest-profile-modal .ha-dialog-section-heading {
+  margin-bottom: 16px;
+}
+
+.hl-admin
+.ha-guest-profile-modal
+.ha-guest-readonly-input {
+  background: var(--ha-muted-surface);
+  color: var(--ha-muted);
+
+  cursor: default;
+}
+
+/* ---------------------------------------------------------
+   PROFILE METADATA
+   --------------------------------------------------------- */
+
+.ha-guest-record-meta {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-guest-record-meta > div {
+  min-width: 0;
+}
+
+.ha-guest-record-meta span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-guest-record-meta strong {
+  display: block;
+
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   RESERVATION HISTORY
+   --------------------------------------------------------- */
+
+.ha-guest-history {
+  padding: 16px;
+}
+
+.ha-guest-history .ha-table {
+  min-width: 770px;
+}
+
+.ha-guest-history .ha-table td {
+  padding-block: 11px;
+}
+
+.ha-guest-history .ha-pagination {
+  padding-top: 14px;
+}
+
+.hl-admin .ha-guest-history > p {
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------
+   PREFERENCES AND ADMINISTRATIVE NOTES
+   --------------------------------------------------------- */
+
+.hl-admin
+.ha-guest-profile-modal
+.ha-field textarea {
+  line-height: 1.7;
+
+  min-height: 140px;
+
+  max-height: 280px;
+}
+
+/* ---------------------------------------------------------
+   UNSAVED CHANGES CONFIRMATION
+   --------------------------------------------------------- */
+
+.ha-guest-discard-confirm {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  padding: 24px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 10px;
+}
+
+.ha-guest-discard-confirm strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--ha-heading);
+
+  font-size: 17px;
+}
+
+.ha-guest-discard-confirm p {
+  color: var(--ha-muted);
+
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-guest-profile-modal .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-guest-profile-modal .ha-modal-body {
+    padding-block: 17px;
+  }
+
+  .ha-guest-profile-modal .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-guest-profile-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-guest-profile-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-guest-profile-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+
+  .ha-guest-avatar--large {
+    width: 50px;
+    height: 50px;
+
+    font-size: 18px;
+  }
+
+  .ha-guest-history .ha-table td {
+    padding-block: 8px;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE GUEST PROFILES
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .ha-guest-profile-identity {
+    gap: 12px;
+  }
+
+  .ha-guest-avatar--large {
+    width: 48px;
+    height: 48px;
+
+    font-size: 17px;
+  }
+
+  .hl-admin .ha-guest-profile-name h3 {
+    font-size: 18px;
+  }
+
+  .ha-guest-profile-name > span {
+    font-size: 12px;
+  }
+
+  .ha-guest-profile-status {
+    flex-basis: 100%;
+  }
+
+  .ha-guest-record-meta {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-guest-discard-confirm {
+    padding: 16px;
+  }
+
+  .ha-guest-discard-confirm
+  .ha-operation-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* =========================================================
+   ACCOMMODATION — HOUSEKEEPING OPERATIONS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   FILTER CONTROLS
+   --------------------------------------------------------- */
+
+.ha-housekeeping-filter-form {
+  margin-bottom: 8px;
+}
+
+.ha-housekeeping .ha-filter {
+  min-width: 135px;
+}
+
+.hl-admin .ha-housekeeping .ha-filter input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   HOUSEKEEPING TASK BOARD
+   --------------------------------------------------------- */
+
+.ha-task-board {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 16px;
+}
+
+.ha-task-column {
+  --ha-stage-color: #c7a15b;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+  border-top: 3px solid var(--ha-stage-color);
+
+  border-radius: 9px;
+}
+
+.ha-task-column--pending {
+  --ha-stage-color: #c7a15b;
+}
+
+.ha-task-column--progress {
+  --ha-stage-color: #6b9a99;
+}
+
+.ha-task-column--inspection {
+  --ha-stage-color: #b68a54;
+}
+
+/* ---------------------------------------------------------
+   COLUMN HEADING
+   --------------------------------------------------------- */
+
+.ha-task-column-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding-bottom: 15px;
+
+  margin-bottom: 15px;
+
+  border-bottom: 1px solid var(--ha-border);
+}
+
+.ha-task-column-title {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.ha-task-column-title > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+
+  margin-top: 2px;
+}
+
+.hl-admin .ha-task-column-title h3 {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.hl-admin .ha-task-column-title p {
+  margin-top: 4px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+.ha-task-column-count {
+  flex-shrink: 0;
+
+  min-width: 27px;
+
+  padding: 5px 8px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-heading);
+
+  border-radius: 5px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   TASK COLLECTION
+   --------------------------------------------------------- */
+
+.ha-task-column-cards {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   INDIVIDUAL HOUSEKEEPING CARD
+   --------------------------------------------------------- */
+
+.hl-admin .ha-housekeeping-card {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  background: var(--ha-surface);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+
+  text-align: left;
+
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.hl-admin .ha-housekeeping-card:hover {
+  border-color: var(--ha-accent);
+
+  background: var(--ha-muted-surface);
+}
+
+.ha-task-card-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.ha-task-room-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 39px;
+
+  height: 39px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-task-card-header .ha-task-priority {
+  margin-left: auto;
+}
+
+.ha-task-card-arrow {
+  flex-shrink: 0;
+
+  color: var(--ha-muted);
+}
+
+/* ---------------------------------------------------------
+   TASK IDENTITY
+   --------------------------------------------------------- */
+
+.ha-task-card-identity {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.ha-task-card-identity > span {
+  color: var(--ha-muted);
+
+  font-size: 11px;
+}
+
+.ha-task-card-identity > strong {
+  color: var(--ha-heading);
+
+  font-size: 28px;
+
+  font-weight: 600;
+
+  letter-spacing: -.03em;
+
+  line-height: 1.2;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-admin .ha-task-card-identity > p {
+  margin-top: 2px;
+
+  color: var(--ha-text);
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   TASK METADATA
+   --------------------------------------------------------- */
+
+.ha-task-card-meta {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  gap: 9px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-task-card-meta > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-task-card-meta svg {
+  color: var(--ha-accent);
+
+  flex-shrink: 0;
+}
+
+.ha-task-card-meta span {
+  overflow-wrap: anywhere;
+}
+
+.hl-admin .ha-task-card-notes {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+
+  padding: 9px 11px;
+
+  background: var(--ha-page);
+
+  color: var(--ha-muted);
+
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-task-booking-reference {
+  width: fit-content;
+
+  padding: 5px 8px;
+
+  color: var(--ha-accent);
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 5px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   PRIORITY INDICATORS
+   --------------------------------------------------------- */
+
+.ha-task-priority {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  width: fit-content;
+
+  padding: 5px 9px;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.ha-task-priority > span {
+  width: 6px;
+
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: currentColor;
+
+  border-radius: 50%;
+}
+
+.ha-task-priority--low {
+  background: #e8eeed;
+
+  color: #526763;
+}
+
+.ha-task-priority--normal {
+  background: #e3ede8;
+
+  color: #38644f;
+}
+
+.ha-task-priority--high {
+  background: #f7ebd2;
+
+  color: #8b6023;
+}
+
+.ha-task-priority--urgent {
+  background: #fae5e2;
+
+  color: #a33333;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--low {
+  background: #304648;
+
+  color: #c1cfca;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--normal {
+  background: #284d42;
+
+  color: #b4e2bf;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--high {
+  background: #514a32;
+
+  color: #f0d39c;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--urgent {
+  background: #543333;
+
+  color: #f4b5ad;
+}
+
+.ha-dialog-summary-item
+> .ha-task-priority {
+  display: inline-flex;
+
+  margin-bottom: 0;
+
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   EMPTY BOARD COLUMN
+   --------------------------------------------------------- */
+
+.ha-empty-task-column {
+  min-height: 220px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 20px 10px;
+
+  color: var(--ha-muted);
+
+  text-align: center;
+}
+
+.ha-empty-task-column > svg {
+  color: var(--ha-accent);
+
+  opacity: .7;
+}
+
+.ha-empty-task-column > strong {
+  color: var(--ha-heading);
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.ha-empty-task-column > span {
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   BOARD PAGINATION
+   --------------------------------------------------------- */
+
+.ha-task-column .ha-pagination {
+  flex-wrap: wrap;
+
+  padding-top: 15px;
+}
+
+.ha-task-column .ha-pagination > * {
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------
+   HISTORICAL TASKS
+   --------------------------------------------------------- */
+
+.ha-task-history .ha-table {
+  min-width: 940px;
+}
+
+.ha-task-history .ha-table td {
+  padding-block: 15px;
+}
+
+.ha-task-history-filter {
+  max-width: 230px;
+
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   HOUSEKEEPING TASK DIALOG
+   ========================================================= */
+
+.ha-housekeeping-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-housekeeping-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-housekeeping-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-task-detail-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.ha-task-detail-heading > strong {
+  color: var(--ha-heading);
+
+  font-size: 18px;
+
+  font-weight: 600;
+}
+
+.ha-task-detail-heading > span {
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+.ha-dialog-summary-item
+.ha-task-assignment-summary {
+  font-size: 17px;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-housekeeping-modal
+.ha-record-details > div {
+  padding-block: 9px;
+}
+
+.ha-housekeeping-modal
+.ha-reservation-action > svg {
+  flex-shrink: 0;
+
+  margin-top: 9px;
+
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   INLINE OPERATION CONFIRMATION
+   --------------------------------------------------------- */
+
+.ha-task-operation-confirm {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-top: 14px;
+
+  padding: 15px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+}
+
+.hl-admin .ha-task-operation-confirm h3 {
+  color: var(--ha-heading);
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+.ha-task-confirm-checkbox {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 6px;
+
+  color: var(--ha-text);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.ha-task-confirm-checkbox input {
+  width: 17px;
+
+  height: 17px;
+
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  accent-color: #416b6d;
+}
+
+.ha-task-operation-confirm
+.ha-operation-actions {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-housekeeping-modal .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-housekeeping-modal .ha-modal-body {
+    padding-block: 17px;
+  }
+
+  .ha-housekeeping-modal .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE BOARD
+   --------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .ha-task-board {
+    gap: 12px;
+  }
+
+  .ha-task-column {
+    padding: 12px;
+  }
+
+  .hl-admin .ha-housekeeping-card {
+    padding: 13px;
+  }
+
+  .ha-task-column-title > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .ha-task-board {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-task-column-cards {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ha-task-column-title > svg {
+    display: block;
+  }
+
+  .ha-empty-task-column {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ha-task-column-cards {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-housekeeping .ha-filter {
+    min-width: 0;
+
+    flex-basis: 100%;
+  }
+
+  .ha-task-operation-confirm {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-admin .ha-housekeeping-card {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   HOUSEKEEPING — FULL-WIDTH STAGE-BASED TASK BOARD
+   ========================================================= */
+
+.ha-task-stage-board {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   LIFECYCLE NAVIGATION
+   --------------------------------------------------------- */
+
+.ha-task-stage-navigation {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+/* ---------------------------------------------------------
+   STAGE SELECTOR
+   --------------------------------------------------------- */
+
+.hl-admin .ha-task-stage-selector {
+  --ha-stage-color: #c7a15b;
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 17px 19px;
+
+  background: var(--ha-page);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 9px;
+
+  text-align: left;
+
+  overflow: hidden;
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Stage identification */
+
+.hl-admin .ha-task-stage-selector--pending {
+  --ha-stage-color: #c7a15b;
+}
+
+.hl-admin .ha-task-stage-selector--progress {
+  --ha-stage-color: #6b9a99;
+}
+
+.hl-admin .ha-task-stage-selector--inspection {
+  --ha-stage-color: #b68a54;
+}
+
+.hl-admin .ha-task-stage-selector::before {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: var(--ha-stage-color);
+
+  content: "";
+}
+
+/* Hover state */
+
+.hl-admin
+.ha-task-stage-selector:hover:not(
+  .ha-task-stage-selector--active
+) {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-stage-color);
+}
+
+/* ---------------------------------------------------------
+   STAGE ICON AND COUNT
+   --------------------------------------------------------- */
+
+.ha-task-stage-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.ha-task-stage-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+
+  height: 40px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-task-stage-count {
+  color: var(--ha-heading);
+
+  font-size: 30px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: -.035em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   STAGE DESCRIPTION
+   --------------------------------------------------------- */
+
+.ha-task-stage-description {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.ha-task-stage-description > strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.ha-task-stage-description > span {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   SELECTED STAGE
+   --------------------------------------------------------- */
+
+.hl-admin .ha-task-stage-selector--active {
+  background: #173b40;
+
+  border-color: #173b40;
+
+  color: #f7f2e9;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-icon {
+  background: rgba(169, 205, 190, .13);
+
+  color: #a9cdbe;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-count {
+  color: #f7f2e9;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-description > strong {
+  color: #f7f2e9;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-description > span {
+  color: #bad2ca;
+}
+
+/* Afterglow selected state */
+
+[data-theme="afterglow"]
+.hl-admin .ha-task-stage-selector--active,
+[data-theme="afterglow"]
+.hl-admin.ha-task-stage-selector--active,
+.hl-admin[data-theme="afterglow"]
+.ha-task-stage-selector--active {
+  background: #285053;
+
+  border-color: #83b4ac;
+}
+
+/* ---------------------------------------------------------
+   SELECTED STAGE CONTENT
+   --------------------------------------------------------- */
+
+.ha-task-stage-content {
+  min-width: 0;
+
+  padding-top: 19px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-task-stage-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.hl-admin .ha-task-stage-heading h3 {
+  color: var(--ha-heading);
+
+  font-size: 17px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-task-stage-heading p {
+  margin-top: 5px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-task-stage-heading > span {
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   FULL-WIDTH TASK GRID
+   --------------------------------------------------------- */
+
+.ha-task-full-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 14px;
+}
+
+/* ---------------------------------------------------------
+   COMPACT TASK CARDS
+   --------------------------------------------------------- */
+
+.hl-admin .ha-task-grid-card {
+  gap: 11px;
+
+  padding: 16px;
+
+  height: 100%;
+
+  min-width: 0;
+
+  background: var(--ha-page);
+}
+
+.hl-admin .ha-task-grid-card:hover {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-accent);
+}
+
+.ha-task-grid-card
+.ha-task-card-identity {
+  gap: 3px;
+}
+
+.ha-task-grid-card
+.ha-task-card-identity > strong {
+  font-size: 29px;
+}
+
+.ha-task-grid-card
+.ha-task-card-meta {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 10px;
+}
+
+.hl-admin .ha-task-grid-card
+.ha-task-card-notes {
+  margin-top: auto;
+
+  background: var(--ha-muted-surface);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+
+  line-clamp: 2;
+
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------
+   FULL-WIDTH EMPTY STATE
+   --------------------------------------------------------- */
+
+.ha-task-stage-empty {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 225px;
+
+  gap: 12px;
+
+  padding: 30px 20px;
+
+  background: var(--ha-page);
+
+  border: 1px dashed var(--ha-border);
+
+  border-radius: 9px;
+
+  text-align: center;
+}
+
+.ha-task-empty-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 66px;
+
+  height: 66px;
+
+  margin-bottom: 4px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 15px;
+}
+
+.ha-task-stage-empty > strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-task-stage-empty > p {
+  max-width: 350px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   GRID PAGINATION
+   --------------------------------------------------------- */
+
+.ha-task-stage-pagination {
+  margin-top: 20px;
+
+  padding-top: 4px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+/* ---------------------------------------------------------
+   SMALL DESKTOP
+   --------------------------------------------------------- */
+
+@media (max-width: 1250px) {
+  .ha-task-grid-card
+  .ha-task-card-meta {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 8px;
+  }
+
+  .hl-admin .ha-task-stage-selector {
+    padding: 15px;
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ha-task-full-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ha-task-stage-navigation {
+    gap: 10px;
+  }
+
+  .ha-task-stage-description > strong {
+    font-size: 13px;
+  }
+
+  .ha-task-stage-count {
+    font-size: 25px;
+  }
+
+  .ha-task-stage-icon {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .ha-task-stage-board {
+    gap: 16px;
+  }
+
+  .ha-task-stage-navigation {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 8px;
+  }
+
+  .hl-admin .ha-task-stage-selector {
+    flex-direction: row;
+
+    align-items: center;
+
+    padding: 13px;
+
+    gap: 13px;
+  }
+
+  .ha-task-stage-top {
+    flex-shrink: 0;
+
+    gap: 10px;
+  }
+
+  .ha-task-stage-count {
+    min-width: 28px;
+
+    font-size: 22px;
+
+    text-align: center;
+  }
+
+  .ha-task-stage-description {
+    flex: 1;
+  }
+
+  .ha-task-stage-description > strong {
+    font-size: 14px;
+  }
+
+  .ha-task-full-grid {
+    gap: 10px;
+  }
+
+  .hl-admin .ha-task-grid-card {
+    padding: 13px;
+  }
+
+  .ha-task-grid-card
+  .ha-task-card-identity > strong {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 460px) {
+  .ha-task-full-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-task-grid-card
+  .ha-task-card-meta {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-admin .ha-task-stage-selector,
+  .hl-admin .ha-task-grid-card {
+    transition: none;
+  }
+}

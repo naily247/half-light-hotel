@@ -24,6 +24,12 @@ import AdminReservations from
   import AdminRooms from
   "./pages/accommodation/AdminRooms.jsx";
 
+  import AdminGuests from
+  "./pages/accommodation/AdminGuests.jsx";
+
+  import AdminHousekeeping from
+  "./pages/accommodation/AdminHousekeeping.jsx";
+
 import AdminPendingWorkspace from
   "./pages/AdminPendingWorkspace.jsx";
 
@@ -71,9 +77,19 @@ export default function AdminApp() {
               element={<AdminReservations />}
             />
 
-            <Route
+<Route
   path="rooms"
   element={<AdminRooms />}
+/>
+
+<Route
+  path="guests"
+  element={<AdminGuests />}
+/>
+
+<Route
+  path="housekeeping"
+  element={<AdminHousekeeping />}
 />
 
             {/* UPCOMING MANAGEMENT WORKSPACES */}
@@ -85,6 +101,8 @@ export default function AdminApp() {
                     "/admin",
                     "/admin/reservations",
                     "/admin/rooms",
+                    "/admin/guests",
+                    "/admin/housekeeping",
                   ].includes(workspace.path)
               )
               .map((workspace) => (
