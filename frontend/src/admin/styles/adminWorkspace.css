@@ -4556,3 +4556,1746 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   EXPERIENCES — DINING RESERVATION MANAGEMENT
+   ========================================================= */
+
+.ha-dining-register {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ha-dining-register .ha-table {
+  min-width: 980px;
+}
+
+.ha-dining-register .ha-table td {
+  padding-block: 15px;
+}
+
+.ha-dining-register .ha-search {
+  flex: 1;
+  min-width: 190px;
+  max-width: 310px;
+}
+
+.ha-dining-register .ha-filter {
+  min-width: 130px;
+}
+
+/* Reservation reference */
+
+.ha-dining-reference {
+  display: block;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* Reservation date filter */
+
+.hl-admin .ha-dining-date-filter input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+}
+
+.ha-dining-filter-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+  padding: 12px 15px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+
+  color: var(--ha-muted);
+  font-size: 13px;
+}
+
+.ha-dining-filter-summary > svg {
+  color: var(--ha-accent);
+}
+
+.ha-dining-filter-summary > span {
+  flex: 1;
+}
+
+/* =========================================================
+   DINING RESERVATION DIALOG
+   ========================================================= */
+
+.ha-dining-reservation-modal .ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-dining-reservation-modal .ha-dialog-section {
+  height: 100%;
+}
+
+.ha-dining-reservation-modal .ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-dining-reservation-modal
+.ha-dialog-section > .ha-field {
+  margin-top: 15px;
+}
+
+.ha-dining-reservation-modal
+.ha-dialog-section > .ha-small-text {
+  margin-top: 15px;
+}
+
+/* Special requests */
+
+.ha-dining-request-note {
+  margin-top: 15px;
+  padding: 14px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+}
+
+.ha-dining-request-note > span {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-dining-request-note > p {
+  color: var(--ha-text);
+
+  font-size: 13px;
+  line-height: 1.65;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* Short desktop viewports */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-dining-reservation-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-dining-reservation-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-dining-reservation-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+}
+
+/* Responsive dining filters */
+
+@media (max-width: 760px) {
+  .ha-dining-register .ha-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .ha-dining-register .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-dining-register .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-dining-filter-summary > span {
+    flex-basis: calc(100% - 35px);
+  }
+
+  .ha-dining-filter-summary > button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   DINING — RESERVATION CREATION
+   ========================================================= */
+
+.ha-dining-create-modal .ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-dining-create-modal .ha-dialog-section {
+  height: 100%;
+}
+
+.ha-dining-schedule-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-top: 18px;
+  padding: 16px;
+
+  background: var(--ha-muted-surface);
+  border-radius: 8px;
+}
+
+.ha-dining-schedule-preview > span,
+.ha-dining-schedule-preview > small {
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-dining-schedule-preview > strong {
+  color: var(--ha-heading);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DINING — VENUE MANAGEMENT
+   ========================================================= */
+
+.ha-dining-venue-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.ha-dining-venue-card {
+  gap: 16px;
+}
+
+.hl-admin .ha-venue-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+
+  color: var(--ha-muted);
+  font-size: 13px;
+  line-height: 1.7;
+
+  min-height: 44px;
+}
+
+.ha-venue-hours {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+  border-radius: 8px;
+}
+
+.ha-venue-hours > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-venue-hours span,
+.ha-venue-hours strong {
+  display: block;
+}
+
+.ha-venue-hours span {
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-venue-hours strong {
+  color: var(--ha-heading);
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Operating day indicators */
+
+.ha-venue-day-strip {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 5px;
+}
+
+.ha-venue-day-strip > span {
+  padding: 7px 3px;
+
+  color: var(--ha-muted);
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 5px;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+.ha-venue-day-strip > .ha-venue-day--open {
+  background: #e0ebe3;
+  color: #31594f;
+  border-color: transparent;
+}
+
+[data-theme="afterglow"]
+.ha-venue-day-strip > .ha-venue-day--open {
+  background: #284d42;
+  color: #b8d9ca;
+}
+
+/* Venue reservation information */
+
+.ha-venue-reservation-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-venue-reservation-info > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-venue-reservation-info svg {
+  color: var(--ha-accent);
+}
+
+.ha-venue-card-actions {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, .8fr);
+
+  gap: 9px;
+
+  margin-top: auto;
+}
+
+/* =========================================================
+   OPERATING DAY PICKER
+   ========================================================= */
+
+.ha-dining-field-label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ha-dining-day-picker {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+.hl-admin .ha-dining-day {
+  min-height: 39px;
+
+  padding: 7px 3px;
+
+  color: var(--ha-muted);
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hl-admin .ha-dining-day--selected {
+  background: #416b6d;
+  color: #fff;
+  border-color: #416b6d;
+}
+
+[data-theme="afterglow"]
+.hl-admin .ha-dining-day--selected {
+  background: #345f5d;
+  color: #e5f1e9;
+  border-color: #719b90;
+}
+
+/* =========================================================
+   DINING — VENUE SELECTORS
+   ========================================================= */
+
+.ha-dining-venue-selectors {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.hl-admin .ha-dining-venue-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+
+  text-align: left;
+}
+
+.ha-dining-venue-selector > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-dining-venue-selector > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.ha-dining-venue-selector strong,
+.ha-dining-venue-selector small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ha-dining-venue-selector strong {
+  margin-bottom: 4px;
+
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-dining-venue-selector small {
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.hl-admin .ha-dining-venue-selector--active {
+  background: #173b40;
+  border-color: #173b40;
+}
+
+.ha-dining-venue-selector--active strong {
+  color: #f7f2e9;
+}
+
+.ha-dining-venue-selector--active small,
+.ha-dining-venue-selector--active > svg {
+  color: #a9cdbe;
+}
+
+[data-theme="afterglow"]
+.hl-admin .ha-dining-venue-selector--active {
+  background: #285053;
+  border-color: #83b4ac;
+}
+
+/* =========================================================
+   DINING — PHYSICAL TABLE GRID
+   ========================================================= */
+
+.ha-dining-table-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(min(100%, 185px), 1fr)
+    );
+
+  gap: 14px;
+}
+
+.hl-admin .ha-dining-table-card {
+  gap: 10px;
+  padding: 14px;
+}
+
+.ha-table-diagram {
+  width: 100%;
+  max-width: 175px;
+
+  height: 90px;
+
+  align-self: center;
+}
+
+.ha-table-diagram-surface {
+  fill: var(--ha-muted-surface);
+  stroke: var(--ha-accent);
+  stroke-width: 1;
+}
+
+.ha-table-diagram-seat {
+  fill: var(--ha-accent);
+  opacity: .65;
+}
+
+.ha-table-diagram-number {
+  fill: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ha-dining-table-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.ha-dining-table-identity > strong {
+  color: var(--ha-heading);
+
+  font-size: 22px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-dining-table-identity > span,
+.ha-dining-table-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-dining-table-location {
+  overflow-wrap: anywhere;
+}
+
+.ha-dining-table-location > svg {
+  flex-shrink: 0;
+}
+
+.ha-dining-table-status {
+  margin-top: auto;
+  padding-top: 11px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+/* =========================================================
+   RESPONSIVE DINING WORKSPACES
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .ha-dining-venue-selectors {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ha-dining-venue-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-dining-table-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-dining-venue-selectors {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-dining-day-picker {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .ha-venue-card-actions {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .hl-admin .ha-dining-table-card {
+    padding: 11px;
+  }
+
+  .ha-dining-table-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 350px) {
+  .ha-dining-table-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   DINING — CULINARY MENU MANAGEMENT
+   ========================================================= */
+
+.ha-menu-inventory .ha-table {
+  min-width: 1000px;
+}
+
+.ha-menu-inventory .ha-table td {
+  padding-block: 16px;
+}
+
+/* ---------------------------------------------------------
+   SECONDARY FILTERS
+   --------------------------------------------------------- */
+
+.ha-menu-secondary-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+  padding: 14px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-menu-secondary-filters .ha-filter {
+  min-width: 170px;
+}
+
+.ha-menu-secondary-filters > button {
+  margin-left: auto;
+}
+
+/* ---------------------------------------------------------
+   MENU REGISTER IDENTITY
+   --------------------------------------------------------- */
+
+.ha-menu-record-identity {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.ha-menu-record-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-menu-record-name {
+  min-width: 0;
+}
+
+.ha-menu-record-name .ha-record-link {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.ha-menu-featured {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 5px;
+
+  color: #8a632c;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-theme="afterglow"] .ha-menu-featured {
+  color: #e5c28a;
+}
+
+/* ---------------------------------------------------------
+   MENU CATEGORY
+   --------------------------------------------------------- */
+
+.ha-menu-category-label {
+  display: inline-block;
+
+  padding: 6px 9px;
+
+  background: var(--ha-muted-surface);
+  color: var(--ha-text);
+
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   DINING VENUE ASSIGNMENTS
+   --------------------------------------------------------- */
+
+.ha-menu-record-venues {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  font-size: 13px;
+}
+
+.ha-menu-record-venues > small {
+  color: var(--ha-muted);
+
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   DIETARY TAGS
+   --------------------------------------------------------- */
+
+.ha-menu-dietary-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  max-width: 180px;
+}
+
+.ha-menu-dietary-tags > span {
+  padding: 5px 7px;
+
+  background: #e3ede8;
+  color: #38644f;
+
+  border-radius: 4px;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+[data-theme="afterglow"]
+.ha-menu-dietary-tags > span {
+  background: #284d42;
+  color: #b4e2bf;
+}
+
+.ha-menu-dietary-tags > .ha-menu-no-tags {
+  padding: 0;
+
+  color: var(--ha-muted);
+  background: transparent;
+}
+
+/* =========================================================
+   MENU ITEM EDITOR
+   ========================================================= */
+
+.ha-menu-item-modal .ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-menu-item-modal .ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-menu-item-modal .ha-dialog-summary-item > strong {
+  font-size: 22px;
+}
+
+.hl-admin
+.ha-menu-item-modal
+.ha-dialog-section > .ha-small-text {
+  margin-top: 15px;
+}
+
+.hl-admin
+.ha-menu-item-modal
+.ha-field textarea {
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   DIETARY CHOICE LIST
+   --------------------------------------------------------- */
+
+.ha-menu-choice-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ha-menu-choice {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+
+  padding: 13px;
+
+  background: var(--ha-surface);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ha-menu-choice:hover {
+  border-color: var(--ha-accent);
+}
+
+.ha-menu-choice:has(input:checked) {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-accent);
+}
+
+.ha-menu-choice input {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  accent-color: #416b6d;
+}
+
+.ha-menu-choice input:disabled {
+  cursor: not-allowed;
+}
+
+.ha-menu-choice > span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   VENUE CHOICES
+   --------------------------------------------------------- */
+
+.ha-menu-venue-choices {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ha-menu-venue-choices .ha-menu-choice {
+  align-items: flex-start;
+
+  padding: 12px;
+}
+
+.ha-menu-venue-choices
+.ha-menu-choice input {
+  margin-top: 2px;
+}
+
+.ha-menu-venue-choices
+.ha-menu-choice strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-heading);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ha-menu-venue-choices
+.ha-menu-choice small {
+  display: block;
+
+  color: var(--ha-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   IMAGE REFERENCE NOTE
+   --------------------------------------------------------- */
+
+.ha-menu-image-note {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-menu-image-note > svg {
+  color: var(--ha-accent);
+
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-menu-item-modal .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-menu-item-modal .ha-modal-body {
+    padding-block: 16px;
+  }
+
+  .ha-menu-item-modal .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-column {
+    gap: 12px;
+  }
+
+  .ha-menu-item-modal .ha-category-toggle {
+    padding: 11px 12px;
+  }
+
+  .ha-menu-choice {
+    padding: 11px;
+  }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE MENU MANAGEMENT
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .ha-menu-secondary-filters .ha-filter {
+    flex: 1;
+
+    min-width: 140px;
+  }
+
+  .ha-menu-secondary-filters > button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-menu-choice-list,
+  .ha-menu-venue-choices {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-menu-secondary-filters {
+    gap: 10px;
+  }
+
+  .ha-menu-secondary-filters .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-menu-secondary-filters > button {
+    width: 100%;
+  }
+
+  .ha-menu-item-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-menu-choice {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   HOTEL SERVICES — REQUEST MANAGEMENT
+   ========================================================= */
+
+.ha-service-register .ha-table {
+  min-width: 1080px;
+}
+
+.ha-service-register .ha-table td {
+  padding-block: 15px;
+}
+
+.ha-service-reference {
+  display: block;
+
+  max-width: 175px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  text-align: left;
+}
+
+/* ---------------------------------------------------------
+   SERVICE REGISTER
+   --------------------------------------------------------- */
+
+.ha-service-register-content {
+  min-width: 0;
+
+  margin-top: 22px;
+  padding-top: 19px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-service-request-table {
+  min-width: 0;
+}
+
+.ha-service-request-table .ha-search {
+  max-width: 330px;
+}
+
+.ha-service-request-table .ha-filter {
+  min-width: 145px;
+}
+
+/* =========================================================
+   SERVICE REQUEST CREATION
+   ========================================================= */
+
+.ha-service-create-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-service-create-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-service-facility-preview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-top: 17px;
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-service-facility-preview > span,
+.ha-service-facility-preview > small {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-service-facility-preview > strong {
+  color: var(--ha-heading);
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-service-section-note {
+  margin-top: 13px;
+
+  line-height: 1.65;
+}
+
+/* =========================================================
+   SERVICE REQUEST MANAGEMENT DIALOG
+   ========================================================= */
+
+.ha-service-request-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-service-request-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-service-request-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-service-request-modal
+.ha-dialog-summary-item > strong {
+  font-size: 20px;
+}
+
+/* ---------------------------------------------------------
+   ACCOMMODATION BOOKING LINK
+   --------------------------------------------------------- */
+
+.ha-service-booking-link {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 17px;
+  padding-top: 17px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-service-link-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+}
+
+.ha-service-link-heading > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-service-booking-link
+.ha-operation-actions {
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------
+   CLOSED SERVICE STATE
+   --------------------------------------------------------- */
+
+.ha-service-closed-state {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 200px;
+
+  padding: 24px;
+
+  text-align: center;
+}
+
+.ha-service-closed-state > svg {
+  color: var(--ha-accent);
+}
+
+.ha-service-closed-state > strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hl-admin
+.ha-service-closed-state > p {
+  max-width: 280px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   COMPACT DESKTOP DIALOGS
+   ========================================================= */
+
+@media (max-height: 850px)
+and (min-width: 851px) {
+
+  .ha-service-request-modal
+  .ha-dialog-form {
+    gap: 11px;
+  }
+
+  .ha-service-request-modal
+  .ha-dialog-section {
+    padding: 15px;
+  }
+
+  .ha-service-request-modal
+  .ha-dialog-summary {
+    padding-block: 11px;
+  }
+
+  .ha-service-booking-link {
+    gap: 8px;
+
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .ha-service-create-modal
+  .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-service-create-modal
+  .ha-dialog-form {
+    gap: 12px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE SERVICE MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  .ha-service-request-table .ha-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .ha-service-request-table .ha-filter {
+    flex: 1;
+  }
+
+  .ha-service-register-content {
+    margin-top: 17px;
+    padding-top: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ha-service-request-table .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-service-request-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 17px;
+  }
+}
+
+/* =========================================================
+   HOTEL SERVICES — FACILITIES MANAGEMENT
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   FACILITY COLLECTION
+   --------------------------------------------------------- */
+
+.ha-facility-inventory {
+  min-width: 0;
+}
+
+.ha-facility-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 18px;
+}
+
+.ha-facility-card {
+  min-width: 0;
+
+  gap: 16px;
+
+  padding: 22px;
+}
+
+/* ---------------------------------------------------------
+   FACILITY CATEGORY ICON
+   --------------------------------------------------------- */
+
+.ha-facility-card-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   FACILITY DESCRIPTION
+   --------------------------------------------------------- */
+
+.hl-admin .ha-facility-description {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+
+  min-height: 44px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   OPERATING HOURS
+   --------------------------------------------------------- */
+
+.ha-facility-hours {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-facility-hours > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-facility-hours > div {
+  min-width: 0;
+}
+
+.ha-facility-hours span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-facility-hours strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   FACILITY ACCESS INFORMATION
+   --------------------------------------------------------- */
+
+.ha-facility-access {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 0 2px;
+}
+
+.ha-facility-access > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--ha-accent);
+}
+
+.ha-facility-access > div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ha-facility-access span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--ha-heading);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-facility-access p {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  overflow: hidden;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   REQUEST ELIGIBILITY
+   --------------------------------------------------------- */
+
+.ha-facility-request-status {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-facility-request-status > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+.ha-facility-request-status > div > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   MANAGEMENT ACTIONS
+   --------------------------------------------------------- */
+
+.ha-facility-card
+.ha-category-card-footer {
+  margin-top: auto;
+
+  padding-top: 2px;
+}
+
+.ha-facility-card
+.ha-category-card-footer
+.ha-button {
+  min-height: 43px;
+}
+
+/* =========================================================
+   FACILITY MANAGEMENT DIALOG
+   ========================================================= */
+
+.ha-facility-edit-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-facility-edit-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-facility-edit-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-facility-edit-modal
+.ha-dialog-summary-item > strong {
+  font-size: 20px;
+}
+
+.hl-admin
+.ha-facility-edit-modal
+.ha-field textarea {
+  line-height: 1.7;
+}
+
+.hl-admin
+.ha-facility-edit-modal
+.ha-small-text {
+  line-height: 1.65;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 850px)
+and (min-width: 851px) {
+
+  .ha-facility-edit-modal
+  .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-modal-body {
+    padding-block: 16px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-summary {
+    padding-block: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-column {
+    gap: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-category-toggle {
+    padding: 11px 12px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE FACILITY MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .ha-facility-grid {
+    gap: 14px;
+  }
+
+  .ha-facility-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+
+  .ha-facility-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-facility-card {
+    gap: 14px;
+  }
+
+  .ha-facility-inventory
+  .ha-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .ha-facility-inventory
+  .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ha-facility-card {
+    padding: 15px;
+  }
+
+  .ha-facility-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ha-facility-hours {
+    padding: 12px;
+  }
+
+  .ha-facility-hours strong {
+    font-size: 15px;
+  }
+
+  .ha-facility-inventory
+  .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 17px;
+  }
+}

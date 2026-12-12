@@ -21,14 +21,20 @@ import AdminDashboard from
 import AdminReservations from
   "./pages/accommodation/AdminReservations.jsx";
 
-  import AdminRooms from
+import AdminRooms from
   "./pages/accommodation/AdminRooms.jsx";
 
-  import AdminGuests from
+import AdminGuests from
   "./pages/accommodation/AdminGuests.jsx";
 
-  import AdminHousekeeping from
+import AdminHousekeeping from
   "./pages/accommodation/AdminHousekeeping.jsx";
+
+import AdminDining from
+  "./pages/dining/AdminDining.jsx";
+
+import AdminServices from
+  "./pages/services/AdminServices.jsx";
 
 import AdminPendingWorkspace from
   "./pages/AdminPendingWorkspace.jsx";
@@ -77,20 +83,30 @@ export default function AdminApp() {
               element={<AdminReservations />}
             />
 
-<Route
-  path="rooms"
-  element={<AdminRooms />}
-/>
+            <Route
+              path="rooms"
+              element={<AdminRooms />}
+            />
 
-<Route
-  path="guests"
-  element={<AdminGuests />}
-/>
+            <Route
+              path="guests"
+              element={<AdminGuests />}
+            />
 
-<Route
-  path="housekeeping"
-  element={<AdminHousekeeping />}
-/>
+            <Route
+              path="housekeeping"
+              element={<AdminHousekeeping />}
+            />
+
+            <Route
+              path="dining"
+              element={<AdminDining />}
+            />
+
+            <Route
+              path="services"
+              element={<AdminServices />}
+            />
 
             {/* UPCOMING MANAGEMENT WORKSPACES */}
 
@@ -103,6 +119,8 @@ export default function AdminApp() {
                     "/admin/rooms",
                     "/admin/guests",
                     "/admin/housekeeping",
+                    "/admin/dining",
+                    "/admin/services",
                   ].includes(workspace.path)
               )
               .map((workspace) => (
