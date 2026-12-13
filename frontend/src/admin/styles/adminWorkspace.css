@@ -6299,3 +6299,425 @@ and (min-width: 851px) {
     font-size: 17px;
   }
 }
+
+/* =========================================================
+   EVENTS MANAGEMENT — ENQUIRY REGISTER
+   ========================================================= */
+
+.ha-event-inquiry-register {
+  min-width: 0;
+}
+
+.ha-event-inquiry-register .ha-table {
+  min-width: 1150px;
+}
+
+.ha-event-inquiry-register .ha-table td {
+  padding-block: 16px;
+}
+
+.ha-event-inquiry-register .ha-search {
+  max-width: 340px;
+}
+
+.ha-event-inquiry-register .ha-filter {
+  min-width: 155px;
+}
+
+/* ---------------------------------------------------------
+   GUEST CAPACITY
+   --------------------------------------------------------- */
+
+.ha-event-guest-cell {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.ha-event-guest-cell > strong {
+  color: var(--ha-heading);
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-event-capacity-warning {
+  color: #873d37;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+[data-theme="afterglow"]
+.ha-event-capacity-warning {
+  color: #efb1a6;
+}
+
+/* ---------------------------------------------------------
+   RECORD TIMESTAMPS
+   --------------------------------------------------------- */
+
+.ha-event-received-date {
+  display: block;
+
+  max-width: 145px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   ROW ACTIONS
+   --------------------------------------------------------- */
+
+.ha-event-row-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  white-space: nowrap;
+}
+
+.ha-event-row-actions > button {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   EVENT ENQUIRY CREATION DIALOG
+   ========================================================= */
+
+.ha-event-inquiry-create-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-event-inquiry-create-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-event-inquiry-create-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+/* ---------------------------------------------------------
+   EVENT SPACE PREVIEW
+   --------------------------------------------------------- */
+
+.ha-event-space-preview {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 16px;
+
+  padding: 14px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+}
+
+.ha-event-space-preview-item {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.ha-event-space-preview-item > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--ha-accent);
+}
+
+.ha-event-space-preview-item > div {
+  min-width: 0;
+}
+
+.ha-event-space-preview-item span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.ha-event-space-preview-item strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   ENQUIRY INFORMATION NOTE
+   --------------------------------------------------------- */
+
+.ha-event-enquiry-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-top: 14px;
+}
+
+.ha-event-enquiry-note > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-event-enquiry-note > p {
+  margin: 0;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.65;
+}
+
+/* =========================================================
+   EVENT ENQUIRY MANAGEMENT DIALOG
+   ========================================================= */
+
+.ha-event-inquiry-detail-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-event-inquiry-detail-modal
+.ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-event-inquiry-detail-modal
+.ha-dialog-summary-item > strong {
+  font-size: 20px;
+}
+
+/* ---------------------------------------------------------
+   EVENT REQUIREMENTS
+   --------------------------------------------------------- */
+
+.ha-event-requirements {
+  margin-top: 14px;
+
+  max-height: 125px;
+
+  overflow-y: auto;
+}
+
+.hl-admin .ha-event-requirements > p {
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   QUOTATION CONNECTION
+   --------------------------------------------------------- */
+
+.hl-admin .ha-event-quotation-link {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  width: 100%;
+
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+.ha-event-quotation-link > svg:last-child {
+  margin-left: auto;
+
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   INTERNAL DIALOG FOOTER
+   --------------------------------------------------------- */
+
+.ha-event-dialog-actions {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 5px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-event-dialog-actions > button {
+  margin-left: auto;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 850px)
+and (min-width: 851px) {
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-form,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-section,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-section {
+    padding: 15px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-summary,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-summary {
+    padding-block: 11px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-section-heading,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-modal-body,
+
+  .ha-event-inquiry-detail-modal
+  .ha-modal-body {
+    padding-block: 15px;
+  }
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-column {
+    gap: 12px;
+  }
+
+  .ha-event-space-preview {
+    margin-top: 12px;
+
+    padding: 11px;
+  }
+
+  .ha-event-enquiry-note {
+    margin-top: 10px;
+  }
+
+  .ha-event-requirements {
+    max-height: 100px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE EVENTS MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  .ha-event-inquiry-register
+  .ha-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .ha-event-inquiry-register
+  .ha-filter {
+    flex: 1;
+
+    min-width: 140px;
+  }
+
+  .ha-event-space-preview {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ha-event-inquiry-register
+  .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 17px;
+  }
+
+  .ha-event-dialog-actions {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .ha-event-dialog-actions > button {
+    width: 100%;
+
+    margin-left: 0;
+  }
+}

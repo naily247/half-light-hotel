@@ -36,6 +36,9 @@ import AdminDining from
 import AdminServices from
   "./pages/services/AdminServices.jsx";
 
+import AdminEvents from
+  "./pages/events/AdminEvents.jsx";
+
 import AdminPendingWorkspace from
   "./pages/AdminPendingWorkspace.jsx";
 
@@ -108,6 +111,11 @@ export default function AdminApp() {
               element={<AdminServices />}
             />
 
+            <Route
+              path="events"
+              element={<AdminEvents />}
+            />
+
             {/* UPCOMING MANAGEMENT WORKSPACES */}
 
             {adminWorkspaces
@@ -121,6 +129,7 @@ export default function AdminApp() {
                     "/admin/housekeeping",
                     "/admin/dining",
                     "/admin/services",
+                    "/admin/events",
                   ].includes(workspace.path)
               )
               .map((workspace) => (
