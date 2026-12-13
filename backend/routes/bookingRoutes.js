@@ -32,6 +32,12 @@ router.use(
   requireAdmin
 );
 
+// Authenticated front-desk reservation creation
+router.post(
+  "/admin",
+  createBooking
+);
+
 router.get(
   "/",
   getBookings

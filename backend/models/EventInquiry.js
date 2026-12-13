@@ -105,7 +105,7 @@ const eventInquirySchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-    optimisticCurrency: true,
+    optimisticConcurrency: true,
   }
 );
 

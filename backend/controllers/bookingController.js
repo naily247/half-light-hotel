@@ -411,7 +411,7 @@ export const createBooking = async (
 
                 currency: "LKR",
 
-                source: "Website",
+                source: req.admin ? "Front Desk" : "Website",
                 status: "Pending",
 
                 expiresAt,
@@ -501,11 +501,70 @@ export const getBookings = async (
 
   const filter = {};
 
-  const {
-    status,
-    roomType,
-    search,
-  } = req.query;
+const {
+  status,
+  roomType,
+  search,
+  arrivalFrom,
+  arrivalTo,
+} = req.query;
+
+if (
+  arrivalFrom !== undefined ||
+  arrivalTo !== undefined
+) {
+  function parseArrivalDate(value) {
+    if (
+      typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(value)
+    ) {
+      throw ApiError.badRequest(
+        "Arrival dates must use YYYY-MM-DD"
+      );
+    }
+
+    const date = new Date(
+      `${value}T00:00:00.000Z`
+    );
+
+    if (
+      Number.isNaN(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== value
+    ) {
+      throw ApiError.badRequest(
+        "Invalid arrival date"
+      );
+    }
+
+    return date;
+  }
+
+  const from =
+    arrivalFrom !== undefined
+      ? parseArrivalDate(arrivalFrom)
+      : null;
+
+  const to =
+    arrivalTo !== undefined
+      ? parseArrivalDate(arrivalTo)
+      : null;
+
+  if (from && to && from > to) {
+    throw ApiError.badRequest(
+      "Arrival end date cannot precede its start date"
+    );
+  }
+
+  filter.checkIn = {};
+
+  if (from) {
+    filter.checkIn.$gte = from;
+  }
+
+  if (to) {
+    filter.checkIn.$lte = to;
+  }
+}
 
   if (status !== undefined) {
     if (

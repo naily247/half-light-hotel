@@ -1,0 +1,7525 @@
+/* =========================================================
+   HALF LIGHT
+   ADMIN OPERATIONAL WORKSPACES
+   ========================================================= */
+
+.ha-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ha-workspace .ha-page-header {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------
+   WORKSPACE TOOLBAR
+   --------------------------------------------------------- */
+
+.ha-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.ha-toolbar-filters {
+  flex: 1;
+
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   SEARCH
+   --------------------------------------------------------- */
+
+.ha-search {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: min(100%, 340px);
+  min-height: 44px;
+
+  background: var(--ha-page);
+  color: var(--ha-muted);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+}
+
+.ha-search > svg {
+  position: absolute;
+  left: 13px;
+
+  pointer-events: none;
+}
+
+.hl-admin .ha-search input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+
+  padding: 10px 38px 10px 40px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--ha-text);
+
+  font-size: 14px;
+}
+
+.ha-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.ha-search > button {
+  position: absolute;
+  right: 6px;
+
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--ha-muted);
+  background: transparent;
+
+  border-radius: 5px;
+}
+
+/* ---------------------------------------------------------
+   FILTER SELECTS
+   --------------------------------------------------------- */
+
+.ha-filter {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 145px;
+}
+
+.ha-filter > span {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-filter select {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 30px 10px 12px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------
+   WORKSPACE TABS
+   --------------------------------------------------------- */
+
+.ha-workspace-tabs {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  border-bottom: 1px solid var(--ha-border);
+}
+
+.ha-workspace-tab {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 14px 18px;
+
+  color: var(--ha-muted);
+  background: transparent;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.ha-workspace-tab--active {
+  color: var(--ha-heading);
+}
+
+.ha-workspace-tab--active::after {
+  position: absolute;
+
+  inset: auto 0 0;
+
+  height: 3px;
+
+  background: var(--ha-accent);
+
+  border-radius: 3px 3px 0 0;
+
+  content: "";
+}
+
+.ha-workspace-tab > span {
+  padding: 2px 7px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 5px;
+
+  color: var(--ha-text);
+
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   RECORD DETAILS
+   --------------------------------------------------------- */
+
+.ha-record-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0 24px;
+
+  margin: 0;
+}
+
+.ha-record-details > div {
+  min-width: 0;
+
+  padding: 14px 0;
+
+  border-bottom:
+    1px solid var(--theme-border-subtle);
+}
+
+.ha-record-details dt {
+  margin-bottom: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ha-record-details dd {
+  margin: 0;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ha-record-detail--full {
+  grid-column: 1 / -1;
+}
+
+/* ---------------------------------------------------------
+   OPERATION FORMS
+   --------------------------------------------------------- */
+
+.ha-operation-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.ha-operation-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 8px;
+}
+
+.ha-operation-section {
+  padding-block: 20px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-operation-section h3 {
+  margin-bottom: 15px;
+
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------
+   RECORD ACTIONS
+   --------------------------------------------------------- */
+
+.ha-row-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  white-space: nowrap;
+}
+
+.ha-record-link {
+  color: var(--ha-accent);
+
+  background: transparent;
+
+  padding: 0;
+
+  text-align: left;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-record-link:hover {
+  text-decoration: underline;
+}
+
+.ha-table-primary {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-weight: 600;
+}
+
+.ha-table-secondary {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   WORKSPACE SUMMARY
+   --------------------------------------------------------- */
+
+.ha-summary-strip {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.ha-summary-item {
+  min-width: 0;
+
+  padding: 18px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 9px;
+}
+
+.ha-summary-item > span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+.ha-summary-item > strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 27px;
+
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE WORKSPACES
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ha-summary-strip {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ha-toolbar {
+    align-items: stretch;
+  }
+
+  .ha-toolbar-filters {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .ha-search {
+    width: 100%;
+  }
+
+  .ha-filter {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .ha-record-details {
+    gap: 0 16px;
+  }
+
+  .ha-workspace-tab {
+    padding-inline: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-record-details {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-operation-actions > button {
+    flex: 1;
+  }
+
+  .ha-summary-item {
+    padding: 14px;
+  }
+
+  .ha-summary-item > strong {
+    font-size: 24px;
+  }
+}
+
+/* =========================================================
+   ACCOMMODATION — RESERVATION OPERATIONS
+   ========================================================= */
+
+.ha-form-section-title {
+  padding-top: 8px;
+
+  color: var(--ha-heading);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ha-form-section-title:not(:first-child) {
+  padding-top: 18px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.hl-admin .ha-small-text {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Arrival filters */
+
+.ha-reservation-date-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+
+  gap: 12px;
+
+  margin-bottom: 22px;
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-date-filter-label {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 44px;
+
+  margin-right: 6px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-filter input[type="date"] {
+  width: 100%;
+
+  min-height: 44px;
+
+  padding: 10px 12px;
+
+  background: var(--ha-surface);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 14px;
+}
+
+[data-theme="afterglow"]
+.hl-admin input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Register table */
+
+.ha-reservations .ha-table {
+  min-width: 1000px;
+}
+
+.ha-reservations .ha-table td {
+  padding-block: 18px;
+}
+
+.ha-money-cell {
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-overdue-label {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #a15b36;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-theme="afterglow"] .ha-overdue-label {
+  color: #eac18b;
+}
+
+.ha-table-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  margin-top: 18px;
+}
+
+.ha-table-bottom .ha-filter {
+  min-width: 115px;
+}
+
+.ha-table-bottom .ha-pagination {
+  flex: 1;
+
+  padding-top: 0;
+}
+
+/* Booking estimates */
+
+.ha-booking-estimate {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, .65fr);
+
+  gap: 20px;
+
+  padding: 18px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 9px;
+}
+
+.ha-booking-estimate span,
+.ha-booking-estimate strong {
+  display: block;
+}
+
+.ha-booking-estimate span {
+  margin-bottom: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-booking-estimate strong {
+  color: var(--ha-heading);
+
+  font-size: 23px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* Reservation details */
+
+.ha-booking-detail {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+.ha-booking-detail-banner {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, .8fr)
+    minmax(0, 1fr);
+
+  gap: 18px;
+
+  padding: 20px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 9px;
+}
+
+.ha-booking-detail-banner > div {
+  min-width: 0;
+}
+
+.ha-booking-detail-banner > div:last-child {
+  text-align: right;
+}
+
+.ha-booking-detail-banner > div > span:first-child {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-booking-detail-banner strong {
+  color: var(--ha-heading);
+
+  font-size: 23px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.hl-admin .ha-detail-section h3 {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-heading);
+
+  font-size: 16px;
+}
+
+.ha-detail-section h3 svg {
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-operation-section h3 {
+  margin-bottom: 15px;
+}
+
+.ha-booking-action-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ha-booking-action-grid > button {
+  justify-content: flex-start;
+
+  min-width: 0;
+
+  white-space: normal;
+  text-align: left;
+}
+
+.ha-action-danger {
+  color: #a33333;
+}
+
+[data-theme="afterglow"] .ha-action-danger {
+  color: #f4b5ad;
+}
+
+/* Responsive reservation interface */
+
+@media (max-width: 760px) {
+  .ha-reservation-date-filters {
+    align-items: stretch;
+  }
+
+  .ha-date-filter-label {
+    width: 100%;
+
+    min-height: auto;
+  }
+
+  .ha-reservation-date-filters > .ha-filter {
+    flex: 1;
+  }
+
+  .ha-reservation-date-filters > button {
+    width: 100%;
+  }
+
+  .ha-table-bottom .ha-pagination {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-booking-estimate,
+  .ha-booking-detail-banner,
+  .ha-booking-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-booking-detail-banner > div:last-child {
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   SHARED ADMIN DIALOG CONTENT SYSTEM
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   MULTI-COLUMN DIALOG LAYOUT
+   --------------------------------------------------------- */
+
+.ha-dialog-columns {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 20px;
+}
+
+.ha-dialog-columns--three {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.ha-dialog-column {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* ---------------------------------------------------------
+   INFORMATION GROUPS
+   --------------------------------------------------------- */
+
+.ha-dialog-section {
+  min-width: 0;
+
+  padding: 20px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 10px;
+}
+
+.ha-dialog-section-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 19px;
+
+  color: var(--ha-heading);
+}
+
+.ha-dialog-section-heading > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-dialog-section-heading h3 {
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   COMPACT FORM GRID
+   --------------------------------------------------------- */
+
+.ha-dialog-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.ha-dialog-form .ha-form-grid {
+  gap: 14px;
+}
+
+.ha-dialog-form .ha-field {
+  gap: 6px;
+}
+
+.ha-dialog-form .ha-field > span {
+  font-size: 13px;
+}
+
+.hl-admin .ha-dialog-form .ha-field input,
+.hl-admin .ha-dialog-form .ha-field select {
+  min-height: 43px;
+
+  padding: 9px 12px;
+
+  background: var(--ha-surface);
+}
+
+.hl-admin .ha-dialog-form .ha-field textarea {
+  min-height: 76px;
+
+  padding: 10px 12px;
+
+  background: var(--ha-surface);
+
+  resize: vertical;
+}
+
+/* ---------------------------------------------------------
+   COMPACT RECORD DETAILS
+   --------------------------------------------------------- */
+
+.ha-dialog-section .ha-record-details {
+  gap: 0 18px;
+}
+
+.ha-dialog-section .ha-record-details > div {
+  padding: 11px 0;
+}
+
+.ha-dialog-section .ha-record-details dt {
+  margin-bottom: 5px;
+
+  font-size: 12px;
+}
+
+.ha-dialog-section .ha-record-details dd {
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------
+   INLINE SUMMARY STRIP
+   --------------------------------------------------------- */
+
+.ha-dialog-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding: 17px 20px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 9px;
+}
+
+.ha-dialog-summary-item {
+  min-width: 0;
+}
+
+.ha-dialog-summary-item + .ha-dialog-summary-item {
+  padding-left: 20px;
+
+  border-left: 1px solid var(--ha-border);
+}
+
+.ha-dialog-summary-item > span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-dialog-summary-item > strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 22px;
+
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   INTERNAL DIALOG NAVIGATION
+   --------------------------------------------------------- */
+
+.ha-dialog-tabs {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 5px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 9px;
+}
+
+.ha-dialog-tab {
+  flex: 1;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 39px;
+
+  padding: 8px 12px;
+
+  color: var(--ha-muted);
+
+  background: transparent;
+
+  border: 1px solid transparent;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.ha-dialog-tab:hover {
+  color: var(--ha-heading);
+}
+
+.ha-dialog-tab--active {
+  color: var(--ha-heading);
+
+  background: var(--ha-surface);
+
+  border-color: var(--ha-border);
+}
+
+.ha-dialog-tab > svg {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   RESERVATION CREATION LAYOUT
+   --------------------------------------------------------- */
+
+.ha-reservation-create-columns {
+  grid-template-columns:
+    minmax(0, .9fr)
+    minmax(0, 1.1fr);
+
+  align-items: stretch;
+}
+
+.ha-reservation-create-columns
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-reservation-create-summary {
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, .75fr)
+    minmax(0, .75fr);
+}
+
+.ha-reservation-create-summary
+.ha-dialog-summary-item:first-child > strong {
+  font-size: 26px;
+}
+
+/* ---------------------------------------------------------
+   TABLET LAYOUT
+   --------------------------------------------------------- */
+
+@media (max-width: 850px) {
+  .ha-dialog-columns,
+  .ha-dialog-columns--three,
+  .ha-reservation-create-columns {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-dialog-section {
+    padding: 18px;
+  }
+
+  .ha-dialog-summary-item
+  + .ha-dialog-summary-item {
+    padding-left: 12px;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE LAYOUT
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .ha-dialog-form {
+    gap: 14px;
+  }
+
+  .ha-dialog-section {
+    padding: 14px;
+  }
+
+  .ha-dialog-columns {
+    gap: 14px;
+  }
+
+  .ha-dialog-summary,
+  .ha-reservation-create-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 12px;
+
+    padding: 14px;
+  }
+
+  .ha-dialog-summary-item
+  + .ha-dialog-summary-item {
+    padding-left: 0;
+
+    padding-top: 12px;
+
+    border-left: 0;
+
+    border-top: 1px solid var(--ha-border);
+  }
+
+  .ha-dialog-tabs {
+    overflow-x: auto;
+  }
+
+  .ha-dialog-tab {
+    min-width: max-content;
+
+    padding-inline: 10px;
+  }
+}
+/* =========================================================
+   RESERVATION DETAIL — WIDE TAB-BASED INTERFACE
+   ========================================================= */
+
+.ha-reservation-detail-content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+/* ---------------------------------------------------------
+   FOUR-COLUMN RESERVATION SUMMARY
+   --------------------------------------------------------- */
+
+.ha-reservation-detail-summary {
+  grid-template-columns:
+    minmax(0, .95fr)
+    minmax(0, 1.45fr)
+    minmax(0, .8fr)
+    minmax(0, .8fr);
+
+  align-items: start;
+}
+
+.ha-reservation-detail-summary
+.ha-dialog-summary-item > strong {
+  font-size: 22px;
+
+  line-height: 1.4;
+}
+
+.ha-reservation-detail-summary
+.ha-status {
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------
+   BALANCED INFORMATION COLUMNS
+   --------------------------------------------------------- */
+
+.ha-reservation-overview,
+.ha-reservation-operations,
+.ha-reservation-history {
+  align-items: stretch;
+
+  gap: 18px;
+}
+
+.ha-reservation-overview
+.ha-dialog-section,
+.ha-reservation-operations
+.ha-dialog-section,
+.ha-reservation-history
+.ha-dialog-section {
+  height: 100%;
+}
+
+/* Compact detail spacing */
+
+.ha-reservation-detail-modal
+.ha-dialog-section-heading {
+  margin-bottom: 10px;
+}
+
+.ha-reservation-detail-modal
+.ha-record-details > div {
+  padding-block: 10px;
+}
+
+.ha-reservation-detail-modal
+.ha-record-details > div:last-child {
+  border-bottom: 0;
+}
+
+/* ---------------------------------------------------------
+   ADDITIONAL INFORMATION
+   --------------------------------------------------------- */
+
+.ha-detail-text-block {
+  margin-top: 16px;
+
+  padding: 14px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 7px;
+}
+
+.ha-detail-text-block > span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-detail-text-block p {
+  color: var(--ha-text);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   PRICING BREAKDOWN
+   --------------------------------------------------------- */
+
+.ha-detail-price {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  padding: 14px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 7px;
+}
+
+.ha-detail-price > div {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  font-size: 13px;
+}
+
+.ha-detail-price > div > span {
+  color: var(--ha-muted);
+}
+
+.ha-detail-price > div > strong {
+  color: var(--ha-heading);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-detail-price
+.ha-price-discount {
+  color: #286449;
+}
+
+[data-theme="afterglow"]
+.ha-detail-price
+.ha-price-discount {
+  color: #b4e2bf;
+}
+
+.ha-detail-price-total > strong {
+  font-size: 21px;
+
+  font-weight: 600;
+
+  letter-spacing: -.025em;
+}
+
+/* ---------------------------------------------------------
+   ROOM ALLOCATION
+   --------------------------------------------------------- */
+
+.ha-assigned-room {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 16px;
+
+  margin-block: 12px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-assigned-room-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 51px;
+  height: 51px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 9px;
+}
+
+.ha-assigned-room > div:last-child {
+  min-width: 0;
+}
+
+.ha-assigned-room span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-assigned-room strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 25px;
+
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   OPERATION ACTION CARDS
+   --------------------------------------------------------- */
+
+.ha-reservation-action-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+.ha-reservation-action {
+  display: flex;
+
+  align-items: flex-start;
+
+  width: 100%;
+
+  gap: 13px;
+
+  padding: 14px;
+
+  background: var(--ha-surface);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+
+  text-align: left;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.ha-reservation-action:hover:not(:disabled) {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-accent);
+}
+
+.ha-reservation-action-icon {
+  width: 37px;
+  height: 37px;
+
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 7px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+}
+
+.ha-reservation-action-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ha-reservation-action-content strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.ha-reservation-action-content small {
+  display: block;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+/* Destructive actions */
+
+.ha-reservation-action--danger
+.ha-reservation-action-icon {
+  color: #a33333;
+
+  background: #fae7e4;
+}
+
+.ha-reservation-action--danger
+.ha-reservation-action-content strong {
+  color: #a33333;
+}
+
+[data-theme="afterglow"]
+.ha-reservation-action--danger
+.ha-reservation-action-icon {
+  background: #543333;
+
+  color: #f4b5ad;
+}
+
+[data-theme="afterglow"]
+.ha-reservation-action--danger
+.ha-reservation-action-content strong {
+  color: #f4b5ad;
+}
+
+.hl-admin .ha-operation-footnote {
+  margin-top: 17px;
+}
+
+/* Compact embedded operation form */
+
+.ha-reservation-operations
+.ha-operation-form {
+  gap: 15px;
+}
+
+.hl-admin
+.ha-reservation-operations
+.ha-operation-form > h3 {
+  margin-top: 7px;
+
+  font-size: 16px;
+}
+
+.ha-reservation-operations
+.ha-operation-form > p {
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+.hl-admin
+.ha-reservation-operations
+.ha-field textarea {
+  min-height: 85px;
+
+  background: var(--ha-surface);
+}
+
+.hl-admin
+.ha-reservation-operations
+.ha-field select {
+  background: var(--ha-surface);
+}
+
+/* ---------------------------------------------------------
+   NO AVAILABLE OPERATIONS
+   --------------------------------------------------------- */
+
+.ha-no-operations {
+  min-height: 180px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 20px;
+
+  color: var(--ha-muted);
+
+  text-align: center;
+}
+
+.ha-no-operations > svg {
+  color: var(--ha-accent);
+}
+
+.ha-no-operations strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+}
+
+.ha-no-operations p {
+  max-width: 280px;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   RESERVATION HISTORY TIMELINE
+   --------------------------------------------------------- */
+
+.ha-reservation-timeline {
+  display: flex;
+
+  flex-direction: column;
+
+  margin-top: 17px;
+}
+
+.ha-history-item {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 15px;
+
+  min-height: 58px;
+
+  padding-bottom: 15px;
+}
+
+.ha-history-item:last-child {
+  min-height: auto;
+
+  padding-bottom: 0;
+}
+
+.ha-history-item:not(:last-child)::before {
+  position: absolute;
+
+  top: 15px;
+  bottom: -2px;
+  left: 5px;
+
+  width: 1px;
+
+  background: var(--ha-border);
+
+  content: "";
+}
+
+.ha-history-marker {
+  position: relative;
+
+  z-index: 1;
+
+  width: 11px;
+  height: 11px;
+
+  flex-shrink: 0;
+
+  margin-top: 4px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 50%;
+}
+
+.ha-history-item--recorded
+.ha-history-marker {
+  background: var(--ha-accent);
+
+  border-color: var(--ha-accent);
+}
+
+.ha-history-item > div {
+  min-width: 0;
+}
+
+.ha-history-item > div > span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-history-item strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   ADMINISTRATIVE NOTES
+   --------------------------------------------------------- */
+
+.ha-reservation-history
+.ha-operation-form {
+  gap: 14px;
+}
+
+.hl-admin
+.ha-reservation-history
+.ha-field textarea {
+  min-height: 150px;
+
+  background: var(--ha-surface);
+
+  resize: vertical;
+}
+
+.ha-reservation-history
+.ha-operation-actions {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-reservation-detail-modal
+  .ha-modal-header {
+    padding-block: 16px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-modal-body {
+    padding-block: 18px;
+  }
+
+  .ha-reservation-detail-content {
+    gap: 14px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-record-details > div {
+    padding-block: 8px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-dialog-summary {
+    padding-block: 13px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-modal-footer {
+    padding-block: 13px;
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 850px) {
+  .ha-reservation-detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .ha-reservation-detail-summary
+  .ha-dialog-summary-item {
+    padding: 0;
+
+    border: 0;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .ha-reservation-detail-content {
+    gap: 14px;
+  }
+
+  .ha-reservation-detail-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px 12px;
+  }
+
+  .ha-reservation-detail-summary
+  .ha-dialog-summary-item {
+    padding: 0;
+
+    border: 0;
+  }
+
+  .ha-reservation-detail-summary
+  .ha-dialog-summary-item > strong {
+    font-size: 18px;
+  }
+
+  .ha-reservation-detail-summary
+  .ha-dialog-summary-item > span {
+    font-size: 11px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-dialog-tab {
+    gap: 6px;
+
+    font-size: 12px;
+  }
+
+  .ha-reservation-detail-modal
+  .ha-dialog-tab > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ha-detail-price-total > strong {
+    font-size: 18px;
+  }
+
+  .ha-reservation-action {
+    padding: 12px;
+  }
+
+  .ha-assigned-room strong {
+    font-size: 21px;
+  }
+}
+
+/* =========================================================
+   ACCOMMODATION — PHYSICAL ROOM INVENTORY
+   ========================================================= */
+
+.ha-room-inventory {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+/* ---------------------------------------------------------
+   INVENTORY FILTERS
+   --------------------------------------------------------- */
+
+.ha-room-inventory
+.ha-toolbar-filters {
+  align-items: flex-end;
+
+  gap: 12px;
+}
+
+.ha-room-inventory
+.ha-search {
+  flex: 1;
+
+  min-width: 190px;
+
+  max-width: 310px;
+}
+
+.ha-room-inventory
+.ha-filter {
+  min-width: 130px;
+}
+
+.ha-room-inventory-controls {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+
+  padding: 13px 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+/* ---------------------------------------------------------
+   ROOM CONDITION LEGEND
+   --------------------------------------------------------- */
+
+.ha-room-legend {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.ha-room-legend > span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-room-legend i {
+  width: 8px;
+
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+.ha-room-legend--ready {
+  background: #528b74;
+}
+
+.ha-room-legend--attention {
+  background: #c7a15b;
+}
+
+.ha-room-legend--maintenance {
+  background: #b66c64;
+}
+
+.ha-room-legend--inactive {
+  background: #929b9e;
+}
+
+/* ---------------------------------------------------------
+   FLOOR ORGANIZATION
+   --------------------------------------------------------- */
+
+.ha-floor-groups {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 30px;
+}
+
+.ha-floor-group {
+  min-width: 0;
+}
+
+.ha-floor-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 15px;
+
+  padding-bottom: 11px;
+
+  border-bottom: 1px solid var(--ha-border);
+}
+
+.ha-floor-heading > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.ha-floor-heading svg {
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-floor-heading h3 {
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+.ha-floor-heading > span {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   ROOM GRID
+   --------------------------------------------------------- */
+
+.ha-room-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(min(100%, 225px), 1fr)
+    );
+
+  gap: 14px;
+}
+
+/* ---------------------------------------------------------
+   INDIVIDUAL ROOM CARD
+   --------------------------------------------------------- */
+
+.hl-admin .ha-room-card {
+  --ha-room-condition: #929b9e;
+
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: var(--ha-page);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 9px;
+
+  text-align: left;
+
+  overflow: hidden;
+
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.hl-admin .ha-room-card::before {
+  position: absolute;
+
+  inset: 0 0 auto;
+
+  height: 3px;
+
+  background: var(--ha-room-condition);
+
+  content: "";
+}
+
+.hl-admin .ha-room-card:hover {
+  border-color: var(--ha-room-condition);
+
+  background: var(--ha-muted-surface);
+
+  transform: translateY(-2px);
+}
+
+.hl-admin .ha-room-card--ready {
+  --ha-room-condition: #528b74;
+}
+
+.hl-admin .ha-room-card--attention {
+  --ha-room-condition: #c7a15b;
+}
+
+.hl-admin .ha-room-card--maintenance {
+  --ha-room-condition: #b66c64;
+}
+
+.hl-admin .ha-room-card--inactive {
+  --ha-room-condition: #929b9e;
+}
+
+/* Room icon */
+
+.ha-room-card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.ha-room-card-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 39px;
+
+  height: 39px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-room-card-arrow {
+  color: var(--ha-muted);
+}
+
+/* Room number and category */
+
+.ha-room-card-name {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 4px;
+}
+
+.ha-room-card-name > small {
+  color: var(--ha-muted);
+
+  font-size: 11px;
+}
+
+.ha-room-card-name > strong {
+  color: var(--ha-heading);
+
+  font-size: 30px;
+
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  letter-spacing: -.03em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-room-card-name > span {
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   ROOM CONDITION ROWS
+   --------------------------------------------------------- */
+
+.ha-room-card-condition {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-top: auto;
+
+  padding-top: 13px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-room-card-condition > div {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.ha-room-condition-label {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--ha-muted);
+
+  font-size: 11px;
+}
+
+.ha-room-card-condition
+.ha-status {
+  padding: 4px 7px;
+
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   ROOM MANAGEMENT DIALOG
+   --------------------------------------------------------- */
+
+.ha-room-safeguards {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 13px;
+}
+
+.ha-room-safeguards > p {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.ha-room-safeguards strong {
+  color: var(--ha-heading);
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.ha-room-safeguards span {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE ROOM INVENTORY
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .ha-room-inventory
+  .ha-search {
+    max-width: none;
+
+    flex-basis: 100%;
+  }
+
+  .ha-room-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .hl-admin .ha-room-card {
+    padding: 13px;
+  }
+
+  .ha-room-card-name > strong {
+    font-size: 26px;
+  }
+
+  .ha-room-inventory-controls {
+    align-items: flex-start;
+  }
+
+  .ha-room-legend {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 440px) {
+  .ha-room-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-room-card-condition > div {
+    flex-wrap: nowrap;
+  }
+}
+
+/* =========================================================
+   SHARED SUMMARY BADGE CORRECTION
+   ========================================================= */
+
+.ha-dialog-summary-item > .ha-status {
+  display: inline-flex;
+
+  width: fit-content;
+
+  margin-bottom: 0;
+
+  color: revert-layer;
+
+  font-size: 12px;
+}
+
+.ha-dialog-summary-item > .ha-status--success {
+  color: #286449;
+}
+
+.ha-dialog-summary-item > .ha-status--warning {
+  color: #805218;
+}
+
+.ha-dialog-summary-item > .ha-status--error {
+  color: #a33333;
+}
+
+.ha-dialog-summary-item > .ha-status--info {
+  color: #315f78;
+}
+
+.ha-dialog-summary-item > .ha-status--neutral {
+  color: var(--ha-muted);
+}
+
+[data-theme="afterglow"]
+.ha-dialog-summary-item > .ha-status--success {
+  color: #b4e2bf;
+}
+
+[data-theme="afterglow"]
+.ha-dialog-summary-item > .ha-status--warning {
+  color: #f0d39c;
+}
+
+[data-theme="afterglow"]
+.ha-dialog-summary-item > .ha-status--error {
+  color: #f4b5ad;
+}
+
+[data-theme="afterglow"]
+.ha-dialog-summary-item > .ha-status--info {
+  color: #bbdce8;
+}
+
+/* =========================================================
+   ACCOMMODATION — ROOM CATEGORY MANAGEMENT
+   ========================================================= */
+
+.ha-category-inventory {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+/* ---------------------------------------------------------
+   CATEGORY RESULTS
+   --------------------------------------------------------- */
+
+.ha-category-result-count {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   CATEGORY COLLECTION
+   --------------------------------------------------------- */
+
+.ha-category-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.ha-category-card {
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  padding: 22px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 11px;
+}
+
+.ha-category-card--inactive {
+  border-style: dashed;
+}
+
+/* ---------------------------------------------------------
+   CATEGORY HEADER
+   --------------------------------------------------------- */
+
+.ha-category-card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.ha-category-card-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 49px;
+
+  height: 49px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 10px;
+}
+
+.ha-category-card-badges {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.ha-featured-label {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: #8a632c;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+[data-theme="afterglow"]
+.ha-featured-label {
+  color: #e5c28a;
+}
+
+/* ---------------------------------------------------------
+   CATEGORY IDENTITY
+   --------------------------------------------------------- */
+
+.hl-admin .ha-category-identity h3 {
+  margin-bottom: 4px;
+
+  font-family: var(--font-display);
+
+  font-size: clamp(24px, 2.5vw, 34px);
+
+  font-weight: 400;
+
+  letter-spacing: -.025em;
+
+  line-height: 1.3;
+}
+
+.ha-category-identity > span {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   RATE PRESENTATION
+   --------------------------------------------------------- */
+
+.ha-category-rate {
+  padding: 15px 17px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-category-rate > span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-category-rate > div {
+  display: flex;
+
+  align-items: baseline;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.ha-category-rate strong {
+  color: var(--ha-heading);
+
+  font-size: clamp(22px, 2.1vw, 30px);
+
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -.035em;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-category-rate small {
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   ACCOMMODATION SPECIFICATIONS
+   --------------------------------------------------------- */
+
+.ha-category-specifications {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.ha-category-specifications > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  color: var(--ha-text);
+
+  font-size: 13px;
+}
+
+.ha-category-specifications svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-category-specifications span {
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   AMENITY TAGS
+   --------------------------------------------------------- */
+
+.ha-category-amenities {
+  padding-top: 16px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-category-amenities-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.ha-amenity-tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.ha-amenity-tags > span {
+  padding: 5px 9px;
+
+  background: var(--ha-surface);
+
+  color: var(--ha-muted);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 5px;
+
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   CATEGORY ACTION
+   --------------------------------------------------------- */
+
+.ha-category-card-footer {
+  margin-top: auto;
+
+  padding-top: 5px;
+}
+
+.ha-category-card-footer
+.ha-button {
+  width: 100%;
+
+  justify-content: flex-start;
+
+  background: var(--ha-surface);
+}
+
+.ha-category-action-arrow {
+  margin-left: auto;
+
+  color: var(--ha-accent);
+}
+
+/* =========================================================
+   CATEGORY EDITOR
+   ========================================================= */
+
+.ha-category-edit-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-category-edit-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.hl-admin
+.ha-category-edit-modal
+.ha-field textarea {
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   TOGGLE CONTROLS
+   --------------------------------------------------------- */
+
+.ha-category-toggle {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 14px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.ha-category-toggle-text {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ha-category-toggle-text strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.ha-category-toggle-text small {
+  display: block;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.ha-category-toggle > input {
+  position: absolute;
+
+  right: 14px;
+
+  width: 44px;
+
+  height: 24px;
+
+  opacity: 0;
+}
+
+.ha-category-toggle-track {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 44px;
+
+  height: 24px;
+
+  background: var(--ha-border);
+
+  border-radius: 20px;
+
+  transition:
+    background-color 160ms ease;
+}
+
+.ha-category-toggle-track > span {
+  position: absolute;
+
+  top: 3px;
+
+  left: 3px;
+
+  width: 18px;
+
+  height: 18px;
+
+  background: #fff;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, .16);
+
+  transition:
+    transform 160ms ease;
+}
+
+.ha-category-toggle > input:checked
++ .ha-category-toggle-track {
+  background: #416b6d;
+}
+
+.ha-category-toggle > input:checked
++ .ha-category-toggle-track > span {
+  transform: translateX(20px);
+}
+
+.ha-category-toggle > input:focus-visible
++ .ha-category-toggle-track {
+  outline: 2px solid var(--ha-accent);
+
+  outline-offset: 4px;
+}
+
+.ha-category-toggle > input:disabled
++ .ha-category-toggle-track {
+  opacity: .5;
+}
+
+[data-theme="afterglow"]
+.ha-category-toggle > input:checked
++ .ha-category-toggle-track {
+  background: #6b9a99;
+}
+
+/* ---------------------------------------------------------
+   SUPPORTING EDITOR INFORMATION
+   --------------------------------------------------------- */
+
+.ha-character-count {
+  margin-top: 8px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  text-align: right;
+}
+
+.ha-category-editor-note {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-category-editor-note > svg {
+  color: var(--ha-accent);
+}
+
+.hl-admin
+.ha-category-edit-modal
+.ha-dialog-section > .ha-small-text {
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE CATEGORY MANAGEMENT
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ha-category-card {
+    padding: 18px;
+  }
+
+  .ha-category-specifications {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ha-category-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-category-card {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-category-card {
+    padding: 15px;
+  }
+
+  .ha-category-specifications {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-category-toggle {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-category-toggle-track,
+  .ha-category-toggle-track > span,
+  .ha-room-card {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   ACCOMMODATION — GUEST RELATIONSHIP MANAGEMENT
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   GUEST DIRECTORY
+   --------------------------------------------------------- */
+
+.ha-guests .ha-table {
+  min-width: 850px;
+}
+
+.ha-guests .ha-table td {
+  padding-block: 18px;
+}
+
+.ha-guests .ha-search {
+  width: min(100%, 380px);
+}
+
+.ha-guest-table-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ha-guest-table-name {
+  min-width: 0;
+}
+
+.ha-guest-table-name .ha-record-link,
+.ha-guest-table-name .ha-table-secondary {
+  overflow-wrap: anywhere;
+}
+
+.ha-guest-phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   GUEST AVATAR
+   --------------------------------------------------------- */
+
+.ha-guest-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  background: #d9e7df;
+  color: #31594f;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+[data-theme="afterglow"] .ha-guest-avatar {
+  background: #284d4c;
+  color: #b8d9ca;
+}
+
+.ha-guest-avatar--large {
+  width: 64px;
+  height: 64px;
+
+  font-size: 22px;
+}
+
+/* ---------------------------------------------------------
+   PROFILE IDENTITY
+   --------------------------------------------------------- */
+
+.ha-guest-profile-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  padding: 3px 0 5px;
+}
+
+.ha-guest-profile-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.hl-admin .ha-guest-profile-name h3 {
+  margin-bottom: 7px;
+
+  color: var(--ha-heading);
+
+  font-size: 22px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-guest-profile-name > span {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-guest-profile-name > span > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-guest-profile-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.ha-guest-returning {
+  padding: 6px 10px;
+
+  background: var(--ha-muted-surface);
+  color: var(--ha-accent);
+
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   BALANCED PROFILE SECTIONS
+   --------------------------------------------------------- */
+
+.ha-guest-profile-modal .ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-guest-profile-modal .ha-dialog-section {
+  height: 100%;
+}
+
+.ha-guest-profile-modal .ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-guest-profile-modal .ha-dialog-section-heading {
+  margin-bottom: 16px;
+}
+
+.hl-admin
+.ha-guest-profile-modal
+.ha-guest-readonly-input {
+  background: var(--ha-muted-surface);
+  color: var(--ha-muted);
+
+  cursor: default;
+}
+
+/* ---------------------------------------------------------
+   PROFILE METADATA
+   --------------------------------------------------------- */
+
+.ha-guest-record-meta {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 15px;
+
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-guest-record-meta > div {
+  min-width: 0;
+}
+
+.ha-guest-record-meta span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-guest-record-meta strong {
+  display: block;
+
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   RESERVATION HISTORY
+   --------------------------------------------------------- */
+
+.ha-guest-history {
+  padding: 16px;
+}
+
+.ha-guest-history .ha-table {
+  min-width: 770px;
+}
+
+.ha-guest-history .ha-table td {
+  padding-block: 11px;
+}
+
+.ha-guest-history .ha-pagination {
+  padding-top: 14px;
+}
+
+.hl-admin .ha-guest-history > p {
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------
+   PREFERENCES AND ADMINISTRATIVE NOTES
+   --------------------------------------------------------- */
+
+.hl-admin
+.ha-guest-profile-modal
+.ha-field textarea {
+  line-height: 1.7;
+
+  min-height: 140px;
+
+  max-height: 280px;
+}
+
+/* ---------------------------------------------------------
+   UNSAVED CHANGES CONFIRMATION
+   --------------------------------------------------------- */
+
+.ha-guest-discard-confirm {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  padding: 24px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 10px;
+}
+
+.ha-guest-discard-confirm strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--ha-heading);
+
+  font-size: 17px;
+}
+
+.ha-guest-discard-confirm p {
+  color: var(--ha-muted);
+
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-guest-profile-modal .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-guest-profile-modal .ha-modal-body {
+    padding-block: 17px;
+  }
+
+  .ha-guest-profile-modal .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-guest-profile-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-guest-profile-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-guest-profile-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+
+  .ha-guest-avatar--large {
+    width: 50px;
+    height: 50px;
+
+    font-size: 18px;
+  }
+
+  .ha-guest-history .ha-table td {
+    padding-block: 8px;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE GUEST PROFILES
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .ha-guest-profile-identity {
+    gap: 12px;
+  }
+
+  .ha-guest-avatar--large {
+    width: 48px;
+    height: 48px;
+
+    font-size: 17px;
+  }
+
+  .hl-admin .ha-guest-profile-name h3 {
+    font-size: 18px;
+  }
+
+  .ha-guest-profile-name > span {
+    font-size: 12px;
+  }
+
+  .ha-guest-profile-status {
+    flex-basis: 100%;
+  }
+
+  .ha-guest-record-meta {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-guest-discard-confirm {
+    padding: 16px;
+  }
+
+  .ha-guest-discard-confirm
+  .ha-operation-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* =========================================================
+   ACCOMMODATION — HOUSEKEEPING OPERATIONS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   FILTER CONTROLS
+   --------------------------------------------------------- */
+
+.ha-housekeeping-filter-form {
+  margin-bottom: 8px;
+}
+
+.ha-housekeeping .ha-filter {
+  min-width: 135px;
+}
+
+.hl-admin .ha-housekeeping .ha-filter input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   HOUSEKEEPING TASK BOARD
+   --------------------------------------------------------- */
+
+.ha-task-board {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 16px;
+}
+
+.ha-task-column {
+  --ha-stage-color: #c7a15b;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+  border-top: 3px solid var(--ha-stage-color);
+
+  border-radius: 9px;
+}
+
+.ha-task-column--pending {
+  --ha-stage-color: #c7a15b;
+}
+
+.ha-task-column--progress {
+  --ha-stage-color: #6b9a99;
+}
+
+.ha-task-column--inspection {
+  --ha-stage-color: #b68a54;
+}
+
+/* ---------------------------------------------------------
+   COLUMN HEADING
+   --------------------------------------------------------- */
+
+.ha-task-column-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding-bottom: 15px;
+
+  margin-bottom: 15px;
+
+  border-bottom: 1px solid var(--ha-border);
+}
+
+.ha-task-column-title {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.ha-task-column-title > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+
+  margin-top: 2px;
+}
+
+.hl-admin .ha-task-column-title h3 {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.hl-admin .ha-task-column-title p {
+  margin-top: 4px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+.ha-task-column-count {
+  flex-shrink: 0;
+
+  min-width: 27px;
+
+  padding: 5px 8px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-heading);
+
+  border-radius: 5px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   TASK COLLECTION
+   --------------------------------------------------------- */
+
+.ha-task-column-cards {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   INDIVIDUAL HOUSEKEEPING CARD
+   --------------------------------------------------------- */
+
+.hl-admin .ha-housekeeping-card {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  background: var(--ha-surface);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+
+  text-align: left;
+
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.hl-admin .ha-housekeeping-card:hover {
+  border-color: var(--ha-accent);
+
+  background: var(--ha-muted-surface);
+}
+
+.ha-task-card-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.ha-task-room-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 39px;
+
+  height: 39px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-task-card-header .ha-task-priority {
+  margin-left: auto;
+}
+
+.ha-task-card-arrow {
+  flex-shrink: 0;
+
+  color: var(--ha-muted);
+}
+
+/* ---------------------------------------------------------
+   TASK IDENTITY
+   --------------------------------------------------------- */
+
+.ha-task-card-identity {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.ha-task-card-identity > span {
+  color: var(--ha-muted);
+
+  font-size: 11px;
+}
+
+.ha-task-card-identity > strong {
+  color: var(--ha-heading);
+
+  font-size: 28px;
+
+  font-weight: 600;
+
+  letter-spacing: -.03em;
+
+  line-height: 1.2;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-admin .ha-task-card-identity > p {
+  margin-top: 2px;
+
+  color: var(--ha-text);
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   TASK METADATA
+   --------------------------------------------------------- */
+
+.ha-task-card-meta {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  gap: 9px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-task-card-meta > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-task-card-meta svg {
+  color: var(--ha-accent);
+
+  flex-shrink: 0;
+}
+
+.ha-task-card-meta span {
+  overflow-wrap: anywhere;
+}
+
+.hl-admin .ha-task-card-notes {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+
+  padding: 9px 11px;
+
+  background: var(--ha-page);
+
+  color: var(--ha-muted);
+
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-task-booking-reference {
+  width: fit-content;
+
+  padding: 5px 8px;
+
+  color: var(--ha-accent);
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 5px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   PRIORITY INDICATORS
+   --------------------------------------------------------- */
+
+.ha-task-priority {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  width: fit-content;
+
+  padding: 5px 9px;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.ha-task-priority > span {
+  width: 6px;
+
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: currentColor;
+
+  border-radius: 50%;
+}
+
+.ha-task-priority--low {
+  background: #e8eeed;
+
+  color: #526763;
+}
+
+.ha-task-priority--normal {
+  background: #e3ede8;
+
+  color: #38644f;
+}
+
+.ha-task-priority--high {
+  background: #f7ebd2;
+
+  color: #8b6023;
+}
+
+.ha-task-priority--urgent {
+  background: #fae5e2;
+
+  color: #a33333;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--low {
+  background: #304648;
+
+  color: #c1cfca;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--normal {
+  background: #284d42;
+
+  color: #b4e2bf;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--high {
+  background: #514a32;
+
+  color: #f0d39c;
+}
+
+[data-theme="afterglow"]
+.ha-task-priority--urgent {
+  background: #543333;
+
+  color: #f4b5ad;
+}
+
+.ha-dialog-summary-item
+> .ha-task-priority {
+  display: inline-flex;
+
+  margin-bottom: 0;
+
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   EMPTY BOARD COLUMN
+   --------------------------------------------------------- */
+
+.ha-empty-task-column {
+  min-height: 220px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 20px 10px;
+
+  color: var(--ha-muted);
+
+  text-align: center;
+}
+
+.ha-empty-task-column > svg {
+  color: var(--ha-accent);
+
+  opacity: .7;
+}
+
+.ha-empty-task-column > strong {
+  color: var(--ha-heading);
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.ha-empty-task-column > span {
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   BOARD PAGINATION
+   --------------------------------------------------------- */
+
+.ha-task-column .ha-pagination {
+  flex-wrap: wrap;
+
+  padding-top: 15px;
+}
+
+.ha-task-column .ha-pagination > * {
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------
+   HISTORICAL TASKS
+   --------------------------------------------------------- */
+
+.ha-task-history .ha-table {
+  min-width: 940px;
+}
+
+.ha-task-history .ha-table td {
+  padding-block: 15px;
+}
+
+.ha-task-history-filter {
+  max-width: 230px;
+
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   HOUSEKEEPING TASK DIALOG
+   ========================================================= */
+
+.ha-housekeeping-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-housekeeping-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-housekeeping-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-task-detail-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.ha-task-detail-heading > strong {
+  color: var(--ha-heading);
+
+  font-size: 18px;
+
+  font-weight: 600;
+}
+
+.ha-task-detail-heading > span {
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+.ha-dialog-summary-item
+.ha-task-assignment-summary {
+  font-size: 17px;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-housekeeping-modal
+.ha-record-details > div {
+  padding-block: 9px;
+}
+
+.ha-housekeeping-modal
+.ha-reservation-action > svg {
+  flex-shrink: 0;
+
+  margin-top: 9px;
+
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   INLINE OPERATION CONFIRMATION
+   --------------------------------------------------------- */
+
+.ha-task-operation-confirm {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-top: 14px;
+
+  padding: 15px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+}
+
+.hl-admin .ha-task-operation-confirm h3 {
+  color: var(--ha-heading);
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+.ha-task-confirm-checkbox {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 6px;
+
+  color: var(--ha-text);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.ha-task-confirm-checkbox input {
+  width: 17px;
+
+  height: 17px;
+
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  accent-color: #416b6d;
+}
+
+.ha-task-operation-confirm
+.ha-operation-actions {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-housekeeping-modal .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-housekeeping-modal .ha-modal-body {
+    padding-block: 17px;
+  }
+
+  .ha-housekeeping-modal .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-housekeeping-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE BOARD
+   --------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .ha-task-board {
+    gap: 12px;
+  }
+
+  .ha-task-column {
+    padding: 12px;
+  }
+
+  .hl-admin .ha-housekeeping-card {
+    padding: 13px;
+  }
+
+  .ha-task-column-title > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .ha-task-board {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-task-column-cards {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ha-task-column-title > svg {
+    display: block;
+  }
+
+  .ha-empty-task-column {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ha-task-column-cards {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-housekeeping .ha-filter {
+    min-width: 0;
+
+    flex-basis: 100%;
+  }
+
+  .ha-task-operation-confirm {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-admin .ha-housekeeping-card {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   HOUSEKEEPING — FULL-WIDTH STAGE-BASED TASK BOARD
+   ========================================================= */
+
+.ha-task-stage-board {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   LIFECYCLE NAVIGATION
+   --------------------------------------------------------- */
+
+.ha-task-stage-navigation {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+/* ---------------------------------------------------------
+   STAGE SELECTOR
+   --------------------------------------------------------- */
+
+.hl-admin .ha-task-stage-selector {
+  --ha-stage-color: #c7a15b;
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 17px 19px;
+
+  background: var(--ha-page);
+
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 9px;
+
+  text-align: left;
+
+  overflow: hidden;
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Stage identification */
+
+.hl-admin .ha-task-stage-selector--pending {
+  --ha-stage-color: #c7a15b;
+}
+
+.hl-admin .ha-task-stage-selector--progress {
+  --ha-stage-color: #6b9a99;
+}
+
+.hl-admin .ha-task-stage-selector--inspection {
+  --ha-stage-color: #b68a54;
+}
+
+.hl-admin .ha-task-stage-selector::before {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: var(--ha-stage-color);
+
+  content: "";
+}
+
+/* Hover state */
+
+.hl-admin
+.ha-task-stage-selector:hover:not(
+  .ha-task-stage-selector--active
+) {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-stage-color);
+}
+
+/* ---------------------------------------------------------
+   STAGE ICON AND COUNT
+   --------------------------------------------------------- */
+
+.ha-task-stage-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.ha-task-stage-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+
+  height: 40px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-task-stage-count {
+  color: var(--ha-heading);
+
+  font-size: 30px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: -.035em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   STAGE DESCRIPTION
+   --------------------------------------------------------- */
+
+.ha-task-stage-description {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.ha-task-stage-description > strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.ha-task-stage-description > span {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   SELECTED STAGE
+   --------------------------------------------------------- */
+
+.hl-admin .ha-task-stage-selector--active {
+  background: #173b40;
+
+  border-color: #173b40;
+
+  color: #f7f2e9;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-icon {
+  background: rgba(169, 205, 190, .13);
+
+  color: #a9cdbe;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-count {
+  color: #f7f2e9;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-description > strong {
+  color: #f7f2e9;
+}
+
+.ha-task-stage-selector--active
+.ha-task-stage-description > span {
+  color: #bad2ca;
+}
+
+/* Afterglow selected state */
+
+[data-theme="afterglow"]
+.hl-admin .ha-task-stage-selector--active,
+[data-theme="afterglow"]
+.hl-admin.ha-task-stage-selector--active,
+.hl-admin[data-theme="afterglow"]
+.ha-task-stage-selector--active {
+  background: #285053;
+
+  border-color: #83b4ac;
+}
+
+/* ---------------------------------------------------------
+   SELECTED STAGE CONTENT
+   --------------------------------------------------------- */
+
+.ha-task-stage-content {
+  min-width: 0;
+
+  padding-top: 19px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-task-stage-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.hl-admin .ha-task-stage-heading h3 {
+  color: var(--ha-heading);
+
+  font-size: 17px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-task-stage-heading p {
+  margin-top: 5px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-task-stage-heading > span {
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   FULL-WIDTH TASK GRID
+   --------------------------------------------------------- */
+
+.ha-task-full-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 14px;
+}
+
+/* ---------------------------------------------------------
+   COMPACT TASK CARDS
+   --------------------------------------------------------- */
+
+.hl-admin .ha-task-grid-card {
+  gap: 11px;
+
+  padding: 16px;
+
+  height: 100%;
+
+  min-width: 0;
+
+  background: var(--ha-page);
+}
+
+.hl-admin .ha-task-grid-card:hover {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-accent);
+}
+
+.ha-task-grid-card
+.ha-task-card-identity {
+  gap: 3px;
+}
+
+.ha-task-grid-card
+.ha-task-card-identity > strong {
+  font-size: 29px;
+}
+
+.ha-task-grid-card
+.ha-task-card-meta {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 10px;
+}
+
+.hl-admin .ha-task-grid-card
+.ha-task-card-notes {
+  margin-top: auto;
+
+  background: var(--ha-muted-surface);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+
+  line-clamp: 2;
+
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------
+   FULL-WIDTH EMPTY STATE
+   --------------------------------------------------------- */
+
+.ha-task-stage-empty {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 225px;
+
+  gap: 12px;
+
+  padding: 30px 20px;
+
+  background: var(--ha-page);
+
+  border: 1px dashed var(--ha-border);
+
+  border-radius: 9px;
+
+  text-align: center;
+}
+
+.ha-task-empty-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 66px;
+
+  height: 66px;
+
+  margin-bottom: 4px;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 15px;
+}
+
+.ha-task-stage-empty > strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-task-stage-empty > p {
+  max-width: 350px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   GRID PAGINATION
+   --------------------------------------------------------- */
+
+.ha-task-stage-pagination {
+  margin-top: 20px;
+
+  padding-top: 4px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+/* ---------------------------------------------------------
+   SMALL DESKTOP
+   --------------------------------------------------------- */
+
+@media (max-width: 1250px) {
+  .ha-task-grid-card
+  .ha-task-card-meta {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 8px;
+  }
+
+  .hl-admin .ha-task-stage-selector {
+    padding: 15px;
+  }
+}
+
+/* ---------------------------------------------------------
+   TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ha-task-full-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ha-task-stage-navigation {
+    gap: 10px;
+  }
+
+  .ha-task-stage-description > strong {
+    font-size: 13px;
+  }
+
+  .ha-task-stage-count {
+    font-size: 25px;
+  }
+
+  .ha-task-stage-icon {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .ha-task-stage-board {
+    gap: 16px;
+  }
+
+  .ha-task-stage-navigation {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 8px;
+  }
+
+  .hl-admin .ha-task-stage-selector {
+    flex-direction: row;
+
+    align-items: center;
+
+    padding: 13px;
+
+    gap: 13px;
+  }
+
+  .ha-task-stage-top {
+    flex-shrink: 0;
+
+    gap: 10px;
+  }
+
+  .ha-task-stage-count {
+    min-width: 28px;
+
+    font-size: 22px;
+
+    text-align: center;
+  }
+
+  .ha-task-stage-description {
+    flex: 1;
+  }
+
+  .ha-task-stage-description > strong {
+    font-size: 14px;
+  }
+
+  .ha-task-full-grid {
+    gap: 10px;
+  }
+
+  .hl-admin .ha-task-grid-card {
+    padding: 13px;
+  }
+
+  .ha-task-grid-card
+  .ha-task-card-identity > strong {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 460px) {
+  .ha-task-full-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-task-grid-card
+  .ha-task-card-meta {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-admin .ha-task-stage-selector,
+  .hl-admin .ha-task-grid-card {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   EXPERIENCES — DINING RESERVATION MANAGEMENT
+   ========================================================= */
+
+.ha-dining-register {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ha-dining-register .ha-table {
+  min-width: 980px;
+}
+
+.ha-dining-register .ha-table td {
+  padding-block: 15px;
+}
+
+.ha-dining-register .ha-search {
+  flex: 1;
+  min-width: 190px;
+  max-width: 310px;
+}
+
+.ha-dining-register .ha-filter {
+  min-width: 130px;
+}
+
+/* Reservation reference */
+
+.ha-dining-reference {
+  display: block;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* Reservation date filter */
+
+.hl-admin .ha-dining-date-filter input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+}
+
+.ha-dining-filter-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+  padding: 12px 15px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+
+  color: var(--ha-muted);
+  font-size: 13px;
+}
+
+.ha-dining-filter-summary > svg {
+  color: var(--ha-accent);
+}
+
+.ha-dining-filter-summary > span {
+  flex: 1;
+}
+
+/* =========================================================
+   DINING RESERVATION DIALOG
+   ========================================================= */
+
+.ha-dining-reservation-modal .ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-dining-reservation-modal .ha-dialog-section {
+  height: 100%;
+}
+
+.ha-dining-reservation-modal .ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-dining-reservation-modal
+.ha-dialog-section > .ha-field {
+  margin-top: 15px;
+}
+
+.ha-dining-reservation-modal
+.ha-dialog-section > .ha-small-text {
+  margin-top: 15px;
+}
+
+/* Special requests */
+
+.ha-dining-request-note {
+  margin-top: 15px;
+  padding: 14px;
+
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+}
+
+.ha-dining-request-note > span {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-dining-request-note > p {
+  color: var(--ha-text);
+
+  font-size: 13px;
+  line-height: 1.65;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* Short desktop viewports */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-dining-reservation-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-dining-reservation-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-dining-reservation-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+}
+
+/* Responsive dining filters */
+
+@media (max-width: 760px) {
+  .ha-dining-register .ha-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .ha-dining-register .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-dining-register .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-dining-filter-summary > span {
+    flex-basis: calc(100% - 35px);
+  }
+
+  .ha-dining-filter-summary > button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   DINING — RESERVATION CREATION
+   ========================================================= */
+
+.ha-dining-create-modal .ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-dining-create-modal .ha-dialog-section {
+  height: 100%;
+}
+
+.ha-dining-schedule-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-top: 18px;
+  padding: 16px;
+
+  background: var(--ha-muted-surface);
+  border-radius: 8px;
+}
+
+.ha-dining-schedule-preview > span,
+.ha-dining-schedule-preview > small {
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-dining-schedule-preview > strong {
+  color: var(--ha-heading);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DINING — VENUE MANAGEMENT
+   ========================================================= */
+
+.ha-dining-venue-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.ha-dining-venue-card {
+  gap: 16px;
+}
+
+.hl-admin .ha-venue-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+
+  color: var(--ha-muted);
+  font-size: 13px;
+  line-height: 1.7;
+
+  min-height: 44px;
+}
+
+.ha-venue-hours {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+  border-radius: 8px;
+}
+
+.ha-venue-hours > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-venue-hours span,
+.ha-venue-hours strong {
+  display: block;
+}
+
+.ha-venue-hours span {
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-venue-hours strong {
+  color: var(--ha-heading);
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Operating day indicators */
+
+.ha-venue-day-strip {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 5px;
+}
+
+.ha-venue-day-strip > span {
+  padding: 7px 3px;
+
+  color: var(--ha-muted);
+  background: var(--ha-page);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 5px;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+.ha-venue-day-strip > .ha-venue-day--open {
+  background: #e0ebe3;
+  color: #31594f;
+  border-color: transparent;
+}
+
+[data-theme="afterglow"]
+.ha-venue-day-strip > .ha-venue-day--open {
+  background: #284d42;
+  color: #b8d9ca;
+}
+
+/* Venue reservation information */
+
+.ha-venue-reservation-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-venue-reservation-info > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-venue-reservation-info svg {
+  color: var(--ha-accent);
+}
+
+.ha-venue-card-actions {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, .8fr);
+
+  gap: 9px;
+
+  margin-top: auto;
+}
+
+/* =========================================================
+   OPERATING DAY PICKER
+   ========================================================= */
+
+.ha-dining-field-label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ha-dining-day-picker {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+.hl-admin .ha-dining-day {
+  min-height: 39px;
+
+  padding: 7px 3px;
+
+  color: var(--ha-muted);
+  background: var(--ha-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hl-admin .ha-dining-day--selected {
+  background: #416b6d;
+  color: #fff;
+  border-color: #416b6d;
+}
+
+[data-theme="afterglow"]
+.hl-admin .ha-dining-day--selected {
+  background: #345f5d;
+  color: #e5f1e9;
+  border-color: #719b90;
+}
+
+/* =========================================================
+   DINING — VENUE SELECTORS
+   ========================================================= */
+
+.ha-dining-venue-selectors {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.hl-admin .ha-dining-venue-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--ha-page);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+
+  text-align: left;
+}
+
+.ha-dining-venue-selector > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-dining-venue-selector > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.ha-dining-venue-selector strong,
+.ha-dining-venue-selector small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ha-dining-venue-selector strong {
+  margin-bottom: 4px;
+
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-dining-venue-selector small {
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.hl-admin .ha-dining-venue-selector--active {
+  background: #173b40;
+  border-color: #173b40;
+}
+
+.ha-dining-venue-selector--active strong {
+  color: #f7f2e9;
+}
+
+.ha-dining-venue-selector--active small,
+.ha-dining-venue-selector--active > svg {
+  color: #a9cdbe;
+}
+
+[data-theme="afterglow"]
+.hl-admin .ha-dining-venue-selector--active {
+  background: #285053;
+  border-color: #83b4ac;
+}
+
+/* =========================================================
+   DINING — PHYSICAL TABLE GRID
+   ========================================================= */
+
+.ha-dining-table-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(min(100%, 185px), 1fr)
+    );
+
+  gap: 14px;
+}
+
+.hl-admin .ha-dining-table-card {
+  gap: 10px;
+  padding: 14px;
+}
+
+.ha-table-diagram {
+  width: 100%;
+  max-width: 175px;
+
+  height: 90px;
+
+  align-self: center;
+}
+
+.ha-table-diagram-surface {
+  fill: var(--ha-muted-surface);
+  stroke: var(--ha-accent);
+  stroke-width: 1;
+}
+
+.ha-table-diagram-seat {
+  fill: var(--ha-accent);
+  opacity: .65;
+}
+
+.ha-table-diagram-number {
+  fill: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ha-dining-table-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.ha-dining-table-identity > strong {
+  color: var(--ha-heading);
+
+  font-size: 22px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.ha-dining-table-identity > span,
+.ha-dining-table-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-dining-table-location {
+  overflow-wrap: anywhere;
+}
+
+.ha-dining-table-location > svg {
+  flex-shrink: 0;
+}
+
+.ha-dining-table-status {
+  margin-top: auto;
+  padding-top: 11px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+/* =========================================================
+   RESPONSIVE DINING WORKSPACES
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .ha-dining-venue-selectors {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ha-dining-venue-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-dining-table-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-dining-venue-selectors {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-dining-day-picker {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .ha-venue-card-actions {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .hl-admin .ha-dining-table-card {
+    padding: 11px;
+  }
+
+  .ha-dining-table-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 350px) {
+  .ha-dining-table-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   DINING — CULINARY MENU MANAGEMENT
+   ========================================================= */
+
+.ha-menu-inventory .ha-table {
+  min-width: 1000px;
+}
+
+.ha-menu-inventory .ha-table td {
+  padding-block: 16px;
+}
+
+/* ---------------------------------------------------------
+   SECONDARY FILTERS
+   --------------------------------------------------------- */
+
+.ha-menu-secondary-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+  padding: 14px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-menu-secondary-filters .ha-filter {
+  min-width: 170px;
+}
+
+.ha-menu-secondary-filters > button {
+  margin-left: auto;
+}
+
+/* ---------------------------------------------------------
+   MENU REGISTER IDENTITY
+   --------------------------------------------------------- */
+
+.ha-menu-record-identity {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.ha-menu-record-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+  color: var(--ha-accent);
+
+  border-radius: 8px;
+}
+
+.ha-menu-record-name {
+  min-width: 0;
+}
+
+.ha-menu-record-name .ha-record-link {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.ha-menu-featured {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 5px;
+
+  color: #8a632c;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-theme="afterglow"] .ha-menu-featured {
+  color: #e5c28a;
+}
+
+/* ---------------------------------------------------------
+   MENU CATEGORY
+   --------------------------------------------------------- */
+
+.ha-menu-category-label {
+  display: inline-block;
+
+  padding: 6px 9px;
+
+  background: var(--ha-muted-surface);
+  color: var(--ha-text);
+
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   DINING VENUE ASSIGNMENTS
+   --------------------------------------------------------- */
+
+.ha-menu-record-venues {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  font-size: 13px;
+}
+
+.ha-menu-record-venues > small {
+  color: var(--ha-muted);
+
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   DIETARY TAGS
+   --------------------------------------------------------- */
+
+.ha-menu-dietary-tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  max-width: 180px;
+}
+
+.ha-menu-dietary-tags > span {
+  padding: 5px 7px;
+
+  background: #e3ede8;
+  color: #38644f;
+
+  border-radius: 4px;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+[data-theme="afterglow"]
+.ha-menu-dietary-tags > span {
+  background: #284d42;
+  color: #b4e2bf;
+}
+
+.ha-menu-dietary-tags > .ha-menu-no-tags {
+  padding: 0;
+
+  color: var(--ha-muted);
+  background: transparent;
+}
+
+/* =========================================================
+   MENU ITEM EDITOR
+   ========================================================= */
+
+.ha-menu-item-modal .ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-menu-item-modal .ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-menu-item-modal .ha-dialog-summary-item > strong {
+  font-size: 22px;
+}
+
+.hl-admin
+.ha-menu-item-modal
+.ha-dialog-section > .ha-small-text {
+  margin-top: 15px;
+}
+
+.hl-admin
+.ha-menu-item-modal
+.ha-field textarea {
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   DIETARY CHOICE LIST
+   --------------------------------------------------------- */
+
+.ha-menu-choice-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ha-menu-choice {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+
+  padding: 13px;
+
+  background: var(--ha-surface);
+  color: var(--ha-text);
+
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ha-menu-choice:hover {
+  border-color: var(--ha-accent);
+}
+
+.ha-menu-choice:has(input:checked) {
+  background: var(--ha-muted-surface);
+
+  border-color: var(--ha-accent);
+}
+
+.ha-menu-choice input {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  accent-color: #416b6d;
+}
+
+.ha-menu-choice input:disabled {
+  cursor: not-allowed;
+}
+
+.ha-menu-choice > span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   VENUE CHOICES
+   --------------------------------------------------------- */
+
+.ha-menu-venue-choices {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.ha-menu-venue-choices .ha-menu-choice {
+  align-items: flex-start;
+
+  padding: 12px;
+}
+
+.ha-menu-venue-choices
+.ha-menu-choice input {
+  margin-top: 2px;
+}
+
+.ha-menu-venue-choices
+.ha-menu-choice strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-heading);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ha-menu-venue-choices
+.ha-menu-choice small {
+  display: block;
+
+  color: var(--ha-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   IMAGE REFERENCE NOTE
+   --------------------------------------------------------- */
+
+.ha-menu-image-note {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-menu-image-note > svg {
+  color: var(--ha-accent);
+
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   SHORT DESKTOP VIEWPORTS
+   --------------------------------------------------------- */
+
+@media (max-height: 800px) and (min-width: 851px) {
+  .ha-menu-item-modal .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-menu-item-modal .ha-modal-body {
+    padding-block: 16px;
+  }
+
+  .ha-menu-item-modal .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-summary {
+    padding-block: 12px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-menu-item-modal .ha-dialog-column {
+    gap: 12px;
+  }
+
+  .ha-menu-item-modal .ha-category-toggle {
+    padding: 11px 12px;
+  }
+
+  .ha-menu-choice {
+    padding: 11px;
+  }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE MENU MANAGEMENT
+   --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .ha-menu-secondary-filters .ha-filter {
+    flex: 1;
+
+    min-width: 140px;
+  }
+
+  .ha-menu-secondary-filters > button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha-menu-choice-list,
+  .ha-menu-venue-choices {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-menu-secondary-filters {
+    gap: 10px;
+  }
+
+  .ha-menu-secondary-filters .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-menu-secondary-filters > button {
+    width: 100%;
+  }
+
+  .ha-menu-item-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-menu-choice {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   HOTEL SERVICES — REQUEST MANAGEMENT
+   ========================================================= */
+
+.ha-service-register .ha-table {
+  min-width: 1080px;
+}
+
+.ha-service-register .ha-table td {
+  padding-block: 15px;
+}
+
+.ha-service-reference {
+  display: block;
+
+  max-width: 175px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  text-align: left;
+}
+
+/* ---------------------------------------------------------
+   SERVICE REGISTER
+   --------------------------------------------------------- */
+
+.ha-service-register-content {
+  min-width: 0;
+
+  margin-top: 22px;
+  padding-top: 19px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-service-request-table {
+  min-width: 0;
+}
+
+.ha-service-request-table .ha-search {
+  max-width: 330px;
+}
+
+.ha-service-request-table .ha-filter {
+  min-width: 145px;
+}
+
+/* =========================================================
+   SERVICE REQUEST CREATION
+   ========================================================= */
+
+.ha-service-create-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-service-create-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-service-facility-preview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-top: 17px;
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-service-facility-preview > span,
+.ha-service-facility-preview > small {
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-service-facility-preview > strong {
+  color: var(--ha-heading);
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-service-section-note {
+  margin-top: 13px;
+
+  line-height: 1.65;
+}
+
+/* =========================================================
+   SERVICE REQUEST MANAGEMENT DIALOG
+   ========================================================= */
+
+.ha-service-request-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-service-request-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-service-request-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-service-request-modal
+.ha-dialog-summary-item > strong {
+  font-size: 20px;
+}
+
+/* ---------------------------------------------------------
+   ACCOMMODATION BOOKING LINK
+   --------------------------------------------------------- */
+
+.ha-service-booking-link {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 17px;
+  padding-top: 17px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-service-link-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+}
+
+.ha-service-link-heading > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-service-booking-link
+.ha-operation-actions {
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------
+   CLOSED SERVICE STATE
+   --------------------------------------------------------- */
+
+.ha-service-closed-state {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 200px;
+
+  padding: 24px;
+
+  text-align: center;
+}
+
+.ha-service-closed-state > svg {
+  color: var(--ha-accent);
+}
+
+.ha-service-closed-state > strong {
+  color: var(--ha-heading);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hl-admin
+.ha-service-closed-state > p {
+  max-width: 280px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* =========================================================
+   COMPACT DESKTOP DIALOGS
+   ========================================================= */
+
+@media (max-height: 850px)
+and (min-width: 851px) {
+
+  .ha-service-request-modal
+  .ha-dialog-form {
+    gap: 11px;
+  }
+
+  .ha-service-request-modal
+  .ha-dialog-section {
+    padding: 15px;
+  }
+
+  .ha-service-request-modal
+  .ha-dialog-summary {
+    padding-block: 11px;
+  }
+
+  .ha-service-booking-link {
+    gap: 8px;
+
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .ha-service-create-modal
+  .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-service-create-modal
+  .ha-dialog-form {
+    gap: 12px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE SERVICE MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  .ha-service-request-table .ha-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .ha-service-request-table .ha-filter {
+    flex: 1;
+  }
+
+  .ha-service-register-content {
+    margin-top: 17px;
+    padding-top: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ha-service-request-table .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-service-request-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 17px;
+  }
+}
+
+/* =========================================================
+   HOTEL SERVICES — FACILITIES MANAGEMENT
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   FACILITY COLLECTION
+   --------------------------------------------------------- */
+
+.ha-facility-inventory {
+  min-width: 0;
+}
+
+.ha-facility-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 18px;
+}
+
+.ha-facility-card {
+  min-width: 0;
+
+  gap: 16px;
+
+  padding: 22px;
+}
+
+/* ---------------------------------------------------------
+   FACILITY CATEGORY ICON
+   --------------------------------------------------------- */
+
+.ha-facility-card-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  background: var(--ha-muted-surface);
+
+  color: var(--ha-accent);
+
+  border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   FACILITY DESCRIPTION
+   --------------------------------------------------------- */
+
+.hl-admin .ha-facility-description {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+
+  min-height: 44px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   OPERATING HOURS
+   --------------------------------------------------------- */
+
+.ha-facility-hours {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--ha-muted-surface);
+
+  border-radius: 8px;
+}
+
+.ha-facility-hours > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+.ha-facility-hours > div {
+  min-width: 0;
+}
+
+.ha-facility-hours span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+}
+
+.ha-facility-hours strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   FACILITY ACCESS INFORMATION
+   --------------------------------------------------------- */
+
+.ha-facility-access {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 0 2px;
+}
+
+.ha-facility-access > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--ha-accent);
+}
+
+.ha-facility-access > div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ha-facility-access span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--ha-heading);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.hl-admin .ha-facility-access p {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  overflow: hidden;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   REQUEST ELIGIBILITY
+   --------------------------------------------------------- */
+
+.ha-facility-request-status {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-facility-request-status > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--ha-muted);
+
+  font-size: 13px;
+}
+
+.ha-facility-request-status > div > svg {
+  flex-shrink: 0;
+
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   MANAGEMENT ACTIONS
+   --------------------------------------------------------- */
+
+.ha-facility-card
+.ha-category-card-footer {
+  margin-top: auto;
+
+  padding-top: 2px;
+}
+
+.ha-facility-card
+.ha-category-card-footer
+.ha-button {
+  min-height: 43px;
+}
+
+/* =========================================================
+   FACILITY MANAGEMENT DIALOG
+   ========================================================= */
+
+.ha-facility-edit-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-facility-edit-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-facility-edit-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+.ha-facility-edit-modal
+.ha-dialog-summary-item > strong {
+  font-size: 20px;
+}
+
+.hl-admin
+.ha-facility-edit-modal
+.ha-field textarea {
+  line-height: 1.7;
+}
+
+.hl-admin
+.ha-facility-edit-modal
+.ha-small-text {
+  line-height: 1.65;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 850px)
+and (min-width: 851px) {
+
+  .ha-facility-edit-modal
+  .ha-modal-header {
+    padding-block: 15px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-modal-body {
+    padding-block: 16px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-modal-footer {
+    padding-block: 13px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-summary {
+    padding-block: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-section {
+    padding: 16px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-column {
+    gap: 12px;
+  }
+
+  .ha-facility-edit-modal
+  .ha-category-toggle {
+    padding: 11px 12px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE FACILITY MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .ha-facility-grid {
+    gap: 14px;
+  }
+
+  .ha-facility-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+
+  .ha-facility-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .ha-facility-card {
+    gap: 14px;
+  }
+
+  .ha-facility-inventory
+  .ha-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .ha-facility-inventory
+  .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ha-facility-card {
+    padding: 15px;
+  }
+
+  .ha-facility-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ha-facility-hours {
+    padding: 12px;
+  }
+
+  .ha-facility-hours strong {
+    font-size: 15px;
+  }
+
+  .ha-facility-inventory
+  .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-facility-edit-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 17px;
+  }
+}
+
+/* =========================================================
+   EVENTS MANAGEMENT — ENQUIRY REGISTER
+   ========================================================= */
+
+.ha-event-inquiry-register {
+  min-width: 0;
+}
+
+.ha-event-inquiry-register .ha-table {
+  min-width: 1150px;
+}
+
+.ha-event-inquiry-register .ha-table td {
+  padding-block: 16px;
+}
+
+.ha-event-inquiry-register .ha-search {
+  max-width: 340px;
+}
+
+.ha-event-inquiry-register .ha-filter {
+  min-width: 155px;
+}
+
+/* ---------------------------------------------------------
+   GUEST CAPACITY
+   --------------------------------------------------------- */
+
+.ha-event-guest-cell {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.ha-event-guest-cell > strong {
+  color: var(--ha-heading);
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-event-capacity-warning {
+  color: #873d37;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+[data-theme="afterglow"]
+.ha-event-capacity-warning {
+  color: #efb1a6;
+}
+
+/* ---------------------------------------------------------
+   RECORD TIMESTAMPS
+   --------------------------------------------------------- */
+
+.ha-event-received-date {
+  display: block;
+
+  max-width: 145px;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   ROW ACTIONS
+   --------------------------------------------------------- */
+
+.ha-event-row-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  white-space: nowrap;
+}
+
+.ha-event-row-actions > button {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   EVENT ENQUIRY CREATION DIALOG
+   ========================================================= */
+
+.ha-event-inquiry-create-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-event-inquiry-create-modal
+.ha-dialog-columns {
+  align-items: stretch;
+}
+
+.ha-event-inquiry-create-modal
+.ha-dialog-section {
+  height: 100%;
+}
+
+/* ---------------------------------------------------------
+   EVENT SPACE PREVIEW
+   --------------------------------------------------------- */
+
+.ha-event-space-preview {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 16px;
+
+  padding: 14px;
+
+  background: var(--ha-muted-surface);
+
+  border: 1px solid var(--ha-border);
+
+  border-radius: 8px;
+}
+
+.ha-event-space-preview-item {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.ha-event-space-preview-item > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--ha-accent);
+}
+
+.ha-event-space-preview-item > div {
+  min-width: 0;
+}
+
+.ha-event-space-preview-item span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--ha-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.ha-event-space-preview-item strong {
+  display: block;
+
+  color: var(--ha-heading);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   ENQUIRY INFORMATION NOTE
+   --------------------------------------------------------- */
+
+.ha-event-enquiry-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-top: 14px;
+}
+
+.ha-event-enquiry-note > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-event-enquiry-note > p {
+  margin: 0;
+
+  color: var(--ha-muted);
+
+  font-size: 12px;
+
+  line-height: 1.65;
+}
+
+/* =========================================================
+   EVENT ENQUIRY MANAGEMENT DIALOG
+   ========================================================= */
+
+.ha-event-inquiry-detail-modal
+.ha-dialog-form {
+  gap: 16px;
+}
+
+.ha-event-inquiry-detail-modal
+.ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-event-inquiry-detail-modal
+.ha-dialog-summary-item > strong {
+  font-size: 20px;
+}
+
+/* ---------------------------------------------------------
+   EVENT REQUIREMENTS
+   --------------------------------------------------------- */
+
+.ha-event-requirements {
+  margin-top: 14px;
+
+  max-height: 125px;
+
+  overflow-y: auto;
+}
+
+.hl-admin .ha-event-requirements > p {
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   QUOTATION CONNECTION
+   --------------------------------------------------------- */
+
+.hl-admin .ha-event-quotation-link {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  width: 100%;
+
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+.ha-event-quotation-link > svg:last-child {
+  margin-left: auto;
+
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   INTERNAL DIALOG FOOTER
+   --------------------------------------------------------- */
+
+.ha-event-dialog-actions {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 5px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-event-dialog-actions > button {
+  margin-left: auto;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 850px)
+and (min-width: 851px) {
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-form,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-section,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-section {
+    padding: 15px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-summary,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-summary {
+    padding-block: 11px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-dialog-section-heading,
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-event-inquiry-create-modal
+  .ha-modal-body,
+
+  .ha-event-inquiry-detail-modal
+  .ha-modal-body {
+    padding-block: 15px;
+  }
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-column {
+    gap: 12px;
+  }
+
+  .ha-event-space-preview {
+    margin-top: 12px;
+
+    padding: 11px;
+  }
+
+  .ha-event-enquiry-note {
+    margin-top: 10px;
+  }
+
+  .ha-event-requirements {
+    max-height: 100px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE EVENTS MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  .ha-event-inquiry-register
+  .ha-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .ha-event-inquiry-register
+  .ha-filter {
+    flex: 1;
+
+    min-width: 140px;
+  }
+
+  .ha-event-space-preview {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+
+  .ha-event-inquiry-register
+  .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-event-inquiry-detail-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 17px;
+  }
+
+  .ha-event-dialog-actions {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .ha-event-dialog-actions > button {
+    width: 100%;
+
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   EVENT QUOTATIONS — REGISTER
+   ========================================================= */
+
+.ha-event-quotation-register {
+  min-width: 0;
+}
+
+.ha-event-quotation-register .ha-table {
+  min-width: 1120px;
+}
+
+.ha-event-quotation-register .ha-table td {
+  padding-block: 16px;
+}
+
+.ha-quotation-short-reference {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   SELECTED ENQUIRY CONTEXT
+   ========================================================= */
+
+.ha-quotation-filter-context {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-left: 3px solid var(--ha-accent);
+  border-radius: 9px;
+}
+
+.ha-quotation-filter-icon,
+.ha-quotation-inquiry-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 9px;
+  background: var(--ha-muted-surface);
+  color: var(--ha-accent);
+}
+
+.ha-quotation-filter-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-quotation-filter-identity > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-quotation-filter-identity > strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-filter-identity > small {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   ENQUIRY PICKER
+   ========================================================= */
+
+.ha-quotation-inquiry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.hl-admin .ha-quotation-inquiry-option {
+  display: grid;
+  grid-template-columns:
+    44px minmax(160px, 1.8fr)
+    minmax(105px, 0.9fr) 55px auto 18px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+  color: var(--ha-text);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.hl-admin .ha-quotation-inquiry-option:hover:not(:disabled) {
+  background: var(--ha-muted-surface);
+  border-color: var(--ha-accent);
+}
+
+.hl-admin .ha-quotation-inquiry-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ha-quotation-inquiry-option > svg:last-child {
+  color: var(--ha-accent);
+}
+
+.ha-quotation-inquiry-option
+.ha-quotation-inquiry-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.ha-quotation-inquiry-identity {
+  min-width: 0;
+}
+
+.ha-quotation-inquiry-identity > strong,
+.ha-quotation-inquiry-identity > span,
+.ha-quotation-inquiry-identity > small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-inquiry-identity > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ha-quotation-inquiry-identity > span {
+  margin-top: 5px;
+  color: var(--ha-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-quotation-inquiry-identity > small {
+  margin-top: 3px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-inquiry-date > span,
+.ha-quotation-inquiry-guests > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-inquiry-date > strong,
+.ha-quotation-inquiry-guests > strong {
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ha-quotation-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  text-align: center;
+  color: var(--ha-muted);
+}
+
+.ha-quotation-empty > svg {
+  color: var(--ha-accent);
+}
+
+.ha-quotation-empty > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+}
+
+.hl-admin .ha-quotation-empty > p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================================
+   QUOTATION EDITOR — CONTEXT
+   ========================================================= */
+
+.ha-event-quotation-create-modal .ha-dialog-form,
+.ha-event-quotation-detail-modal .ha-dialog-form {
+  gap: 15px;
+}
+
+.ha-quotation-context {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 1.4fr)
+    repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 9px;
+}
+
+.ha-quotation-context-identity {
+  min-width: 0;
+}
+
+.ha-quotation-context-identity > span,
+.ha-quotation-context-identity > strong,
+.ha-quotation-context-identity > small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-context-identity > span {
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-context-identity > strong {
+  margin-top: 5px;
+  color: var(--ha-heading);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ha-quotation-context-identity > small {
+  margin-top: 4px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+/* =========================================================
+   ITEMIZED QUOTATION EDITOR
+   ========================================================= */
+
+.ha-quotation-items-scroll {
+  max-height: 245px;
+  overflow: auto;
+}
+
+.ha-quotation-items-table {
+  min-width: 660px;
+}
+
+.ha-quotation-item-heading,
+.ha-quotation-item-row {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 2fr)
+    minmax(70px, 0.65fr)
+    minmax(120px, 1fr)
+    minmax(130px, 1fr)
+    36px;
+  align-items: center;
+  gap: 10px;
+}
+
+.ha-quotation-item-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 0;
+  background: var(--ha-surface);
+  border-bottom: 1px solid var(--ha-border);
+  color: var(--ha-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ha-quotation-item-row {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ha-border);
+}
+
+.hl-admin .ha-quotation-item-row > input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 9px 10px;
+  background: var(--ha-surface);
+  color: var(--ha-text);
+  border: 1px solid var(--ha-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.hl-admin .ha-quotation-item-row > input:focus {
+  border-color: var(--ha-accent);
+}
+
+.ha-quotation-item-row > input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-item-amount {
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.hl-admin .ha-quotation-remove-item {
+  color: #873d37;
+}
+
+[data-theme="afterglow"] .ha-quotation-remove-item {
+  color: #efb1a6;
+}
+
+.ha-quotation-item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* =========================================================
+   LIVE PRICING BREAKDOWN
+   ========================================================= */
+
+.ha-quotation-pricing {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-quotation-pricing > div:first-child > p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.ha-quotation-price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ha-quotation-price-breakdown > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ha-quotation-price-breakdown > div > span {
+  color: var(--ha-muted);
+  font-size: 13px;
+}
+
+.ha-quotation-price-breakdown > div > strong {
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-price-breakdown
+.ha-quotation-total {
+  margin-top: 2px;
+  padding-top: 13px;
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-quotation-price-breakdown
+.ha-quotation-total > span {
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-quotation-price-breakdown
+.ha-quotation-total > strong {
+  color: var(--ha-accent);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   QUOTATION REVIEW
+   ========================================================= */
+
+.ha-quotation-review-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ha-quotation-review-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.ha-quotation-review-summary > div > span {
+  color: var(--ha-muted);
+  font-size: 13px;
+}
+
+.ha-quotation-review-summary > div > strong {
+  color: var(--ha-heading);
+  font-size: 13px;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-review-total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block: 18px;
+  padding: 17px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-quotation-review-total > span {
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-quotation-review-total > strong {
+  color: var(--ha-heading);
+  font-size: 25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-admin .ha-quotation-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+  color: var(--ha-text);
+  cursor: pointer;
+}
+
+.hl-admin .ha-quotation-confirmation > input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--ha-accent);
+}
+
+.ha-quotation-confirmation > span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   QUOTATION DETAILS — IDENTITY
+   ========================================================= */
+
+.ha-quotation-detail-context {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-quotation-detail-context > div {
+  min-width: 0;
+}
+
+.ha-quotation-detail-context > div > span:first-child {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-detail-context > div > strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-reference {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   STORED QUOTATION BREAKDOWN
+   ========================================================= */
+
+.ha-quotation-breakdown-scroll {
+  max-height: 230px;
+  overflow: auto;
+}
+
+.ha-quotation-breakdown-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ha-quotation-breakdown-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 12px;
+  background: var(--ha-muted-surface);
+  color: var(--ha-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.ha-quotation-breakdown-table td {
+  padding: 12px;
+  color: var(--ha-text);
+  border-bottom: 1px solid var(--ha-border);
+  line-height: 1.6;
+}
+
+.ha-quotation-breakdown-table th:first-child,
+.ha-quotation-breakdown-table td:first-child {
+  width: 40%;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-breakdown-table th:not(:first-child),
+.ha-quotation-breakdown-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-breakdown-table td > strong {
+  color: var(--ha-heading);
+  font-weight: 600;
+}
+
+.ha-quotation-terms-text {
+  max-height: 155px;
+  overflow-y: auto;
+  color: var(--ha-text);
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   QUOTATION REVISION HISTORY
+   ========================================================= */
+
+.ha-quotation-revisions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ha-quotation-revision-card {
+  padding: 13px;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-quotation-revision-card--current {
+  background: var(--ha-muted-surface);
+  border-left: 3px solid var(--ha-accent);
+}
+
+.ha-quotation-revision-top,
+.ha-quotation-revision-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ha-quotation-revision-top > div {
+  min-width: 0;
+}
+
+.ha-quotation-revision-top > div > strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-quotation-revision-top > div > span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ha-quotation-revision-bottom {
+  margin-top: 10px;
+}
+
+.ha-quotation-revision-bottom > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-revision-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORT
+   ========================================================= */
+
+@media (max-height: 850px) and (min-width: 851px) {
+
+  .ha-event-quotation-create-modal .ha-dialog-form,
+  .ha-event-quotation-detail-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-event-quotation-create-modal .ha-dialog-section,
+  .ha-event-quotation-detail-modal .ha-dialog-section {
+    padding: 15px;
+  }
+
+  .ha-quotation-context {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .ha-quotation-items-scroll {
+    max-height: 185px;
+  }
+
+  .ha-quotation-breakdown-scroll {
+    max-height: 180px;
+  }
+
+  .ha-quotation-pricing {
+    gap: 18px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .ha-quotation-price-breakdown {
+    gap: 9px;
+  }
+
+  .ha-quotation-review-total {
+    margin-block: 12px;
+    padding: 13px;
+  }
+
+  .ha-quotation-terms-text {
+    max-height: 115px;
+  }
+
+  .ha-event-quotation-create-modal .ha-modal-body,
+  .ha-event-quotation-detail-modal .ha-modal-body {
+    padding-block: 15px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE QUOTATION WORKSPACE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .ha-quotation-context,
+  .ha-quotation-detail-context {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hl-admin .ha-quotation-inquiry-option {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .ha-quotation-inquiry-date,
+  .ha-quotation-inquiry-guests {
+    grid-column: 2;
+  }
+
+  .ha-quotation-inquiry-option > svg:last-child {
+    display: none;
+  }
+
+  .ha-quotation-filter-context {
+    flex-wrap: wrap;
+  }
+
+  .ha-quotation-filter-context > button {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .ha-quotation-pricing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-quotation-context,
+  .ha-quotation-detail-context {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .ha-quotation-price-breakdown
+  .ha-quotation-total > strong {
+    font-size: 20px;
+  }
+
+  .ha-quotation-review-total > strong {
+    font-size: 21px;
+  }
+
+  .ha-quotation-filter-identity > strong {
+    font-size: 17px;
+  }
+
+  .ha-event-quotation-create-modal
+  .ha-event-dialog-actions > .ha-operation-actions {
+    width: 100%;
+  }
+
+  .ha-event-quotation-create-modal
+  .ha-event-dialog-actions > .ha-operation-actions > button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .ha-quotation-context,
+  .ha-quotation-detail-context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-quotation-filter-context > button {
+    width: 100%;
+  }
+
+  .ha-quotation-revision-pagination > button {
+    padding-inline: 10px;
+  }
+}
