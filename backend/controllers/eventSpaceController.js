@@ -409,7 +409,7 @@ export const updateEventSpace = async (req, res) => {
     const space = await EventSpace.findByIdAndUpdate(
       req.params.id,
       { $set: normalizeEventSpaceData(data) },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
 
     if (!space) {
@@ -445,7 +445,7 @@ export const deactivateEventSpace = async (req, res) => {
     const space = await EventSpace.findByIdAndUpdate(
       req.params.id,
       { $set: { isActive: false } },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
 
     if (!space) {

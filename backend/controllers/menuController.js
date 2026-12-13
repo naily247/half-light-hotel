@@ -375,7 +375,7 @@ export const updateMenuItem = async (req, res) => {
       req.params.id,
       { $set: data },
       {
-        new: true,
+        returnDocument: "after",
         runValidators: true,
       }
     );
@@ -416,7 +416,7 @@ export const deactivateMenuItem = async (req, res) => {
       req.params.id,
       { $set: { isAvailable: false } },
       {
-        new: true,
+        returnDocument: "after",
         runValidators: true,
       }
     );

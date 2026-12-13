@@ -1,501 +1,1600 @@
-import mongoose from "mongoose";
+import Room, {
+  ROOM_STATUSES,
+  HOUSEKEEPING_STATUSES,
+} from "../models/Room.js";
+
 import RoomType from "../models/RoomType.js";
-import Room from "../models/Room.js";
-import { getAvailableRoomCount } from "../utils/availability.js";
-import { validateStayDates } from "../utils/validateStayDates.js";
+import Booking from "../models/Booking.js";
+
+import HousekeepingTask from
+  "../models/HousekeepingTask.js";
+
+import ApiError from "../utils/ApiError.js";
+
+import {
+  isPlainObject,
+  isValidObjectId,
+  isValidString,
+  isValidAmount,
+  isValidBoolean,
+  parseInteger,
+  escapeRegex,
+  pickAllowedFields,
+} from "../utils/validation.js";
+
+import {
+  validateStayDates,
+} from "../utils/validateStayDates.js";
+
+import {
+  getHotelTodayUTC,
+} from "../utils/hotelDateTime.js";
+
+import {
+  getPagination,
+  paginateModel,
+} from "../utils/pagination.js";
+
+import {
+  getAvailableRooms,
+  getActiveBookingFilter,
+  withInventoryTransaction,
+  lockRoomType,
+  lockRoomTypes,
+} from "../services/inventoryService.js";
 
 // ---------------------------------------------------------
-// ROOM TYPE CONTROLLERS
+// CONFIGURATION
 // ---------------------------------------------------------
 
-// @desc    Get all active room types
-// @route   GET /api/rooms/types
-// @access  Public
-const getRoomTypes = async (req, res) => {
-  try {
-    const roomTypes = await RoomType.find({ isActive: true }).sort({
+const ROOM_TYPE_FIELDS = [
+  "name",
+  "slug",
+  "description",
+  "capacity",
+  "bedType",
+  "roomSize",
+  "amenities",
+  "pricePerNight",
+  "images",
+  "featured",
+  "isActive",
+  "displayOrder",
+  "view",
+  "hasBalcony",
+];
+
+const ROOM_FIELDS = [
+  "roomNumber",
+  "roomType",
+  "floor",
+  "status",
+  "notes",
+  "maintenanceReason",
+];
+
+const ROOM_TYPE_POPULATE = {
+  path: "roomType",
+
+  select:
+    "name slug capacity bedType roomSize pricePerNight isActive",
+};
+
+// ---------------------------------------------------------
+// HELPERS
+// ---------------------------------------------------------
+
+const assertId = (
+  value,
+  label = "ID"
+) => {
+  if (
+    typeof value !== "string" ||
+    !isValidObjectId(value)
+  ) {
+    throw ApiError.badRequest(
+      `Invalid ${label}`
+    );
+  }
+};
+
+const validateAllowedFields = (
+  body,
+  fields
+) => {
+  if (!isPlainObject(body)) {
+    throw ApiError.badRequest(
+      "Invalid request body"
+    );
+  }
+
+  const unexpected =
+    Object.keys(body).filter(
+      (key) =>
+        !fields.includes(key)
+    );
+
+  if (unexpected.length) {
+    throw ApiError.badRequest(
+      `Unexpected fields: ${unexpected.join(", ")}`
+    );
+  }
+
+  return pickAllowedFields(
+    body,
+    fields
+  );
+};
+
+const activeFutureBookingFilter = () => ({
+  $and: [
+    getActiveBookingFilter(),
+
+    {
+      $or: [
+        {
+          checkOut: {
+            $gt: getHotelTodayUTC(),
+          },
+        },
+
+        {
+          status: "Checked In",
+        },
+      ],
+    },
+  ],
+});
+
+const assertRoomHasNoBookings =
+  async (roomId, session) => {
+    const booking =
+      await Booking.exists({
+        room: roomId,
+
+        ...activeFutureBookingFilter(),
+      }).session(session);
+
+    if (booking) {
+      throw ApiError.conflict(
+        "Room has an active or upcoming reservation"
+      );
+    }
+  };
+
+// ---------------------------------------------------------
+// ROOM TYPE DATA VALIDATION
+// ---------------------------------------------------------
+
+const validateRoomTypeData = (
+  body,
+  partial = false
+) => {
+  const data =
+    validateAllowedFields(
+      body,
+      ROOM_TYPE_FIELDS
+    );
+
+  const required = [
+    "name",
+    "slug",
+    "description",
+    "capacity",
+    "bedType",
+    "roomSize",
+    "pricePerNight",
+  ];
+
+  if (!partial) {
+    for (const key of required) {
+      if (
+        !Object.hasOwn(data, key)
+      ) {
+        throw ApiError.badRequest(
+          `${key} is required`
+        );
+      }
+    }
+  }
+
+  const limits = {
+    name: 100,
+    slug: 100,
+    description: 5000,
+    bedType: 100,
+    view: 100,
+  };
+
+  for (
+    const [key, max]
+    of Object.entries(limits)
+  ) {
+    if (!Object.hasOwn(data, key)) {
+      continue;
+    }
+
+    if (
+      !isValidString(
+        data[key],
+        {
+          min:
+            key === "view" ? 0 : 1,
+
+          max,
+        }
+      )
+    ) {
+      throw ApiError.badRequest(
+        `Invalid ${key}`
+      );
+    }
+
+    data[key] =
+      data[key].trim();
+  }
+
+  if (
+    Object.hasOwn(data, "slug")
+  ) {
+    data.slug =
+      data.slug.toLowerCase();
+
+    if (
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/
+        .test(data.slug)
+    ) {
+      throw ApiError.badRequest(
+        "Invalid room type slug"
+      );
+    }
+  }
+
+  if (
+    Object.hasOwn(
+      data,
+      "capacity"
+    )
+  ) {
+    const capacity =
+      parseInteger(
+        data.capacity,
+        {
+          min: 1,
+          max: 20,
+        }
+      );
+
+    if (capacity === null) {
+      throw ApiError.badRequest(
+        "Invalid room capacity"
+      );
+    }
+
+    data.capacity = capacity;
+  }
+
+  if (
+    Object.hasOwn(
+      data,
+      "roomSize"
+    )
+  ) {
+    if (
+      typeof data.roomSize !==
+        "number" ||
+
+      !Number.isFinite(
+        data.roomSize
+      ) ||
+
+      data.roomSize < 1
+    ) {
+      throw ApiError.badRequest(
+        "Invalid room size"
+      );
+    }
+  }
+
+  if (
+    Object.hasOwn(
+      data,
+      "pricePerNight"
+    ) &&
+
+    !isValidAmount(
+      data.pricePerNight
+    )
+  ) {
+    throw ApiError.badRequest(
+      "Invalid nightly price"
+    );
+  }
+
+  for (
+    const key of [
+      "amenities",
+      "images",
+    ]
+  ) {
+    if (
+      !Object.hasOwn(data, key)
+    ) {
+      continue;
+    }
+
+    if (
+      !Array.isArray(data[key]) ||
+      data[key].length > 50 ||
+      !data[key].every(
+        (value) =>
+          isValidString(value, {
+            min: 1,
+            max:
+              key === "images"
+                ? 2000
+                : 100,
+          })
+      )
+    ) {
+      throw ApiError.badRequest(
+        `Invalid ${key}`
+      );
+    }
+
+    data[key] = [
+      ...new Set(
+        data[key].map(
+          (value) =>
+            value.trim()
+        )
+      ),
+    ];
+  }
+
+  for (
+    const key of [
+      "featured",
+      "isActive",
+      "hasBalcony",
+    ]
+  ) {
+    if (
+      Object.hasOwn(data, key) &&
+      !isValidBoolean(data[key])
+    ) {
+      throw ApiError.badRequest(
+        `Invalid ${key}`
+      );
+    }
+  }
+
+  if (
+    Object.hasOwn(
+      data,
+      "displayOrder"
+    )
+  ) {
+    const displayOrder =
+      parseInteger(
+        data.displayOrder,
+        {
+          min: 0,
+          max: 10000,
+        }
+      );
+
+    if (
+      displayOrder === null
+    ) {
+      throw ApiError.badRequest(
+        "Invalid display order"
+      );
+    }
+
+    data.displayOrder =
+      displayOrder;
+  }
+
+  return data;
+};
+
+// ---------------------------------------------------------
+// PUBLIC ROOM TYPES
+// ---------------------------------------------------------
+
+export const getRoomTypes = async (
+  req,
+  res
+) => {
+  const roomTypes =
+    await RoomType.find({
+      isActive: true,
+    }).sort({
+      displayOrder: 1,
       pricePerNight: 1,
     });
 
-    res.status(200).json({
-      success: true,
-      count: roomTypes.length,
-      data: roomTypes,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+  return res.status(200).json({
+    success: true,
+    count: roomTypes.length,
+    data: roomTypes,
+  });
 };
 
-// @desc    Get a single room type
-// @route   GET /api/rooms/types/:id
-// @access  Public
-const getRoomTypeById = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room type ID",
+// ---------------------------------------------------------
+// ADMIN ROOM TYPE LIST
+// ---------------------------------------------------------
+
+export const getAdminRoomTypes = async (
+  req,
+  res
+) => {
+  const data =
+    await RoomType.find()
+      .sort({
+        displayOrder: 1,
+        pricePerNight: 1,
       });
-    }
 
-    const roomType = await RoomType.findById(req.params.id);
-
-    if (!roomType || !roomType.isActive) {
-      return res.status(404).json({
-        success: false,
-        message: "Room type not found",
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      data: roomType,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+  return res.status(200).json({
+    success: true,
+    count: data.length,
+    data,
+  });
 };
 
-// @desc    Create a room type
-// @route   POST /api/rooms/types
-// @access  Admin - protection will be added with authentication
-const createRoomType = async (req, res) => {
-  try {
-    const roomType = await RoomType.create(req.body);
+// ---------------------------------------------------------
+// GET ROOM TYPE BY ID OR SLUG
+// ---------------------------------------------------------
 
-    res.status(201).json({
-      success: true,
-      message: "Room type created successfully",
-      data: roomType,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+export const getRoomTypeById = async (
+  req,
+  res
+) => {
+  const identifier =
+    req.params.id;
 
-// @desc    Update a room type
-// @route   PUT /api/rooms/types/:id
-// @access  Admin - protection will be added with authentication
-const updateRoomType = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room type ID",
-      });
+  const filter = {
+    isActive: true,
+  };
+
+  if (
+    isValidObjectId(identifier)
+  ) {
+    filter._id = identifier;
+  } else {
+    if (
+      typeof identifier !==
+        "string" ||
+
+      identifier.length > 100 ||
+
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/
+        .test(identifier)
+    ) {
+      throw ApiError.badRequest(
+        "Invalid room type identifier"
+      );
     }
 
-    const roomType = await RoomType.findByIdAndUpdate(
-      req.params.id,
+    filter.slug = identifier;
+  }
+
+  const roomType =
+    await RoomType.findOne(
+      filter
+    );
+
+  if (!roomType) {
+    throw ApiError.notFound(
+      "Room type not found"
+    );
+  }
+
+  return res.status(200).json({
+    success: true,
+    data: roomType,
+  });
+};
+
+// ---------------------------------------------------------
+// CREATE ROOM TYPE
+// ---------------------------------------------------------
+
+export const createRoomType = async (
+  req,
+  res
+) => {
+  const data =
+    validateRoomTypeData(
+      req.body
+    );
+
+  const roomType =
+    await RoomType.create(data);
+
+  return res.status(201).json({
+    success: true,
+
+    message:
+      "Room type created successfully",
+
+    data: roomType,
+  });
+};
+
+// ---------------------------------------------------------
+// UPDATE ROOM TYPE
+// ---------------------------------------------------------
+
+export const updateRoomType = async (
+  req,
+  res
+) => {
+  assertId(
+    req.params.id,
+    "room type ID"
+  );
+
+  const data =
+    validateRoomTypeData(
       req.body,
-      {
-        new: true,
-        runValidators: true,
+      true
+    );
+
+  if (!Object.keys(data).length) {
+    throw ApiError.badRequest(
+      "No room type fields supplied"
+    );
+  }
+
+  const roomType =
+    await withInventoryTransaction(
+      async (session) => {
+        const existing =
+          await lockRoomType(
+            req.params.id,
+            session
+          );
+
+        if (
+          data.isActive === false
+        ) {
+          const booking =
+            await Booking.exists({
+              roomType:
+                existing._id,
+
+              ...activeFutureBookingFilter(),
+            }).session(session);
+
+          if (booking) {
+            throw ApiError.conflict(
+              "Room type has active or upcoming reservations"
+            );
+          }
+        }
+
+        if (
+          data.capacity !==
+            undefined &&
+
+          data.capacity <
+            existing.capacity
+        ) {
+          const booking =
+            await Booking.exists({
+              roomType:
+                existing._id,
+
+              ...activeFutureBookingFilter(),
+
+              $expr: {
+                $gt: [
+                  {
+                    $add: [
+                      "$adults",
+                      "$children",
+                    ],
+                  },
+                  data.capacity,
+                ],
+              },
+            }).session(session);
+
+          if (booking) {
+            throw ApiError.conflict(
+              "New capacity is below an existing reservation's guest count"
+            );
+          }
+        }
+
+        Object.assign(
+          existing,
+          data
+        );
+
+        await existing.save({
+          session,
+        });
+
+        return existing;
       }
     );
 
-    if (!roomType) {
-      return res.status(404).json({
-        success: false,
-        message: "Room type not found",
-      });
-    }
+  return res.status(200).json({
+    success: true,
 
-    res.status(200).json({
-      success: true,
-      message: "Room type updated successfully",
-      data: roomType,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+    message:
+      "Room type updated successfully",
 
-// @desc    Deactivate a room type
-// @route   DELETE /api/rooms/types/:id
-// @access  Admin - protection will be added with authentication
-const deleteRoomType = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room type ID",
-      });
-    }
-
-    const roomType = await RoomType.findById(req.params.id);
-
-    if (!roomType) {
-      return res.status(404).json({
-        success: false,
-        message: "Room type not found",
-      });
-    }
-
-    roomType.isActive = false;
-    await roomType.save();
-
-    res.status(200).json({
-      success: true,
-      message: "Room type deactivated successfully",
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
-
-// ---------------------------------------------------------
-// AVAILABILITY CONTROLLER
-// ---------------------------------------------------------
-
-// @desc    Check available room types for a requested stay
-// @route   GET /api/rooms/availability
-// @access  Public
-const checkRoomAvailability = async (req, res) => {
-  try {
-    const { checkIn, checkOut, adults, children = 0 } = req.query;
-
-    if (!checkIn || !checkOut || !adults) {
-      return res.status(400).json({
-        success: false,
-        message: "Check-in, check-out and adults are required",
-      });
-    }
-
-const dateValidation = validateStayDates(
-  checkIn,
-  checkOut
-);
-
-if (!dateValidation.valid) {
-  return res.status(400).json({
-    success: false,
-    message: dateValidation.message,
+    data: roomType,
   });
-}
+};
 
-const {
-  checkInDate,
-  checkOutDate,
-  totalNights,
-} = dateValidation;
+// ---------------------------------------------------------
+// DEACTIVATE ROOM TYPE
+// ---------------------------------------------------------
 
-    const adultCount = Number(adults);
-    const childCount = Number(children);
+export const deleteRoomType = async (
+  req,
+  res
+) => {
+  assertId(
+    req.params.id,
+    "room type ID"
+  );
 
-    if (
-      !Number.isInteger(adultCount) ||
-      adultCount < 1 ||
-      !Number.isInteger(childCount) ||
-      childCount < 0
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Adults must be at least 1 and children cannot be negative",
+  await withInventoryTransaction(
+    async (session) => {
+      const roomType =
+        await lockRoomType(
+          req.params.id,
+          session
+        );
+
+      const booking =
+        await Booking.exists({
+          roomType:
+            roomType._id,
+
+          ...activeFutureBookingFilter(),
+        }).session(session);
+
+      if (booking) {
+        throw ApiError.conflict(
+          "Room type has active or upcoming reservations"
+        );
+      }
+
+      roomType.isActive = false;
+
+      await roomType.save({
+        session,
       });
     }
+  );
 
-    const guestCount = adultCount + childCount;
+  return res.status(200).json({
+    success: true,
 
-    const roomTypes = await RoomType.find({
-      isActive: true,
-      capacity: { $gte: guestCount },
-    }).sort({ pricePerNight: 1 });
+    message:
+      "Room type deactivated successfully",
+  });
+};
 
-    const availabilityResults = [];
+// ---------------------------------------------------------
+// PUBLIC ACCOMMODATION AVAILABILITY
+// ---------------------------------------------------------
 
-    for (const roomType of roomTypes) {
-      const availableRooms = await getAvailableRoomCount(
-        roomType._id,
-        checkInDate,
-        checkOutDate
+export const checkRoomAvailability =
+  async (req, res) => {
+    const {
+      checkIn,
+      checkOut,
+      adults,
+      children = 0,
+    } = req.query;
+
+    const dates =
+      validateStayDates(
+        checkIn,
+        checkOut
       );
 
-      if (availableRooms > 0) {
-        availabilityResults.push({
-          roomType: {
-            _id: roomType._id,
-            name: roomType.name,
-            slug: roomType.slug,
-            description: roomType.description,
-            capacity: roomType.capacity,
-            bedType: roomType.bedType,
-            roomSize: roomType.roomSize,
-            amenities: roomType.amenities,
-            pricePerNight: roomType.pricePerNight,
-            images: roomType.images,
-            featured: roomType.featured,
-          },
-          availableRooms,
-          totalNights,
-          totalAmount: roomType.pricePerNight * totalNights,
-        });
+    if (!dates.valid) {
+      throw ApiError.badRequest(
+        dates.message
+      );
+    }
+
+    const adultCount =
+      parseInteger(
+        adults,
+        { min: 1, max: 20 }
+      );
+
+    const childCount =
+      parseInteger(
+        children,
+        { min: 0, max: 20 }
+      );
+
+    if (
+      adultCount === null ||
+      childCount === null
+    ) {
+      throw ApiError.badRequest(
+        "Invalid guest count"
+      );
+    }
+
+    const totalGuests =
+      adultCount + childCount;
+
+    const roomTypes =
+      await RoomType.find({
+        isActive: true,
+
+        capacity: {
+          $gte: totalGuests,
+        },
+      }).sort({
+        pricePerNight: 1,
+      });
+
+    const data = [];
+
+    for (const roomType of roomTypes) {
+      const availableRooms =
+        await getAvailableRooms(
+          roomType._id,
+          dates.checkInDate,
+          dates.checkOutDate
+        );
+
+      if (
+        availableRooms.length === 0
+      ) {
+        continue;
+      }
+
+      data.push({
+        roomType: {
+          _id: roomType._id,
+          name: roomType.name,
+          slug: roomType.slug,
+
+          description:
+            roomType.description,
+
+          capacity:
+            roomType.capacity,
+
+          bedType:
+            roomType.bedType,
+
+          roomSize:
+            roomType.roomSize,
+
+          amenities:
+            roomType.amenities,
+
+          images:
+            roomType.images,
+
+          pricePerNight:
+            roomType.pricePerNight,
+        },
+
+        availableRooms:
+          availableRooms.length,
+
+        totalNights:
+          dates.totalNights,
+
+        totalAmount:
+          Math.round(
+            roomType.pricePerNight *
+              100
+          ) *
+          dates.totalNights /
+          100,
+
+        currency: "LKR",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      count: data.length,
+      data,
+    });
+  };
+
+// ---------------------------------------------------------
+// PHYSICAL ROOM DATA VALIDATION
+// ---------------------------------------------------------
+
+const validateRoomData = (
+  body,
+  partial = false
+) => {
+  const data =
+    validateAllowedFields(
+      body,
+      ROOM_FIELDS
+    );
+
+  if (!partial) {
+    for (
+      const field of [
+        "roomNumber",
+        "roomType",
+        "floor",
+      ]
+    ) {
+      if (
+        !Object.hasOwn(
+          data,
+          field
+        )
+      ) {
+        throw ApiError.badRequest(
+          `${field} is required`
+        );
       }
     }
-
-    res.status(200).json({
-      success: true,
-      search: {
-        checkIn,
-        checkOut,
-        adults: adultCount,
-        children: childCount,
-        guests: guestCount,
-        totalNights,
-      },
-      count: availabilityResults.length,
-      data: availabilityResults,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
   }
-};
 
-// ---------------------------------------------------------
-// PHYSICAL ROOM CONTROLLERS
-// ---------------------------------------------------------
-
-// @desc    Get all physical rooms
-// @route   GET /api/rooms
-// @access  Admin - protection will be added with authentication
-const getRooms = async (req, res) => {
-  try {
-    const rooms = await Room.find()
-      .populate(
-        "roomType",
-        "name slug capacity bedType roomSize pricePerNight isActive"
+  if (
+    Object.hasOwn(
+      data,
+      "roomNumber"
+    )
+  ) {
+    if (
+      !isValidString(
+        data.roomNumber,
+        {
+          min: 1,
+          max: 20,
+        }
       )
-      .sort({ roomNumber: 1 });
-
-    res.status(200).json({
-      success: true,
-      count: rooms.length,
-      data: rooms,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
-
-// @desc    Get one physical room
-// @route   GET /api/rooms/:id
-// @access  Admin - protection will be added with authentication
-const getRoomById = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room ID",
-      });
+    ) {
+      throw ApiError.badRequest(
+        "Invalid room number"
+      );
     }
 
-    const room = await Room.findById(req.params.id).populate(
-      "roomType",
-      "name slug capacity bedType roomSize pricePerNight isActive"
+    data.roomNumber =
+      data.roomNumber.trim();
+  }
+
+  if (
+    Object.hasOwn(
+      data,
+      "roomType"
+    )
+  ) {
+    assertId(
+      data.roomType,
+      "room type ID"
     );
-
-    if (!room) {
-      return res.status(404).json({
-        success: false,
-        message: "Room not found",
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      data: room,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
   }
-};
 
-// @desc    Create a physical room
-// @route   POST /api/rooms
-// @access  Admin - protection will be added with authentication
-const createRoom = async (req, res) => {
-  try {
-    const { roomNumber, roomType, floor, status, notes } = req.body;
+  if (
+    Object.hasOwn(
+      data,
+      "floor"
+    )
+  ) {
+    const floor =
+      parseInteger(
+        data.floor,
+        {
+          min: 0,
+          max: 100,
+        }
+      );
 
-    if (!mongoose.Types.ObjectId.isValid(roomType)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room type ID",
-      });
+    if (floor === null) {
+      throw ApiError.badRequest(
+        "Invalid floor number"
+      );
     }
 
-    const existingRoomType = await RoomType.findById(roomType);
+    data.floor = floor;
+  }
 
-    if (!existingRoomType) {
-      return res.status(404).json({
-        success: false,
-        message: "Room type not found",
-      });
-    }
+  if (
+    Object.hasOwn(
+      data,
+      "status"
+    ) &&
 
-    const room = await Room.create({
-      roomNumber,
-      roomType,
-      floor,
-      status,
-      notes,
-    });
-
-    const populatedRoom = await Room.findById(room._id).populate(
-      "roomType",
-      "name slug capacity bedType roomSize pricePerNight isActive"
+    !ROOM_STATUSES.includes(
+      data.status
+    )
+  ) {
+    throw ApiError.badRequest(
+      "Invalid room status"
     );
-
-    res.status(201).json({
-      success: true,
-      message: "Room created successfully",
-      data: populatedRoom,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
   }
-};
 
-// @desc    Update a physical room
-// @route   PUT /api/rooms/:id
-// @access  Admin - protection will be added with authentication
-const updateRoom = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room ID",
-      });
+  for (
+    const key of [
+      "notes",
+      "maintenanceReason",
+    ]
+  ) {
+    if (
+      !Object.hasOwn(data, key)
+    ) {
+      continue;
     }
 
     if (
-      req.body.roomType &&
-      !mongoose.Types.ObjectId.isValid(req.body.roomType)
+      !isValidString(
+        data[key],
+        {
+          max:
+            key === "notes"
+              ? 1000
+              : 500,
+        }
+      )
     ) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room type ID",
-      });
+      throw ApiError.badRequest(
+        `Invalid ${key}`
+      );
     }
 
-    if (req.body.roomType) {
-      const existingRoomType = await RoomType.findById(req.body.roomType);
+    data[key] =
+      data[key].trim();
+  }
 
-      if (!existingRoomType) {
-        return res.status(404).json({
-          success: false,
-          message: "Room type not found",
-        });
-      }
-    }
+  return data;
+};
 
-    const room = await Room.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-        runValidators: true,
-      }
-    ).populate(
-      "roomType",
-      "name slug capacity bedType roomSize pricePerNight isActive"
+// ---------------------------------------------------------
+// ADMIN ROOM LIST
+// ---------------------------------------------------------
+
+export const getRooms = async (
+  req,
+  res
+) => {
+  const filter = {};
+
+  const {
+    roomType,
+    status,
+    housekeepingStatus,
+    floor,
+    search,
+  } = req.query;
+
+  if (roomType !== undefined) {
+    assertId(
+      roomType,
+      "room type ID"
     );
 
-    if (!room) {
-      return res.status(404).json({
-        success: false,
-        message: "Room not found",
-      });
+    filter.roomType = roomType;
+  }
+
+  if (status !== undefined) {
+    if (
+      !ROOM_STATUSES.includes(
+        status
+      )
+    ) {
+      throw ApiError.badRequest(
+        "Invalid room status"
+      );
     }
 
-    res.status(200).json({
+    filter.status = status;
+  }
+
+  if (
+    housekeepingStatus !==
+    undefined
+  ) {
+    if (
+      !HOUSEKEEPING_STATUSES.includes(
+        housekeepingStatus
+      )
+    ) {
+      throw ApiError.badRequest(
+        "Invalid housekeeping status"
+      );
+    }
+
+    if (
+      housekeepingStatus === "Clean"
+    ) {
+      filter.$or = [
+        {
+          housekeepingStatus:
+            "Clean",
+        },
+
+        {
+          housekeepingStatus: {
+            $exists: false,
+          },
+        },
+      ];
+    } else {
+      filter.housekeepingStatus =
+        housekeepingStatus;
+    }
+  }
+
+  if (floor !== undefined) {
+    const floorNumber =
+      parseInteger(floor, {
+        min: 0,
+        max: 100,
+      });
+
+    if (
+      floorNumber === null
+    ) {
+      throw ApiError.badRequest(
+        "Invalid floor"
+      );
+    }
+
+    filter.floor = floorNumber;
+  }
+
+  if (search !== undefined) {
+    if (
+      !isValidString(search, {
+        min: 1,
+        max: 100,
+      })
+    ) {
+      throw ApiError.badRequest(
+        "Invalid search query"
+      );
+    }
+
+    filter.roomNumber =
+      new RegExp(
+        escapeRegex(search),
+        "i"
+      );
+  }
+
+  const result =
+    await paginateModel({
+      model: Room,
+      filter,
+
+      sort: {
+        roomNumber: 1,
+        _id: 1,
+      },
+
+      populate:
+        ROOM_TYPE_POPULATE,
+
+      pagination:
+        getPagination(
+          req.query,
+          {
+            defaultLimit: 50,
+          }
+        ),
+    });
+
+  const data = result.data.map(
+    (room) => ({
+      ...room,
+
+      housekeepingStatus:
+        room.housekeepingStatus ??
+        "Clean",
+    })
+  );
+
+  return res.status(200).json({
+    success: true,
+    count: data.length,
+    data,
+
+    pagination:
+      result.pagination,
+  });
+};
+
+// ---------------------------------------------------------
+// GET PHYSICAL ROOM
+// ---------------------------------------------------------
+
+export const getRoomById = async (
+  req,
+  res
+) => {
+  assertId(
+    req.params.id,
+    "room ID"
+  );
+
+  const room =
+    await Room.findById(
+      req.params.id
+    ).populate(
+      ROOM_TYPE_POPULATE
+    );
+
+  if (!room) {
+    throw ApiError.notFound(
+      "Room not found"
+    );
+  }
+
+  return res.status(200).json({
+    success: true,
+    data: room,
+  });
+};
+
+// ---------------------------------------------------------
+// CREATE PHYSICAL ROOM
+// ---------------------------------------------------------
+
+export const createRoom = async (
+  req,
+  res
+) => {
+  const data =
+    validateRoomData(
+      req.body
+    );
+
+  const room =
+    await withInventoryTransaction(
+      async (session) => {
+        const roomType =
+          await lockRoomType(
+            data.roomType,
+            session
+          );
+
+        if (!roomType.isActive) {
+          throw ApiError.conflict(
+            "Cannot add a room to an inactive room type"
+          );
+        }
+
+        const [created] =
+          await Room.create(
+            [
+              {
+                ...data,
+
+                housekeepingStatus:
+                  "Clean",
+              },
+            ],
+            { session }
+          );
+
+        return created;
+      }
+    );
+
+  return res.status(201).json({
+    success: true,
+
+    message:
+      "Room created successfully",
+
+    data: room,
+  });
+};
+
+// ---------------------------------------------------------
+// UPDATE PHYSICAL ROOM
+// ---------------------------------------------------------
+
+export const updateRoom = async (
+  req,
+  res
+) => {
+  assertId(
+    req.params.id,
+    "room ID"
+  );
+
+  const data =
+    validateRoomData(
+      req.body,
+      true
+    );
+
+  if (!Object.keys(data).length) {
+    throw ApiError.badRequest(
+      "No room fields supplied"
+    );
+  }
+
+  const updated =
+    await withInventoryTransaction(
+      async (session) => {
+        const room =
+          await Room.findById(
+            req.params.id
+          ).session(session);
+
+        if (!room) {
+          throw ApiError.notFound(
+            "Room not found"
+          );
+        }
+
+        const nextRoomType =
+          data.roomType ||
+          room.roomType;
+
+        await lockRoomTypes(
+          [
+            room.roomType,
+            nextRoomType,
+          ],
+          session
+        );
+
+        const changingRoomType =
+          String(nextRoomType) !==
+          String(room.roomType);
+
+        const removingAvailability =
+          data.status !== undefined &&
+          data.status !== "Available";
+
+        if (
+          changingRoomType ||
+          removingAvailability
+        ) {
+          await assertRoomHasNoBookings(
+            room._id,
+            session
+          );
+
+          const unallocated =
+            await Booking.exists({
+              roomType:
+                room.roomType,
+
+              room: null,
+
+              ...activeFutureBookingFilter(),
+            }).session(session);
+
+          if (unallocated) {
+            throw ApiError.conflict(
+              "Resolve unallocated reservations before reducing room inventory"
+            );
+          }
+        }
+
+        if (changingRoomType) {
+          const type =
+            await RoomType.findById(
+              nextRoomType
+            ).session(session);
+
+          if (!type?.isActive) {
+            throw ApiError.conflict(
+              "New room type is inactive"
+            );
+          }
+        }
+
+        Object.assign(room, data);
+
+        if (
+          room.status === "Available"
+        ) {
+          room.maintenanceReason =
+            "";
+        }
+
+        await room.save({
+          session,
+        });
+
+        return room;
+      }
+    );
+
+  return res.status(200).json({
+    success: true,
+
+    message:
+      "Room updated successfully",
+
+    data: updated,
+  });
+};
+
+// ---------------------------------------------------------
+// DEACTIVATE PHYSICAL ROOM
+// ---------------------------------------------------------
+
+export const deleteRoom = async (
+  req,
+  res
+) => {
+  req.body = {
+    status: "Inactive",
+  };
+
+  return updateRoom(req, res);
+};
+
+// ---------------------------------------------------------
+// HOUSEKEEPING STATUS MANAGEMENT
+// ---------------------------------------------------------
+
+export const updateHousekeepingStatus =
+  async (req, res) => {
+    assertId(
+      req.params.id,
+      "room ID"
+    );
+
+    const data =
+      validateAllowedFields(
+        req.body,
+        ["housekeepingStatus"]
+      );
+
+    const status =
+      data.housekeepingStatus;
+
+    if (
+      !HOUSEKEEPING_STATUSES.includes(
+        status
+      )
+    ) {
+      throw ApiError.badRequest(
+        "Invalid housekeeping status"
+      );
+    }
+
+    const room =
+      await withInventoryTransaction(
+        async (session) => {
+          const existing =
+            await Room.findById(
+              req.params.id
+            ).session(session);
+
+          if (!existing) {
+            throw ApiError.notFound(
+              "Room not found"
+            );
+          }
+
+          await lockRoomType(
+            existing.roomType,
+            session
+          );
+
+          const occupied =
+            await Booking.exists({
+              room: existing._id,
+              status: "Checked In",
+            }).session(session);
+
+          if (occupied) {
+            throw ApiError.conflict(
+              "Cannot change turnover cleaning status for an occupied room"
+            );
+          }
+
+          existing.housekeepingStatus =
+            status;
+
+          const taskStatuses = {
+            Dirty: "Pending",
+
+            Cleaning: "In Progress",
+
+            "Inspection Required":
+              "Inspection Required",
+
+            Clean: "Completed",
+          };
+
+          if (status === "Clean") {
+            existing.lastCleanedAt =
+              new Date();
+
+            await HousekeepingTask.updateMany(
+              {
+                room: existing._id,
+
+                status: {
+                  $in: [
+                    "Pending",
+                    "In Progress",
+                    "Inspection Required",
+                  ],
+                },
+              },
+
+              {
+                $set: {
+                  status: "Completed",
+
+                  completedAt:
+                    new Date(),
+                },
+              },
+
+              { session }
+            );
+          } else {
+            const task =
+              await HousekeepingTask.findOne({
+                room: existing._id,
+
+                status: {
+                  $in: [
+                    "Pending",
+                    "In Progress",
+                    "Inspection Required",
+                  ],
+                },
+              })
+                .sort({
+                  createdAt: 1,
+                })
+                .session(session);
+
+            if (task) {
+              task.status =
+                taskStatuses[status];
+
+              if (
+                status === "Cleaning" &&
+                !task.startedAt
+              ) {
+                task.startedAt =
+                  new Date();
+              }
+
+              await task.save({
+                session,
+              });
+            } else {
+              await HousekeepingTask.create(
+                [
+                  {
+                    room: existing._id,
+
+                    type:
+                      "Routine Cleaning",
+
+                    status:
+                      taskStatuses[
+                        status
+                      ],
+
+                    startedAt:
+                      status === "Cleaning"
+                        ? new Date()
+                        : null,
+                  },
+                ],
+                { session }
+              );
+            }
+          }
+
+          await existing.save({
+            session,
+          });
+
+          return existing;
+        }
+      );
+
+    return res.status(200).json({
       success: true,
-      message: "Room updated successfully",
+
+      message:
+        "Housekeeping status updated",
+
       data: room,
     });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+  };
 
-// @desc    Mark a physical room as inactive
-// @route   DELETE /api/rooms/:id
-// @access  Admin - protection will be added with authentication
-const deleteRoom = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room ID",
-      });
-    }
+// ---------------------------------------------------------
+// ROOM OPERATIONS SUMMARY
+// ---------------------------------------------------------
 
-    const room = await Room.findById(req.params.id);
+export const getRoomSummary = async (
+  req,
+  res
+) => {
+  const [
+    total,
+    operational,
+    maintenance,
+    inactive,
+    dirty,
+    cleaning,
+    inspectionRequired,
+    occupied,
+  ] = await Promise.all([
+    Room.countDocuments(),
 
-    if (!room) {
-      return res.status(404).json({
-        success: false,
-        message: "Room not found",
-      });
-    }
+    Room.countDocuments({
+      status: "Available",
+    }),
 
-    room.status = "Inactive";
-    await room.save();
+    Room.countDocuments({
+      status: "Maintenance",
+    }),
 
-    res.status(200).json({
-      success: true,
-      message: "Room deactivated successfully",
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+    Room.countDocuments({
+      status: "Inactive",
+    }),
 
-export {
-  getRoomTypes,
-  getRoomTypeById,
-  createRoomType,
-  updateRoomType,
-  deleteRoomType,
-  checkRoomAvailability,
-  getRooms,
-  getRoomById,
-  createRoom,
-  updateRoom,
-  deleteRoom,
+    Room.countDocuments({
+      housekeepingStatus: "Dirty",
+    }),
+
+    Room.countDocuments({
+      housekeepingStatus: "Cleaning",
+    }),
+
+    Room.countDocuments({
+      housekeepingStatus:
+        "Inspection Required",
+    }),
+
+    Booking.countDocuments({
+      status: "Checked In",
+    }),
+  ]);
+
+  return res.status(200).json({
+    success: true,
+
+    data: {
+      totalRooms: total,
+
+      operationalRooms:
+        operational,
+
+      maintenanceRooms:
+        maintenance,
+
+      inactiveRooms:
+        inactive,
+
+      occupiedRooms:
+        occupied,
+
+      dirtyRooms:
+        dirty,
+
+      cleaningRooms:
+        cleaning,
+
+      inspectionRequiredRooms:
+        inspectionRequired,
+    },
+  });
 };

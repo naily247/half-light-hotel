@@ -2,6 +2,7 @@ import express from "express";
 
 import {
   getRoomTypes,
+  getAdminRoomTypes,
   getRoomTypeById,
   createRoomType,
   updateRoomType,
@@ -12,65 +13,114 @@ import {
   createRoom,
   updateRoom,
   deleteRoom,
+  updateHousekeepingStatus,
+  getRoomSummary,
 } from "../controllers/roomController.js";
 
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  protect,
+} from "../middleware/authMiddleware.js";
+
+import {
+  requireAdmin,
+} from "../middleware/authorizeMiddleware.js";
 
 const router = express.Router();
 
-// ---------------------------------------------------------
-// ROOM TYPE ROUTES
-// ---------------------------------------------------------
-
-// Public:
-// Guests need room types for browsing the hotel.
-//
-// Protected:
-// Only the admin can create room types.
-router
-  .route("/types")
-  .get(getRoomTypes)
-  .post(protect, createRoomType);
-
-// Public:
-// Guests can view an individual room type.
-//
-// Protected:
-// Only the admin can update or deactivate room types.
-router
-  .route("/types/:id")
-  .get(getRoomTypeById)
-  .put(protect, updateRoomType)
-  .delete(protect, deleteRoomType);
+const adminOnly = [
+  protect,
+  requireAdmin,
+];
 
 // ---------------------------------------------------------
-// AVAILABILITY ROUTE
+// PUBLIC ROOM CATEGORIES
 // ---------------------------------------------------------
 
-// Public:
-// Guests need this while searching for a stay.
+router.get(
+  "/types",
+  getRoomTypes
+);
+
+router.get(
+  "/types/admin",
+  ...adminOnly,
+  getAdminRoomTypes
+);
+
+router.get(
+  "/types/:id",
+  getRoomTypeById
+);
+
+router.post(
+  "/types",
+  ...adminOnly,
+  createRoomType
+);
+
+router.put(
+  "/types/:id",
+  ...adminOnly,
+  updateRoomType
+);
+
+router.delete(
+  "/types/:id",
+  ...adminOnly,
+  deleteRoomType
+);
+
+// ---------------------------------------------------------
+// PUBLIC AVAILABILITY
+// ---------------------------------------------------------
+
 router.get(
   "/availability",
   checkRoomAvailability
 );
 
 // ---------------------------------------------------------
-// PHYSICAL ROOM ROUTES
+// ADMIN PHYSICAL ROOM MANAGEMENT
 // ---------------------------------------------------------
 
-// Protected:
-// Physical room inventory is an internal admin function.
-router
-  .route("/")
-  .get(protect, getRooms)
-  .post(protect, createRoom);
+router.use(
+  protect,
+  requireAdmin
+);
 
-// Protected:
-// Individual physical room management is admin-only.
-router
-  .route("/:id")
-  .get(protect, getRoomById)
-  .put(protect, updateRoom)
-  .delete(protect, deleteRoom);
+router.get(
+  "/summary",
+  getRoomSummary
+);
+
+router.get(
+  "/",
+  getRooms
+);
+
+router.post(
+  "/",
+  createRoom
+);
+
+router.get(
+  "/:id",
+  getRoomById
+);
+
+router.put(
+  "/:id",
+  updateRoom
+);
+
+router.delete(
+  "/:id",
+  deleteRoom
+);
+
+router.patch(
+  "/:id/housekeeping",
+  updateHousekeepingStatus
+);
 
 export default router;

@@ -1,661 +1,1182 @@
-import mongoose from "mongoose";
+import Booking, {
+  BOOKING_STATUSES,
+} from "../models/Booking.js";
 
-import Booking from "../models/Booking.js";
-import RoomType from "../models/RoomType.js";
 import Room from "../models/Room.js";
+import RoomType from "../models/RoomType.js";
+import Guest from "../models/Guest.js";
 
-import { getAvailableRoomCount } from "../utils/availability.js";
-import generateBookingReference from "../utils/generateBookingReference.js";
-import { validateStayDates } from "../utils/validateStayDates.js";
+import HousekeepingTask from
+  "../models/HousekeepingTask.js";
+
+import ApiError from "../utils/ApiError.js";
+
+import generateBookingReference from
+  "../utils/generateBookingReference.js";
+
+import {
+  validateStayDates,
+} from "../utils/validateStayDates.js";
+
+import {
+  getHotelTodayUTC,
+} from "../utils/hotelDateTime.js";
+
+import {
+  isPlainObject,
+  isValidObjectId,
+  isValidString,
+  isValidEmail,
+  isValidPhone,
+  normalizeEmail,
+  normalizePhone,
+  parseInteger,
+  escapeRegex,
+} from "../utils/validation.js";
+
+import {
+  getPagination,
+  paginateModel,
+} from "../utils/pagination.js";
+
+import {
+  withInventoryTransaction,
+  lockRoomType,
+  expirePendingBookings,
+  getAvailableRooms,
+  assertRoomAvailable,
+} from "../services/inventoryService.js";
+
+// ---------------------------------------------------------
+// BOOKING CONFIGURATION
+// ---------------------------------------------------------
+
+const PENDING_HOLD_HOURS = 24;
+
+const BOOKING_POPULATE = [
+  {
+    path: "roomType",
+    select:
+      "name slug capacity bedType roomSize pricePerNight currency",
+  },
+
+  {
+    path: "room",
+    select:
+      "roomNumber floor status housekeepingStatus",
+  },
+
+  {
+    path: "guest",
+    select:
+      "name email phone",
+  },
+];
 
 // ---------------------------------------------------------
 // HELPERS
 // ---------------------------------------------------------
 
-const populateBooking = (query) => {
-  return query
-    .populate(
-      "roomType",
-      "name slug capacity bedType roomSize pricePerNight"
-    )
-    .populate(
-      "room",
-      "roomNumber floor status"
+const populateBooking = (query) =>
+  query.populate(BOOKING_POPULATE);
+
+const assertId = (
+  value,
+  label = "ID"
+) => {
+  if (
+    typeof value !== "string" ||
+    !isValidObjectId(value)
+  ) {
+    throw ApiError.badRequest(
+      `Invalid ${label}`
     );
+  }
+};
+
+const requireBody = (body) => {
+  if (!isPlainObject(body)) {
+    throw ApiError.badRequest(
+      "Request body must be a JSON object"
+    );
+  }
+};
+
+const getBookingForUpdate = async (
+  id,
+  session
+) => {
+  const existing =
+    await Booking.findById(id)
+      .session(session);
+
+  if (!existing) {
+    throw ApiError.notFound(
+      "Booking not found"
+    );
+  }
+
+  await lockRoomType(
+    existing.roomType,
+    session
+  );
+
+await expirePendingBookings(
+  existing.roomType,
+  session
+);
+
+const booking = await Booking.findById(id)
+  .session(session);
+
+if (!booking) {
+  throw ApiError.notFound(
+    "Booking not found"
+  );
+}
+
+return booking;
 };
 
 // ---------------------------------------------------------
-// PUBLIC BOOKING CONTROLLER
+// VALIDATE PUBLIC BOOKING INPUT
 // ---------------------------------------------------------
 
-// @desc    Create a new booking
-// @route   POST /api/bookings
-// @access  Public
-const createBooking = async (req, res) => {
-  try {
-    const {
-      roomType,
-      checkIn,
-      checkOut,
-      adults,
-      children = 0,
-      guestName,
-      email,
-      phone,
-      specialRequests = "",
-    } = req.body;
+const validateBookingInput = (
+  body
+) => {
+  requireBody(body);
 
-    // -----------------------------------------------------
-    // REQUIRED FIELDS
-    // -----------------------------------------------------
+  const {
+    roomType,
+    checkIn,
+    checkOut,
+    adults,
+    children = 0,
+    guestName,
+    email,
+    phone,
+    specialRequests = "",
+  } = body;
 
-    if (
-      !roomType ||
-      !checkIn ||
-      !checkOut ||
-      adults === undefined ||
-      !guestName ||
-      !email ||
-      !phone
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Room type, check-in, check-out, adults, guest name, email and phone are required",
-      });
-    }
+  assertId(
+    roomType,
+    "room type ID"
+  );
 
-    // -----------------------------------------------------
-    // ROOM TYPE
-    // -----------------------------------------------------
-
-    if (!mongoose.Types.ObjectId.isValid(roomType)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room type ID",
-      });
-    }
-
-    const selectedRoomType = await RoomType.findOne({
-      _id: roomType,
-      isActive: true,
-    });
-
-    if (!selectedRoomType) {
-      return res.status(404).json({
-        success: false,
-        message: "Room type not found or unavailable",
-      });
-    }
-
-    // -----------------------------------------------------
-    // STAY DATE VALIDATION
-    // -----------------------------------------------------
-
-    const dateValidation = validateStayDates(
+  const dates =
+    validateStayDates(
       checkIn,
       checkOut
     );
 
-    if (!dateValidation.valid) {
-      return res.status(400).json({
-        success: false,
-        message: dateValidation.message,
-      });
-    }
-
-    const {
-      checkInDate,
-      checkOutDate,
-      totalNights,
-    } = dateValidation;
-
-    // -----------------------------------------------------
-    // GUEST VALIDATION
-    // -----------------------------------------------------
-
-    const adultCount = Number(adults);
-    const childCount = Number(children);
-
-    if (!Number.isInteger(adultCount) || adultCount < 1) {
-      return res.status(400).json({
-        success: false,
-        message: "At least one adult is required",
-      });
-    }
-
-    if (!Number.isInteger(childCount) || childCount < 0) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Children must be zero or a positive whole number",
-      });
-    }
-
-    const totalGuests = adultCount + childCount;
-
-    if (totalGuests > selectedRoomType.capacity) {
-      return res.status(400).json({
-        success: false,
-        message: `${selectedRoomType.name} accommodates a maximum of ${selectedRoomType.capacity} guests`,
-      });
-    }
-
-    // -----------------------------------------------------
-    // GUEST DETAILS
-    // -----------------------------------------------------
-
-    const cleanGuestName = String(guestName).trim();
-    const cleanEmail = String(email).trim().toLowerCase();
-    const cleanPhone = String(phone).trim();
-
-    const cleanSpecialRequests =
-      String(specialRequests).trim();
-
-    if (!cleanGuestName) {
-      return res.status(400).json({
-        success: false,
-        message: "Guest name is required",
-      });
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(cleanEmail)) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid email address",
-      });
-    }
-
-    if (!cleanPhone) {
-      return res.status(400).json({
-        success: false,
-        message: "Phone number is required",
-      });
-    }
-
-    // -----------------------------------------------------
-    // FINAL AVAILABILITY CHECK
-    // -----------------------------------------------------
-
-    const availableRooms = await getAvailableRoomCount(
-      selectedRoomType._id,
-      checkInDate,
-      checkOutDate
+  if (!dates.valid) {
+    throw ApiError.badRequest(
+      dates.message
     );
-
-    if (availableRooms <= 0) {
-      return res.status(409).json({
-        success: false,
-        message: `${selectedRoomType.name} is no longer available for the selected dates`,
-      });
-    }
-
-    // -----------------------------------------------------
-    // SERVER-SIDE PRICE CALCULATION
-    // -----------------------------------------------------
-
-    const pricePerNight = selectedRoomType.pricePerNight;
-    const totalAmount = pricePerNight * totalNights;
-
-    // -----------------------------------------------------
-    // BOOKING REFERENCE
-    // -----------------------------------------------------
-
-    const bookingReference =
-      await generateBookingReference();
-
-    // -----------------------------------------------------
-    // CREATE PENDING BOOKING
-    // -----------------------------------------------------
-
-    const booking = await Booking.create({
-      bookingReference,
-
-      roomType: selectedRoomType._id,
-      room: null,
-
-      checkIn: checkInDate,
-      checkOut: checkOutDate,
-
-      adults: adultCount,
-      children: childCount,
-
-      guestName: cleanGuestName,
-      email: cleanEmail,
-      phone: cleanPhone,
-      specialRequests: cleanSpecialRequests,
-
-      totalNights,
-      pricePerNight,
-      totalAmount,
-
-      status: "Pending",
-    });
-
-    const populatedBooking = await populateBooking(
-      Booking.findById(booking._id)
-    );
-
-    res.status(201).json({
-      success: true,
-      message: "Booking request created successfully",
-      data: populatedBooking,
-    });
-  } catch (error) {
-    if (error.code === 11000) {
-      return res.status(409).json({
-        success: false,
-        message:
-          "A booking reference conflict occurred. Please try again.",
-      });
-    }
-
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
   }
+
+  const adultCount =
+    parseInteger(adults, {
+      min: 1,
+      max: 20,
+    });
+
+  const childCount =
+    parseInteger(children, {
+      min: 0,
+      max: 20,
+    });
+
+  if (adultCount === null) {
+    throw ApiError.badRequest(
+      "At least one adult is required"
+    );
+  }
+
+  if (childCount === null) {
+    throw ApiError.badRequest(
+      "Invalid number of children"
+    );
+  }
+
+  if (
+    !isValidString(guestName, {
+      min: 1,
+      max: 100,
+    })
+  ) {
+    throw ApiError.badRequest(
+      "Valid guest name is required"
+    );
+  }
+
+  if (!isValidEmail(email)) {
+    throw ApiError.badRequest(
+      "Please enter a valid email address"
+    );
+  }
+
+  if (!isValidPhone(phone)) {
+    throw ApiError.badRequest(
+      "Please enter a valid phone number"
+    );
+  }
+
+  if (
+    !isValidString(
+      specialRequests,
+      {
+        max: 1000,
+      }
+    )
+  ) {
+    throw ApiError.badRequest(
+      "Special requests must not exceed 1000 characters"
+    );
+  }
+
+  return {
+    roomType,
+
+    checkIn: dates.checkInDate,
+    checkOut: dates.checkOutDate,
+    totalNights: dates.totalNights,
+
+    adults: adultCount,
+    children: childCount,
+
+    guestName: guestName.trim(),
+    email: normalizeEmail(email),
+    phone: normalizePhone(phone),
+
+    specialRequests:
+      specialRequests.trim(),
+  };
 };
 
 // ---------------------------------------------------------
-// ADMIN BOOKING CONTROLLERS
+// INTERNAL GUEST RECORD
 // ---------------------------------------------------------
 
-// @desc    Get all bookings
-// @route   GET /api/bookings
-// @access  Private/Admin
-const getBookings = async (req, res) => {
-  try {
-    const bookings = await populateBooking(
-      Booking.find().sort({ createdAt: -1 })
-    );
-
-    res.status(200).json({
-      success: true,
-      count: bookings.length,
-      data: bookings,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+const findOrCreateGuest = async (
+  input,
+  session
+) => {
+  return Guest.findOneAndUpdate(
+    {
+      email: input.email,
+    },
+    {
+      $setOnInsert: {
+        name: input.guestName,
+        email: input.email,
+        phone: input.phone,
+        isActive: true,
+      },
+    },
+    {
+      returnDocument: "after",
+      upsert: true,
+      session,
+      runValidators: true,
+    }
+  );
 };
 
-// @desc    Get one booking
-// @route   GET /api/bookings/:id
-// @access  Private/Admin
-const getBookingById = async (req, res) => {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid booking ID",
-      });
-    }
+// ---------------------------------------------------------
+// PUBLIC BOOKING CREATION
+// ---------------------------------------------------------
 
-    const booking = await populateBooking(
-      Booking.findById(req.params.id)
+export const createBooking = async (
+  req,
+  res
+) => {
+  const input =
+    validateBookingInput(req.body);
+
+  const booking =
+    await withInventoryTransaction(
+      async (session) => {
+        const roomType =
+          await lockRoomType(
+            input.roomType,
+            session
+          );
+
+        if (!roomType.isActive) {
+          throw ApiError.notFound(
+            "Room type not found or unavailable"
+          );
+        }
+
+        if (
+          input.adults +
+            input.children >
+          roomType.capacity
+        ) {
+          throw ApiError.badRequest(
+            `${roomType.name} accommodates a maximum of ${roomType.capacity} guests`
+          );
+        }
+
+        await expirePendingBookings(
+          roomType._id,
+          session
+        );
+
+        const availableRooms =
+          await getAvailableRooms(
+            roomType._id,
+            input.checkIn,
+            input.checkOut,
+            { session }
+          );
+
+        if (
+          availableRooms.length === 0
+        ) {
+          throw ApiError.conflict(
+            `${roomType.name} is no longer available for the selected dates`
+          );
+        }
+
+        // Reserve a physical room internally.
+        // Guest confirmation still requires admin action.
+        const selectedRoom =
+          availableRooms[0];
+
+        const guest =
+          await findOrCreateGuest(
+            input,
+            session
+          );
+
+        const bookingReference =
+          await generateBookingReference(
+            session
+          );
+
+        const pricePerNight =
+          roomType.pricePerNight;
+
+        const totalAmount =
+          Math.round(
+            pricePerNight *
+              100
+          ) *
+          input.totalNights /
+          100;
+
+        const expiresAt = new Date(
+          Date.now() +
+            PENDING_HOLD_HOURS *
+              60 *
+              60 *
+              1000
+        );
+
+        const [created] =
+          await Booking.create(
+            [
+              {
+                ...input,
+
+                guest: guest._id,
+
+                room: selectedRoom._id,
+
+                roomTypeName:
+                  roomType.name,
+
+                bookingReference,
+                pricePerNight,
+                totalAmount,
+
+                currency: "LKR",
+
+                source: "Website",
+                status: "Pending",
+
+                expiresAt,
+              },
+            ],
+            { session }
+          );
+
+        return created;
+      }
     );
 
-    if (!booking) {
-      return res.status(404).json({
-        success: false,
-        message: "Booking not found",
-      });
-    }
+  // Do not expose internal room numbers or guest
+  // profile identifiers in public booking responses.
+  return res.status(201).json({
+    success: true,
 
-    res.status(200).json({
-      success: true,
-      data: booking,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+    message:
+      "Booking request created successfully",
+
+    data: {
+      _id: booking._id,
+
+      bookingReference:
+        booking.bookingReference,
+
+      roomType: booking.roomType,
+
+      roomTypeName:
+        booking.roomTypeName,
+
+      checkIn: booking.checkIn,
+      checkOut: booking.checkOut,
+
+      adults: booking.adults,
+      children: booking.children,
+
+      totalNights:
+        booking.totalNights,
+
+      pricePerNight:
+        booking.pricePerNight,
+
+      totalAmount:
+        booking.totalAmount,
+
+      currency:
+        booking.currency,
+
+      status:
+        booking.status,
+
+      expiresAt:
+        booking.expiresAt,
+    },
+  });
 };
 
-// @desc    Assign a physical room and confirm a pending booking
-// @route   PUT /api/bookings/:id/confirm
-// @access  Private/Admin
-const assignRoomAndConfirmBooking = async (req, res) => {
-  try {
-    const { room: roomId } = req.body;
+// ---------------------------------------------------------
+// ADMIN BOOKING LIST
+// ---------------------------------------------------------
 
-    // -----------------------------------------------------
-    // BOOKING ID
-    // -----------------------------------------------------
+export const getBookings = async (
+  req,
+  res
+) => {
+  res.set("Cache-Control", "no-store");
 
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid booking ID",
-      });
+  const filter = {};
+
+  const {
+    status,
+    roomType,
+    search,
+  } = req.query;
+
+  if (status !== undefined) {
+    if (
+      !BOOKING_STATUSES.includes(
+        status
+      )
+    ) {
+      throw ApiError.badRequest(
+        "Invalid booking status"
+      );
     }
 
-    // -----------------------------------------------------
-    // ROOM ID
-    // -----------------------------------------------------
+    if (status === "Pending") {
+  filter.status = "Pending";
 
-    if (!roomId) {
-      return res.status(400).json({
-        success: false,
-        message: "Room is required",
-      });
+  filter.$and = [
+    {
+      $or: [
+        { expiresAt: null },
+        {
+          expiresAt: {
+            $gt: new Date(),
+          },
+        },
+      ],
+    },
+  ];
+} else if (status === "Expired") {
+  filter.$and = [
+    {
+      $or: [
+        { status: "Expired" },
+        {
+          status: "Pending",
+
+          expiresAt: {
+            $ne: null,
+            $lte: new Date(),
+          },
+        },
+      ],
+    },
+  ];
+} else {
+  filter.status = status;
+}
+  }
+
+  if (roomType !== undefined) {
+    assertId(
+      roomType,
+      "room type ID"
+    );
+
+    filter.roomType = roomType;
+  }
+
+  if (search !== undefined) {
+    if (
+      !isValidString(search, {
+        min: 1,
+        max: 100,
+      })
+    ) {
+      throw ApiError.badRequest(
+        "Invalid search query"
+      );
     }
 
-    if (!mongoose.Types.ObjectId.isValid(roomId)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid room ID",
-      });
+    const regex =
+      new RegExp(
+        escapeRegex(search),
+        "i"
+      );
+
+    filter.$or = [
+      {
+        bookingReference: regex,
+      },
+      {
+        guestName: regex,
+      },
+      {
+        email: regex,
+      },
+      {
+        phone: regex,
+      },
+    ];
+  }
+
+  const result =
+    await paginateModel({
+      model: Booking,
+      filter,
+
+      populate:
+        BOOKING_POPULATE,
+
+      pagination:
+        getPagination(req.query),
+    });
+
+const now = Date.now();
+
+const data = result.data.map(
+  (booking) => {
+    if (
+      booking.status === "Pending" &&
+      booking.expiresAt &&
+      new Date(
+        booking.expiresAt
+      ).getTime() <= now
+    ) {
+      return {
+        ...booking,
+        status: "Expired",
+      };
     }
 
-    // -----------------------------------------------------
-    // FIND BOOKING
-    // -----------------------------------------------------
+    return booking;
+  }
+);
 
-    const booking = await Booking.findById(req.params.id);
+return res.status(200).json({
+  success: true,
+  count: data.length,
+  data,
+  pagination: result.pagination,
+});
+};
 
-    if (!booking) {
-      return res.status(404).json({
-        success: false,
-        message: "Booking not found",
-      });
-    }
+// ---------------------------------------------------------
+// GET BOOKING
+// ---------------------------------------------------------
 
-    if (booking.status !== "Pending") {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Only pending bookings can be assigned a room and confirmed",
-      });
-    }
+export const getBookingById = async (
+  req,
+  res
+) => {
+  assertId(
+    req.params.id,
+    "booking ID"
+  );
 
-    // -----------------------------------------------------
-    // FIND PHYSICAL ROOM
-    // -----------------------------------------------------
+  const booking =
+    await populateBooking(
+      Booking.findById(
+        req.params.id
+      )
+    );
 
-    const room = await Room.findById(roomId);
+  if (!booking) {
+    throw ApiError.notFound(
+      "Booking not found"
+    );
+  }
 
-    if (!room) {
-      return res.status(404).json({
-        success: false,
-        message: "Room not found",
-      });
-    }
+const data = booking.toObject();
 
-    // -----------------------------------------------------
-    // VERIFY ROOM TYPE
-    // -----------------------------------------------------
+if (
+  data.status === "Pending" &&
+  data.expiresAt &&
+  new Date(data.expiresAt).getTime() <= Date.now()
+) {
+  data.status = "Expired";
+}
+
+res.set("Cache-Control", "no-store");
+
+return res.status(200).json({
+  success: true,
+  data,
+});
+};
+
+// ---------------------------------------------------------
+// CONFIRM BOOKING / ASSIGN ROOM
+// ---------------------------------------------------------
+
+export const assignRoomAndConfirmBooking =
+  async (req, res) => {
+    requireBody(req.body);
+
+    assertId(
+      req.params.id,
+      "booking ID"
+    );
+
+    const requestedRoom =
+      req.body.room;
 
     if (
-      room.roomType.toString() !==
-      booking.roomType.toString()
+      requestedRoom !== undefined
     ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Selected room does not belong to the booked room type",
-      });
+      assertId(
+        requestedRoom,
+        "room ID"
+      );
     }
 
-    // -----------------------------------------------------
-    // VERIFY OPERATIONAL STATUS
-    // -----------------------------------------------------
+    const updated =
+      await withInventoryTransaction(
+        async (session) => {
+          const booking =
+            await getBookingForUpdate(
+              req.params.id,
+              session
+            );
 
-    if (room.status !== "Available") {
-      return res.status(409).json({
-        success: false,
-        message:
-          "Selected room is not operationally available",
-      });
-    }
+          if (
+            booking.status !== "Pending"
+          ) {
+            throw ApiError.conflict(
+              "Only active pending bookings can be confirmed"
+            );
+          }
 
-    // -----------------------------------------------------
-    // CHECK DATE CONFLICT FOR THIS PHYSICAL ROOM
-    // -----------------------------------------------------
+          if (
+            booking.checkIn <
+            getHotelTodayUTC()
+          ) {
+            throw ApiError.conflict(
+              "Booking check-in date has passed"
+            );
+          }
 
-    const conflictingBooking = await Booking.findOne({
-      _id: { $ne: booking._id },
-      room: room._id,
+          let roomId =
+            requestedRoom ||
+            booking.room;
 
-      status: {
-        $in: ["Pending", "Confirmed", "Checked In"],
-      },
+          if (!roomId) {
+            const available =
+              await getAvailableRooms(
+                booking.roomType,
+                booking.checkIn,
+                booking.checkOut,
+                {
+                  session,
+                  excludeBookingId:
+                    booking._id,
+                }
+              );
 
-      checkIn: {
-        $lt: booking.checkOut,
-      },
+            roomId =
+              available[0]?._id;
+          }
 
-      checkOut: {
-        $gt: booking.checkIn,
-      },
-    });
+          if (!roomId) {
+            throw ApiError.conflict(
+              "No physical room is available"
+            );
+          }
 
-    if (conflictingBooking) {
-      return res.status(409).json({
-        success: false,
-        message:
-          "Selected room is already assigned to another booking for the selected dates",
-      });
-    }
+          await assertRoomAvailable({
+            roomTypeId:
+              booking.roomType,
 
-    // -----------------------------------------------------
-    // ASSIGN ROOM + CONFIRM
-    // -----------------------------------------------------
+            roomId,
 
-    booking.room = room._id;
-    booking.status = "Confirmed";
+            checkIn:
+              booking.checkIn,
 
-    await booking.save();
+            checkOut:
+              booking.checkOut,
 
-    const populatedBooking = await populateBooking(
-      Booking.findById(booking._id)
-    );
+            excludeBookingId:
+              booking._id,
 
-    res.status(200).json({
+            session,
+          });
+
+          booking.room = roomId;
+          booking.status = "Confirmed";
+          booking.confirmedAt = new Date();
+          booking.expiresAt = null;
+
+          await booking.save({
+            session,
+          });
+
+          return booking._id;
+        }
+      );
+
+    const booking =
+      await populateBooking(
+        Booking.findById(updated)
+      );
+
+    return res.status(200).json({
       success: true,
+
       message:
         "Room assigned and booking confirmed successfully",
-      data: populatedBooking,
+
+      data: booking,
     });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+  };
+
+// ---------------------------------------------------------
+// BOOKING LIFECYCLE
+// ---------------------------------------------------------
+
+const transitions = {
+  Pending: ["Cancelled"],
+
+  Confirmed: [
+    "Checked In",
+    "Cancelled",
+    "No Show",
+  ],
+
+  "Checked In": [
+    "Checked Out",
+  ],
+
+  "Checked Out": [],
+  Cancelled: [],
+  Expired: [],
+  "No Show": [],
 };
 
-// ---------------------------------------------------------
-// UPDATE BOOKING STATUS
-// ---------------------------------------------------------
+export const updateBookingStatus = async (
+  req,
+  res
+) => {
+  requireBody(req.body);
 
-// @desc    Update booking lifecycle status
-// @route   PUT /api/bookings/:id/status
-// @access  Private/Admin
-const updateBookingStatus = async (req, res) => {
-  try {
-    const { status } = req.body;
+  assertId(
+    req.params.id,
+    "booking ID"
+  );
 
-    // -----------------------------------------------------
-    // BOOKING ID
-    // -----------------------------------------------------
+  const {
+    status,
+    cancellationReason = "",
+  } = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid booking ID",
-      });
-    }
+  if (
+    !BOOKING_STATUSES.includes(status)
+  ) {
+    throw ApiError.badRequest(
+      "Invalid booking status"
+    );
+  }
 
-    // -----------------------------------------------------
-    // STATUS REQUIRED
-    // -----------------------------------------------------
+  if (
+    !isValidString(
+      cancellationReason,
+      { max: 500 }
+    )
+  ) {
+    throw ApiError.badRequest(
+      "Invalid cancellation reason"
+    );
+  }
 
-    if (!status) {
-      return res.status(400).json({
-        success: false,
-        message: "Booking status is required",
-      });
-    }
+  const updatedId =
+    await withInventoryTransaction(
+      async (session) => {
+        const booking =
+          await getBookingForUpdate(
+            req.params.id,
+            session
+          );
 
-    const allowedStatuses = [
-      "Pending",
-      "Confirmed",
-      "Checked In",
-      "Checked Out",
-      "Cancelled",
-    ];
+        const allowed =
+          transitions[
+            booking.status
+          ] || [];
 
-    if (!allowedStatuses.includes(status)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid booking status",
-      });
-    }
+        if (
+          !allowed.includes(status)
+        ) {
+          throw ApiError.conflict(
+            `Cannot change booking status from ${booking.status} to ${status}`
+          );
+        }
 
-    // -----------------------------------------------------
-    // FIND BOOKING
-    // -----------------------------------------------------
+        const today =
+          getHotelTodayUTC();
 
-    const booking = await Booking.findById(req.params.id);
+        if (
+          status === "Checked In"
+        ) {
+          if (
+            today <
+              booking.checkIn ||
+            today >=
+              booking.checkOut
+          ) {
+            throw ApiError.conflict(
+              "Check-in is outside the booked stay period"
+            );
+          }
 
-    if (!booking) {
-      return res.status(404).json({
-        success: false,
-        message: "Booking not found",
-      });
-    }
+          const room =
+            await Room.findById(
+              booking.room
+            ).session(session);
 
-    // -----------------------------------------------------
-    // CONFIRMATION MUST USE /confirm
-    // -----------------------------------------------------
+          if (
+            !room ||
+            room.status !== "Available"
+          ) {
+            throw ApiError.conflict(
+              "Assigned room is unavailable"
+            );
+          }
 
-    if (status === "Confirmed") {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Bookings must be confirmed by assigning a physical room through the confirmation endpoint",
-      });
-    }
+          if (
+            room.housekeepingStatus !==
+            "Clean"
+          ) {
+            throw ApiError.conflict(
+              "Room must be cleaned before check-in"
+            );
+          }
 
-    // -----------------------------------------------------
-    // SAME STATUS
-    // -----------------------------------------------------
+          const occupied =
+            await Booking.exists({
+              _id: {
+                $ne: booking._id,
+              },
 
-    if (booking.status === status) {
-      return res.status(400).json({
-        success: false,
-        message: `Booking is already ${status}`,
-      });
-    }
+              room: room._id,
 
-    // -----------------------------------------------------
-    // VALID STATUS TRANSITIONS
-    // -----------------------------------------------------
+              status: "Checked In",
+            }).session(session);
 
-    const allowedTransitions = {
-      Pending: ["Cancelled"],
-      Confirmed: ["Checked In", "Cancelled"],
-      "Checked In": ["Checked Out"],
-      "Checked Out": [],
-      Cancelled: [],
-    };
+          if (occupied) {
+            throw ApiError.conflict(
+              "Another guest currently occupies this room"
+            );
+          }
 
-    const possibleNextStatuses =
-      allowedTransitions[booking.status] || [];
+          booking.actualCheckIn =
+            new Date();
+        }
 
-    if (!possibleNextStatuses.includes(status)) {
-      return res.status(400).json({
-        success: false,
-        message: `Cannot change booking status from ${booking.status} to ${status}`,
-      });
-    }
+        if (
+          status === "Checked Out"
+        ) {
+          const room =
+            await Room.findById(
+              booking.room
+            ).session(session);
 
-    // -----------------------------------------------------
-    // CHECK-IN VALIDATION
-    // -----------------------------------------------------
+          if (!room) {
+            throw ApiError.conflict(
+              "Assigned room no longer exists"
+            );
+          }
 
-    if (status === "Checked In") {
-      if (!booking.room) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "A physical room must be assigned before check-in",
+          booking.actualCheckOut =
+            new Date();
+
+          room.housekeepingStatus =
+            "Dirty";
+
+          await room.save({
+            session,
+          });
+
+          await HousekeepingTask.create(
+            [
+              {
+                room: room._id,
+                booking: booking._id,
+
+                type:
+                  "Checkout Cleaning",
+
+                priority: "High",
+                status: "Pending",
+              },
+            ],
+            { session }
+          );
+        }
+
+        if (
+          status === "Cancelled"
+        ) {
+          booking.cancelledAt =
+            new Date();
+
+          booking.cancellationReason =
+            cancellationReason.trim();
+
+          booking.expiresAt = null;
+        }
+
+        if (status === "No Show") {
+          if (
+            today <
+            booking.checkOut
+          ) {
+            throw ApiError.conflict(
+              "No-show status is available after the booked stay period"
+            );
+          }
+        }
+
+        booking.status = status;
+
+        await booking.save({
+          session,
         });
+
+        return booking._id;
       }
-
-      const now = new Date();
-
-      const todayUTC = new Date(
-        Date.UTC(
-          now.getFullYear(),
-          now.getMonth(),
-          now.getDate()
-        )
-      );
-
-      const bookingCheckInUTC = new Date(
-        Date.UTC(
-          booking.checkIn.getUTCFullYear(),
-          booking.checkIn.getUTCMonth(),
-          booking.checkIn.getUTCDate()
-        )
-      );
-
-      if (todayUTC < bookingCheckInUTC) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "Guest cannot be checked in before the booking check-in date",
-        });
-      }
-
-      if (todayUTC >= booking.checkOut) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "Guest cannot be checked in on or after the booking check-out date",
-        });
-      }
-    }
-
-    // -----------------------------------------------------
-    // UPDATE STATUS
-    // -----------------------------------------------------
-
-    booking.status = status;
-
-    await booking.save();
-
-    const populatedBooking = await populateBooking(
-      Booking.findById(booking._id)
     );
 
-    res.status(200).json({
-      success: true,
-      message: `Booking status updated to ${status}`,
-      data: populatedBooking,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
+  const booking =
+    await populateBooking(
+      Booking.findById(updatedId)
+    );
+
+  return res.status(200).json({
+    success: true,
+
+    message:
+      `Booking status updated to ${status}`,
+
+    data: booking,
+  });
 };
 
-export {
-  createBooking,
-  getBookings,
-  getBookingById,
-  assignRoomAndConfirmBooking,
-  updateBookingStatus,
+// ---------------------------------------------------------
+// ADMIN BOOKING NOTES
+// ---------------------------------------------------------
+
+export const updateBookingNotes = async (
+  req,
+  res
+) => {
+  assertId(
+    req.params.id,
+    "booking ID"
+  );
+
+  requireBody(req.body);
+
+  if (
+    !isValidString(
+      req.body.adminNotes,
+      {
+        max: 1000,
+      }
+    )
+  ) {
+    throw ApiError.badRequest(
+      "Invalid administrator notes"
+    );
+  }
+
+  const booking =
+    await Booking.findByIdAndUpdate(
+      req.params.id,
+      {
+        $set: {
+          adminNotes:
+            req.body.adminNotes.trim(),
+        },
+
+        $inc: {
+          __v: 1,
+        },
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    );
+
+  if (!booking) {
+    throw ApiError.notFound(
+      "Booking not found"
+    );
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Booking notes updated",
+    data: booking,
+  });
+};
+
+// ---------------------------------------------------------
+// BOOKING SUMMARY
+// ---------------------------------------------------------
+
+export const getBookingSummary = async (
+  req,
+  res
+) => {
+  const today =
+    getHotelTodayUTC();
+
+  const tomorrow = new Date(
+    today.getTime() +
+      86400000
+  );
+
+  const [
+    byStatus,
+    arrivals,
+    departures,
+    occupied,
+  ] = await Promise.all([
+Booking.aggregate([
+  {
+    $project: {
+      effectiveStatus: {
+        $cond: [
+          {
+            $and: [
+              {
+                $eq: [
+                  "$status",
+                  "Pending",
+                ],
+              },
+              {
+                $ne: [
+                  {
+                    $ifNull: [
+                      "$expiresAt",
+                      null,
+                    ],
+                  },
+                  null,
+                ],
+              },
+              {
+                $lte: [
+                  "$expiresAt",
+                  new Date(),
+                ],
+              },
+            ],
+          },
+          "Expired",
+          "$status",
+        ],
+      },
+    },
+  },
+  {
+    $group: {
+      _id: "$effectiveStatus",
+      count: {
+        $sum: 1,
+      },
+    },
+  },
+]),
+
+    Booking.countDocuments({
+      status: "Confirmed",
+
+      checkIn: {
+        $gte: today,
+        $lt: tomorrow,
+      },
+    }),
+
+    Booking.countDocuments({
+      status: "Checked In",
+
+      checkOut: {
+        $gte: today,
+        $lt: tomorrow,
+      },
+    }),
+
+    Booking.countDocuments({
+      status: "Checked In",
+    }),
+  ]);
+
+  const statusCounts =
+    Object.fromEntries(
+      BOOKING_STATUSES.map(
+        (status) => [
+          status,
+          0,
+        ]
+      )
+    );
+
+  for (const item of byStatus) {
+    statusCounts[item._id] =
+      item.count;
+  }
+
+  return res.status(200).json({
+    success: true,
+
+    data: {
+      statusCounts,
+      arrivalsToday: arrivals,
+      departuresToday: departures,
+      occupiedRooms: occupied,
+    },
+  });
 };

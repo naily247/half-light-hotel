@@ -9,6 +9,8 @@ import connectDB, {
 import Room from "../models/Room.js";
 import RoomType from "../models/RoomType.js";
 import Booking from "../models/Booking.js";
+import accommodationCatalog from
+  "../config/accommodationCatalog.js";
 
 // ---------------------------------------------------------
 // COMMAND OPTIONS
@@ -21,118 +23,16 @@ const shouldApply =
 // BASE ROOM AMENITIES
 // ---------------------------------------------------------
 
-const commonAmenities = [
-  "WiFi",
-  "Air Conditioning",
-  "Smart TV",
-  "Private Bathroom",
-  "Rain Shower",
-  "Tea/Coffee",
-  "Mini Fridge",
-  "Safe",
-  "Workspace",
-  "Hair Dryer",
-  "Toiletries",
-  "Housekeeping",
-];
-
-// ---------------------------------------------------------
-// INITIAL ACCOMMODATION INVENTORY
-// ---------------------------------------------------------
-
-const roomTypeDefinitions = [
-  {
-    name: "The Standard",
-    slug: "the-standard",
-
-    description:
-      "A refined and comfortable room designed for a calm, contemporary stay at Half Light.",
-
-    capacity: 2,
-    bedType: "Queen",
-    roomSize: 25,
-    pricePerNight: 24000,
-
-    amenities: commonAmenities,
-    images: [],
-    featured: false,
-    isActive: true,
-
-    inventory: [
-      "101", "102", "103", "104",
-      "105", "106", "107", "108",
-      "109", "110", "201", "202",
-    ],
-  },
-
-  {
-    name: "The Corner",
-    slug: "the-corner",
-
-    description:
-      "A spacious corner room with added privacy and a generous layout for a relaxed stay.",
-
-    capacity: 2,
-    bedType: "King",
-    roomSize: 31,
-    pricePerNight: 31500,
-
-    amenities: commonAmenities,
-    images: [],
-    featured: true,
-    isActive: true,
-
-    inventory: [
-      "203", "204", "205", "206",
-      "207", "208", "209", "210",
-    ],
-  },
-
-  {
-    name: "The Studio",
-    slug: "the-studio",
-
-    description:
-      "A larger studio-style room with flexible sleeping space for couples, friends, or small families.",
-
-    capacity: 3,
-    bedType: "King + Sofa Bed",
-    roomSize: 38,
-    pricePerNight: 42000,
-
-    amenities: commonAmenities,
-    images: [],
-    featured: true,
-    isActive: true,
-
-    inventory: [
-      "301", "302", "303",
-      "304", "305", "306",
-    ],
-  },
-
-  {
-    name: "Half Light Suite",
-    slug: "half-light-suite",
-
-    description:
-      "The hotel's most spacious accommodation, offering an elevated Half Light stay with additional living space.",
-
-    capacity: 4,
-    bedType: "King + Sofa Bed",
-    roomSize: 52,
-    pricePerNight: 58000,
-
-    amenities: commonAmenities,
-    images: [],
-    featured: true,
-    isActive: true,
-
-    inventory: [
-      "307", "308",
-    ],
-  },
-];
+const roomTypeDefinitions =
+  accommodationCatalog.map(
+    ({
+      legacySlug,
+      ...definition
+    }) => ({
+      ...definition,
+      images: [],
+    })
+  );
 
 // ---------------------------------------------------------
 // DATABASE INVENTORY STATUS

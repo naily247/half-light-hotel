@@ -30,6 +30,12 @@ import authRoutes from "./routes/authRoutes.js";
 import roomRoutes from "./routes/roomRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 
+import guestRoutes from
+  "./routes/guestRoutes.js";
+
+import housekeepingRoutes from
+  "./routes/housekeepingRoutes.js";
+
 import diningReservationRoutes from "./routes/diningReservationRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
 
@@ -199,6 +205,16 @@ app.use("/api", (req, res, next) => {
   app.use("/api/rooms", roomRoutes);
 
   app.use("/api/bookings", bookingRoutes);
+
+  app.use(
+  "/api/guests",
+  guestRoutes
+);
+
+app.use(
+  "/api/housekeeping",
+  housekeepingRoutes
+);
 
   // -------------------------------------------------------
   // DINING AND CULINARY SERVICES

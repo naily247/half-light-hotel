@@ -1,91 +1,84 @@
 import Booking from "../models/Booking.js";
-import Room from "../models/Room.js";
 
-const BLOCKING_BOOKING_STATUSES = [
-  "Pending",
-  "Confirmed",
-  "Checked In",
-];
+import {
+  BLOCKING_BOOKING_STATUSES,
+  getActiveBookingFilter,
+  getOperationalRooms,
+  getAvailableRooms,
+} from "../services/inventoryService.js";
 
-/**
- * Check whether two stay periods overlap.
- *
- * existingCheckIn < requestedCheckOut
- * AND
- * existingCheckOut > requestedCheckIn
- */
-const getOverlappingBookings = async (
+export const getOverlappingBookings = async (
   roomTypeId,
   checkIn,
-  checkOut
+  checkOut,
+  session = null
 ) => {
-  const requestedCheckIn = new Date(checkIn);
-  const requestedCheckOut = new Date(checkOut);
-
   return Booking.find({
     roomType: roomTypeId,
-    status: { $in: BLOCKING_BOOKING_STATUSES },
-    checkIn: { $lt: requestedCheckOut },
-    checkOut: { $gt: requestedCheckIn },
-  });
+
+    $and: [
+      getActiveBookingFilter(),
+
+      {
+        $or: [
+          {
+            checkIn: {
+              $lt: new Date(checkOut),
+            },
+
+            checkOut: {
+              $gt: new Date(checkIn),
+            },
+          },
+
+          {
+            status: "Checked In",
+
+            checkIn: {
+              $lt: new Date(checkOut),
+            },
+          },
+        ],
+      },
+    ],
+  }).session(session);
 };
 
-/**
- * Returns all operational physical rooms belonging to a room type.
- *
- * Maintenance and Inactive rooms are not sellable inventory.
- */
-const getOperationalRooms = async (roomTypeId) => {
-  return Room.find({
-    roomType: roomTypeId,
-    status: "Available",
-  }).sort({ roomNumber: 1 });
-};
-
-/**
- * Calculates sellable inventory for a room type.
- *
- * Every overlapping blocking booking consumes one room from the
- * room type's inventory, even if a physical room has not yet been
- * assigned to that booking.
- */
-const getAvailableRoomCount = async (
+export const getAvailableRoomCount = async (
   roomTypeId,
   checkIn,
-  checkOut
+  checkOut,
+  options = {}
 ) => {
-  const [operationalRooms, overlappingBookings] = await Promise.all([
-    getOperationalRooms(roomTypeId),
-    getOverlappingBookings(roomTypeId, checkIn, checkOut),
-  ]);
+  const rooms =
+    await getAvailableRooms(
+      roomTypeId,
+      checkIn,
+      checkOut,
+      options
+    );
 
-  const availableCount =
-    operationalRooms.length - overlappingBookings.length;
-
-  return Math.max(availableCount, 0);
+  return rooms.length;
 };
 
-/**
- * Returns whether at least one room of the requested type is available.
- */
-const isRoomTypeAvailable = async (
+export const isRoomTypeAvailable = async (
   roomTypeId,
   checkIn,
-  checkOut
+  checkOut,
+  options = {}
 ) => {
-  const availableCount = await getAvailableRoomCount(
-    roomTypeId,
-    checkIn,
-    checkOut
-  );
+  const count =
+    await getAvailableRoomCount(
+      roomTypeId,
+      checkIn,
+      checkOut,
+      options
+    );
 
-  return availableCount > 0;
+  return count > 0;
 };
 
 export {
   BLOCKING_BOOKING_STATUSES,
-  getOverlappingBookings,
   getOperationalRooms,
-  getAvailableRoomCount,
-  isRoomTypeAvailable,
 };
