@@ -6721,3 +6721,805 @@ and (min-width: 851px) {
     margin-left: 0;
   }
 }
+
+/* =========================================================
+   EVENT QUOTATIONS — REGISTER
+   ========================================================= */
+
+.ha-event-quotation-register {
+  min-width: 0;
+}
+
+.ha-event-quotation-register .ha-table {
+  min-width: 1120px;
+}
+
+.ha-event-quotation-register .ha-table td {
+  padding-block: 16px;
+}
+
+.ha-quotation-short-reference {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   SELECTED ENQUIRY CONTEXT
+   ========================================================= */
+
+.ha-quotation-filter-context {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-left: 3px solid var(--ha-accent);
+  border-radius: 9px;
+}
+
+.ha-quotation-filter-icon,
+.ha-quotation-inquiry-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 9px;
+  background: var(--ha-muted-surface);
+  color: var(--ha-accent);
+}
+
+.ha-quotation-filter-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-quotation-filter-identity > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-quotation-filter-identity > strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-filter-identity > small {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   ENQUIRY PICKER
+   ========================================================= */
+
+.ha-quotation-inquiry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.hl-admin .ha-quotation-inquiry-option {
+  display: grid;
+  grid-template-columns:
+    44px minmax(160px, 1.8fr)
+    minmax(105px, 0.9fr) 55px auto 18px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+  color: var(--ha-text);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.hl-admin .ha-quotation-inquiry-option:hover:not(:disabled) {
+  background: var(--ha-muted-surface);
+  border-color: var(--ha-accent);
+}
+
+.hl-admin .ha-quotation-inquiry-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ha-quotation-inquiry-option > svg:last-child {
+  color: var(--ha-accent);
+}
+
+.ha-quotation-inquiry-option
+.ha-quotation-inquiry-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.ha-quotation-inquiry-identity {
+  min-width: 0;
+}
+
+.ha-quotation-inquiry-identity > strong,
+.ha-quotation-inquiry-identity > span,
+.ha-quotation-inquiry-identity > small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-inquiry-identity > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ha-quotation-inquiry-identity > span {
+  margin-top: 5px;
+  color: var(--ha-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-quotation-inquiry-identity > small {
+  margin-top: 3px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-inquiry-date > span,
+.ha-quotation-inquiry-guests > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-inquiry-date > strong,
+.ha-quotation-inquiry-guests > strong {
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ha-quotation-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  text-align: center;
+  color: var(--ha-muted);
+}
+
+.ha-quotation-empty > svg {
+  color: var(--ha-accent);
+}
+
+.ha-quotation-empty > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+}
+
+.hl-admin .ha-quotation-empty > p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================================
+   QUOTATION EDITOR — CONTEXT
+   ========================================================= */
+
+.ha-event-quotation-create-modal .ha-dialog-form,
+.ha-event-quotation-detail-modal .ha-dialog-form {
+  gap: 15px;
+}
+
+.ha-quotation-context {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 1.4fr)
+    repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 9px;
+}
+
+.ha-quotation-context-identity {
+  min-width: 0;
+}
+
+.ha-quotation-context-identity > span,
+.ha-quotation-context-identity > strong,
+.ha-quotation-context-identity > small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-context-identity > span {
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-context-identity > strong {
+  margin-top: 5px;
+  color: var(--ha-heading);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ha-quotation-context-identity > small {
+  margin-top: 4px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+/* =========================================================
+   ITEMIZED QUOTATION EDITOR
+   ========================================================= */
+
+.ha-quotation-items-scroll {
+  max-height: 245px;
+  overflow: auto;
+}
+
+.ha-quotation-items-table {
+  min-width: 660px;
+}
+
+.ha-quotation-item-heading,
+.ha-quotation-item-row {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 2fr)
+    minmax(70px, 0.65fr)
+    minmax(120px, 1fr)
+    minmax(130px, 1fr)
+    36px;
+  align-items: center;
+  gap: 10px;
+}
+
+.ha-quotation-item-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 0;
+  background: var(--ha-surface);
+  border-bottom: 1px solid var(--ha-border);
+  color: var(--ha-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ha-quotation-item-row {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ha-border);
+}
+
+.hl-admin .ha-quotation-item-row > input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 9px 10px;
+  background: var(--ha-surface);
+  color: var(--ha-text);
+  border: 1px solid var(--ha-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.hl-admin .ha-quotation-item-row > input:focus {
+  border-color: var(--ha-accent);
+}
+
+.ha-quotation-item-row > input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-item-amount {
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.hl-admin .ha-quotation-remove-item {
+  color: #873d37;
+}
+
+[data-theme="afterglow"] .ha-quotation-remove-item {
+  color: #efb1a6;
+}
+
+.ha-quotation-item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* =========================================================
+   LIVE PRICING BREAKDOWN
+   ========================================================= */
+
+.ha-quotation-pricing {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-quotation-pricing > div:first-child > p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.ha-quotation-price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ha-quotation-price-breakdown > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ha-quotation-price-breakdown > div > span {
+  color: var(--ha-muted);
+  font-size: 13px;
+}
+
+.ha-quotation-price-breakdown > div > strong {
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-price-breakdown
+.ha-quotation-total {
+  margin-top: 2px;
+  padding-top: 13px;
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-quotation-price-breakdown
+.ha-quotation-total > span {
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-quotation-price-breakdown
+.ha-quotation-total > strong {
+  color: var(--ha-accent);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   QUOTATION REVIEW
+   ========================================================= */
+
+.ha-quotation-review-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ha-quotation-review-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.ha-quotation-review-summary > div > span {
+  color: var(--ha-muted);
+  font-size: 13px;
+}
+
+.ha-quotation-review-summary > div > strong {
+  color: var(--ha-heading);
+  font-size: 13px;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-review-total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block: 18px;
+  padding: 17px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-quotation-review-total > span {
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-quotation-review-total > strong {
+  color: var(--ha-heading);
+  font-size: 25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-admin .ha-quotation-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+  color: var(--ha-text);
+  cursor: pointer;
+}
+
+.hl-admin .ha-quotation-confirmation > input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--ha-accent);
+}
+
+.ha-quotation-confirmation > span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   QUOTATION DETAILS — IDENTITY
+   ========================================================= */
+
+.ha-quotation-detail-context {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-quotation-detail-context > div {
+  min-width: 0;
+}
+
+.ha-quotation-detail-context > div > span:first-child {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-quotation-detail-context > div > strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-reference {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   STORED QUOTATION BREAKDOWN
+   ========================================================= */
+
+.ha-quotation-breakdown-scroll {
+  max-height: 230px;
+  overflow: auto;
+}
+
+.ha-quotation-breakdown-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ha-quotation-breakdown-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 12px;
+  background: var(--ha-muted-surface);
+  color: var(--ha-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.ha-quotation-breakdown-table td {
+  padding: 12px;
+  color: var(--ha-text);
+  border-bottom: 1px solid var(--ha-border);
+  line-height: 1.6;
+}
+
+.ha-quotation-breakdown-table th:first-child,
+.ha-quotation-breakdown-table td:first-child {
+  width: 40%;
+  overflow-wrap: anywhere;
+}
+
+.ha-quotation-breakdown-table th:not(:first-child),
+.ha-quotation-breakdown-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-breakdown-table td > strong {
+  color: var(--ha-heading);
+  font-weight: 600;
+}
+
+.ha-quotation-terms-text {
+  max-height: 155px;
+  overflow-y: auto;
+  color: var(--ha-text);
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   QUOTATION REVISION HISTORY
+   ========================================================= */
+
+.ha-quotation-revisions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ha-quotation-revision-card {
+  padding: 13px;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-quotation-revision-card--current {
+  background: var(--ha-muted-surface);
+  border-left: 3px solid var(--ha-accent);
+}
+
+.ha-quotation-revision-top,
+.ha-quotation-revision-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ha-quotation-revision-top > div {
+  min-width: 0;
+}
+
+.ha-quotation-revision-top > div > strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ha-quotation-revision-top > div > span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ha-quotation-revision-bottom {
+  margin-top: 10px;
+}
+
+.ha-quotation-revision-bottom > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-quotation-revision-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORT
+   ========================================================= */
+
+@media (max-height: 850px) and (min-width: 851px) {
+
+  .ha-event-quotation-create-modal .ha-dialog-form,
+  .ha-event-quotation-detail-modal .ha-dialog-form {
+    gap: 12px;
+  }
+
+  .ha-event-quotation-create-modal .ha-dialog-section,
+  .ha-event-quotation-detail-modal .ha-dialog-section {
+    padding: 15px;
+  }
+
+  .ha-quotation-context {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .ha-quotation-items-scroll {
+    max-height: 185px;
+  }
+
+  .ha-quotation-breakdown-scroll {
+    max-height: 180px;
+  }
+
+  .ha-quotation-pricing {
+    gap: 18px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .ha-quotation-price-breakdown {
+    gap: 9px;
+  }
+
+  .ha-quotation-review-total {
+    margin-block: 12px;
+    padding: 13px;
+  }
+
+  .ha-quotation-terms-text {
+    max-height: 115px;
+  }
+
+  .ha-event-quotation-create-modal .ha-modal-body,
+  .ha-event-quotation-detail-modal .ha-modal-body {
+    padding-block: 15px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE QUOTATION WORKSPACE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .ha-quotation-context,
+  .ha-quotation-detail-context {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hl-admin .ha-quotation-inquiry-option {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .ha-quotation-inquiry-date,
+  .ha-quotation-inquiry-guests {
+    grid-column: 2;
+  }
+
+  .ha-quotation-inquiry-option > svg:last-child {
+    display: none;
+  }
+
+  .ha-quotation-filter-context {
+    flex-wrap: wrap;
+  }
+
+  .ha-quotation-filter-context > button {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .ha-quotation-pricing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-quotation-context,
+  .ha-quotation-detail-context {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .ha-quotation-price-breakdown
+  .ha-quotation-total > strong {
+    font-size: 20px;
+  }
+
+  .ha-quotation-review-total > strong {
+    font-size: 21px;
+  }
+
+  .ha-quotation-filter-identity > strong {
+    font-size: 17px;
+  }
+
+  .ha-event-quotation-create-modal
+  .ha-event-dialog-actions > .ha-operation-actions {
+    width: 100%;
+  }
+
+  .ha-event-quotation-create-modal
+  .ha-event-dialog-actions > .ha-operation-actions > button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .ha-quotation-context,
+  .ha-quotation-detail-context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-quotation-filter-context > button {
+    width: 100%;
+  }
+
+  .ha-quotation-revision-pagination > button {
+    padding-inline: 10px;
+  }
+}
