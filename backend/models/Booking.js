@@ -108,17 +108,93 @@ const bookingSchema = new mongoose.Schema(
       min: 0,
     },
 
-    totalAmount: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
+totalAmount: {
+  type: Number,
+  required: true,
+  min: 0,
+},
 
-    currency: {
-      type: String,
-      enum: ["LKR"],
-      default: "LKR",
+offerSnapshot: {
+  type: new mongoose.Schema(
+    {
+      offer: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Offer",
+        required: true,
+      },
+
+      name: {
+        type: String,
+        required: true,
+      },
+
+      slug: {
+        type: String,
+        required: true,
+      },
+
+      pricingType: {
+        type: String,
+        enum: [
+          "Percentage Discount",
+          "Fixed Discount",
+        ],
+        required: true,
+      },
+
+      discountValue: {
+        type: Number,
+        required: true,
+        min: 0,
+      },
+
+      originalSubtotalMinor: {
+        type: Number,
+        required: true,
+        min: 0,
+        validate: Number.isSafeInteger,
+      },
+
+      discountMinor: {
+        type: Number,
+        required: true,
+        min: 0,
+        validate: Number.isSafeInteger,
+      },
+
+      terms: {
+        type: String,
+        default: "",
+      },
+
+      validFrom: {
+        type: Date,
+        required: true,
+      },
+
+      validUntil: {
+        type: Date,
+        required: true,
+      },
+
+      appliedAt: {
+        type: Date,
+        required: true,
+      },
     },
+    {
+      _id: false,
+    }
+  ),
+
+  default: null,
+},
+
+currency: {
+  type: String,
+  enum: ["LKR"],
+  default: "LKR",
+},
 
     status: {
       type: String,
