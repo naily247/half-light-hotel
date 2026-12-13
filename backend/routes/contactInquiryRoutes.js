@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -7,36 +6,49 @@ import {
   getContactInquiryById,
   updateContactInquiry,
   deleteContactInquiry,
+  restoreContactInquiry,
+  getContactSummary,
 } from "../controllers/contactInquiryController.js";
 
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  protect,
+} from "../middleware/authMiddleware.js";
+
+import {
+  requireAdmin,
+} from "../middleware/authorizeMiddleware.js";
 
 const router = express.Router();
 
-// ---------------------------------------------------------
-// PUBLIC ROUTES
-// ---------------------------------------------------------
+router.post(
+  "/",
+  createContactInquiry
+);
 
-// Submit a contact inquiry
-router.post("/", createContactInquiry);
+router.use(
+  protect,
+  requireAdmin
+);
 
-// ---------------------------------------------------------
-// PROTECTED ADMIN ROUTES
-// ---------------------------------------------------------
+router.get(
+  "/",
+  getContactInquiries
+);
 
-// All routes below require authenticated admin access
-router.use(protect);
+router.get(
+  "/summary",
+  getContactSummary
+);
 
-// Get all inquiries with filtering, search and pagination
-router.get("/", getContactInquiries);
+router.patch(
+  "/:id/restore",
+  restoreContactInquiry
+);
 
-// Get a single inquiry
-router.get("/:id", getContactInquiryById);
-
-// Update inquiry status and admin notes
-router.patch("/:id", updateContactInquiry);
-
-// Permanently delete an inquiry
-router.delete("/:id", deleteContactInquiry);
+router
+  .route("/:id")
+  .get(getContactInquiryById)
+  .patch(updateContactInquiry)
+  .delete(deleteContactInquiry);
 
 export default router;

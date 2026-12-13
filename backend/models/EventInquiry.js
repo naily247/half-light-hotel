@@ -89,9 +89,23 @@ const eventInquirySchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    assignedTo: {
+      type: String,
+      trim: true,
+      maxlength: 100,
+      default: "",
+    },
+
+    quotationVersion:{
+      type: Number,
+      default: 0,
+      select: false,
+    }
   },
   {
     timestamps: true,
+    optimisticCurrency: true,
   }
 );
 

@@ -1,289 +1,462 @@
+import ContactInquiry, {
+  CONTACT_CATEGORIES,
+} from "../models/ContactInquiry.js";
 
-import mongoose from "mongoose";
-import ContactInquiry from "../models/ContactInquiry.js";
+import ApiError from "../utils/ApiError.js";
 
-const VALID_STATUSES = ["New", "In Progress", "Resolved"];
+import {
+  isValidEmail,
+  isValidPhone,
+  normalizeEmail,
+  normalizePhone,
+  escapeRegex,
+} from "../utils/validation.js";
 
-const isValidId = (id) => mongoose.isValidObjectId(id);
+import {
+  getPagination,
+  paginateModel,
+} from "../utils/pagination.js";
 
-const normalizeText = (value) =>
-  typeof value === "string" ? value.trim() : "";
+import {
+  readBody,
+  requireId,
+  readString,
+  readEnum,
+  readBooleanQuery,
+} from "../utils/serviceValidation.js";
 
-const escapeRegex = (value) =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const STATUSES = [
+  "New",
+  "In Progress",
+  "Resolved",
+];
 
-// PUBLIC: Submit a contact inquiry
-export const createContactInquiry = async (req, res) => {
-  try {
-    const { name, email, phone, subject, message } = req.body;
+export const createContactInquiry =
+  async (req, res) => {
+    const input = readBody(req.body, [
+      "name",
+      "email",
+      "phone",
+      "subject",
+      "message",
+      "category",
+    ]);
 
-    if (
-      !normalizeText(name) ||
-      !normalizeText(email) ||
-      !normalizeText(subject) ||
-      !normalizeText(message)
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Name, email, subject and message are required",
-      });
+    const name = readString(
+      input.name,
+      "name",
+      1,
+      100
+    );
+
+    if (!isValidEmail(input.email)) {
+      throw ApiError.badRequest(
+        "A valid email address is required"
+      );
     }
 
-    const inquiry = await ContactInquiry.create({
-      name,
-      email,
-      phone: phone ?? "",
-      subject,
-      message,
-    });
+    let phone = "";
 
-    return res.status(201).json({
+    if (
+      input.phone !== undefined &&
+      input.phone !== null &&
+      input.phone !== ""
+    ) {
+      if (!isValidPhone(input.phone)) {
+        throw ApiError.badRequest(
+          "Invalid phone number"
+        );
+      }
+
+      phone = normalizePhone(
+        input.phone
+      );
+    }
+
+    const inquiry =
+      await ContactInquiry.create({
+        name,
+
+        email:
+          normalizeEmail(input.email),
+
+        phone,
+
+        subject: readString(
+          input.subject,
+          "subject",
+          1,
+          150
+        ),
+
+        message: readString(
+          input.message,
+          "message",
+          1,
+          3000
+        ),
+
+        category: readEnum(
+          input.category ?? "General",
+          CONTACT_CATEGORIES,
+          "inquiry category"
+        ),
+      });
+
+    res.status(201).json({
       success: true,
-      message: "Your message has been received successfully",
+
+      message:
+        "Your message has been received successfully",
+
       data: {
         id: inquiry._id,
         status: inquiry.status,
         createdAt: inquiry.createdAt,
       },
     });
-  } catch (error) {
-    if (error.name === "ValidationError") {
-      return res.status(400).json({
-        success: false,
-        message: error.message,
-      });
-    }
+  };
 
-    console.error("Create contact inquiry error:", error);
+export const getContactInquiries =
+  async (req, res) => {
+    const filter = {
+      archivedAt: null,
+    };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to submit your message",
-    });
-  }
-};
-
-// ADMIN: List inquiries with filters and pagination
-export const getContactInquiries = async (req, res) => {
-  try {
-    const { status, search } = req.query;
-
-    const page = Math.max(
-      1,
-      Number.parseInt(req.query.page, 10) || 1
-    );
-
-    const limit = Math.min(
-      100,
-      Math.max(1, Number.parseInt(req.query.limit, 10) || 10)
-    );
-
-    const filter = {};
-
-    if (status && status !== "All") {
-      if (!VALID_STATUSES.includes(status)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid inquiry status",
-        });
-      }
-
-      filter.status = status;
-    }
-
-    if (typeof search === "string" && search.trim()) {
-      const pattern = escapeRegex(search.trim().slice(0, 100));
-
-      filter.$or = [
-        { name: { $regex: pattern, $options: "i" } },
-        { email: { $regex: pattern, $options: "i" } },
-        { subject: { $regex: pattern, $options: "i" } },
-        { message: { $regex: pattern, $options: "i" } },
-      ];
-    }
-
-    const [inquiries, total] = await Promise.all([
-      ContactInquiry.find(filter)
-        .sort({ createdAt: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit)
-        .lean(),
-      ContactInquiry.countDocuments(filter),
-    ]);
-
-    return res.status(200).json({
-      success: true,
-      data: inquiries,
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
-      },
-    });
-  } catch (error) {
-    console.error("Get contact inquiries error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve contact inquiries",
-    });
-  }
-};
-
-// ADMIN: View one inquiry
-export const getContactInquiryById = async (req, res) => {
-  try {
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid inquiry ID",
-      });
-    }
-
-    const inquiry = await ContactInquiry.findById(req.params.id);
-
-    if (!inquiry) {
-      return res.status(404).json({
-        success: false,
-        message: "Contact inquiry not found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      data: inquiry,
-    });
-  } catch (error) {
-    console.error("Get contact inquiry error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve contact inquiry",
-    });
-  }
-};
-
-// ADMIN: Update status and internal notes
-export const updateContactInquiry = async (req, res) => {
-  try {
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid inquiry ID",
-      });
-    }
-
-    const { status, adminNotes } = req.body;
-
-    if (status === undefined && adminNotes === undefined) {
-      return res.status(400).json({
-        success: false,
-        message: "Provide a status or admin notes to update",
-      });
-    }
+    const {
+      status,
+      search,
+      category,
+      archived,
+    } = req.query;
 
     if (
       status !== undefined &&
-      !VALID_STATUSES.includes(status)
+      status !== "All"
     ) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid inquiry status",
-      });
+      filter.status = readEnum(
+        status,
+        STATUSES,
+        "inquiry status"
+      );
     }
 
-    if (
-      adminNotes !== undefined &&
-      typeof adminNotes !== "string"
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Admin notes must be text",
-      });
-    }
+    if (category !== undefined) {
+      readEnum(
+        category,
+        CONTACT_CATEGORIES,
+        "inquiry category"
+      );
 
-    const inquiry = await ContactInquiry.findById(req.params.id);
-
-    if (!inquiry) {
-      return res.status(404).json({
-        success: false,
-        message: "Contact inquiry not found",
-      });
-    }
-
-    if (status !== undefined) {
-      inquiry.status = status;
-
-      if (status === "Resolved") {
-        inquiry.resolvedAt =
-          inquiry.status === "Resolved" && inquiry.resolvedAt
-            ? inquiry.resolvedAt
-            : new Date();
+      if (category === "General") {
+        filter.$and = [
+          {
+            $or: [
+              { category: "General" },
+              { category: null },
+            ],
+          },
+        ];
       } else {
-        inquiry.resolvedAt = null;
+        filter.category = category;
       }
     }
 
-    if (adminNotes !== undefined) {
-      inquiry.adminNotes = adminNotes;
+    if (archived !== undefined) {
+      const value = readBooleanQuery(
+        archived,
+        "archive filter"
+      );
+
+      if (value) {
+        filter.archivedAt = {
+          $ne: null,
+        };
+      }
+    }
+
+    if (search !== undefined) {
+      const regex = new RegExp(
+        escapeRegex(
+          readString(
+            search,
+            "search",
+            1,
+            100
+          )
+        ),
+        "i"
+      );
+
+      filter.$or = [
+        { name: regex },
+        { email: regex },
+        { subject: regex },
+        { message: regex },
+      ];
+    }
+
+    const result = await paginateModel({
+      model: ContactInquiry,
+      filter,
+
+      pagination:
+        getPagination(req.query, {
+          defaultLimit: 10,
+        }),
+    });
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
+      success: true,
+
+      data: result.data.map(
+        (item) => ({
+          ...item,
+
+          category:
+            item.category ?? "General",
+
+          assignedTo:
+            item.assignedTo ?? "",
+        })
+      ),
+
+      pagination:
+        result.pagination,
+    });
+  };
+
+export const getContactInquiryById =
+  async (req, res) => {
+    requireId(req.params.id);
+
+    const data =
+      await ContactInquiry.findById(
+        req.params.id
+      );
+
+    if (!data) {
+      throw ApiError.notFound(
+        "Contact inquiry not found"
+      );
+    }
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
+      success: true,
+      data,
+    });
+  };
+
+export const updateContactInquiry =
+  async (req, res) => {
+    requireId(req.params.id);
+
+    const input = readBody(req.body, [
+      "status",
+      "adminNotes",
+      "assignedTo",
+      "category",
+    ]);
+
+    if (!Object.keys(input).length) {
+      throw ApiError.badRequest(
+        "No inquiry changes supplied"
+      );
+    }
+
+    const inquiry =
+      await ContactInquiry.findOne({
+        _id: req.params.id,
+        archivedAt: null,
+      });
+
+    if (!inquiry) {
+      throw ApiError.notFound(
+        "Active contact inquiry not found"
+      );
+    }
+
+    if (input.status !== undefined) {
+      const status = readEnum(
+        input.status,
+        STATUSES,
+        "inquiry status"
+      );
+
+      if (
+        status !== inquiry.status
+      ) {
+        inquiry.status = status;
+
+        inquiry.resolvedAt =
+          status === "Resolved"
+            ? new Date()
+            : null;
+      }
+    }
+
+    if (
+      input.adminNotes !== undefined
+    ) {
+      inquiry.adminNotes =
+        readString(
+          input.adminNotes,
+          "administrator notes",
+          0,
+          2000
+        );
+    }
+
+    if (
+      input.assignedTo !== undefined
+    ) {
+      inquiry.assignedTo =
+        readString(
+          input.assignedTo,
+          "staff assignment",
+          0,
+          100
+        );
+    }
+
+    if (input.category !== undefined) {
+      inquiry.category = readEnum(
+        input.category,
+        CONTACT_CATEGORIES,
+        "inquiry category"
+      );
     }
 
     await inquiry.save();
 
-    return res.status(200).json({
+    res.json({
       success: true,
-      message: "Contact inquiry updated successfully",
+      message: "Contact inquiry updated",
       data: inquiry,
     });
-  } catch (error) {
-    if (error.name === "ValidationError") {
-      return res.status(400).json({
-        success: false,
-        message: error.message,
-      });
-    }
+  };
 
-    console.error("Update contact inquiry error:", error);
+export const deleteContactInquiry =
+  async (req, res) => {
+    requireId(req.params.id);
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to update contact inquiry",
-    });
-  }
-};
-
-// ADMIN: Delete an inquiry
-export const deleteContactInquiry = async (req, res) => {
-  try {
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid inquiry ID",
-      });
-    }
-
-    const inquiry = await ContactInquiry.findByIdAndDelete(
-      req.params.id
-    );
+    const inquiry =
+      await ContactInquiry.findOneAndUpdate(
+        {
+          _id: req.params.id,
+          archivedAt: null,
+          status: "Resolved",
+        },
+        {
+          $set: {
+            archivedAt: new Date(),
+          },
+          $inc: { __v: 1 },
+        },
+        {
+          returnDocument: "after",
+        }
+      );
 
     if (!inquiry) {
-      return res.status(404).json({
-        success: false,
-        message: "Contact inquiry not found",
-      });
+      throw ApiError.conflict(
+        "Only active, resolved inquiries can be archived"
+      );
     }
 
-    return res.status(200).json({
+    res.json({
       success: true,
-      message: "Contact inquiry deleted successfully",
+      message: "Contact inquiry archived",
     });
-  } catch (error) {
-    console.error("Delete contact inquiry error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to delete contact inquiry",
+export const restoreContactInquiry =
+  async (req, res) => {
+    requireId(req.params.id);
+
+    const data =
+      await ContactInquiry.findOneAndUpdate(
+        {
+          _id: req.params.id,
+
+          archivedAt: {
+            $ne: null,
+          },
+        },
+        {
+          $set: {
+            archivedAt: null,
+          },
+
+          $inc: { __v: 1 },
+        },
+        {
+          returnDocument: "after",
+        }
+      );
+
+    if (!data) {
+      throw ApiError.notFound(
+        "Archived inquiry not found"
+      );
+    }
+
+    res.json({
+      success: true,
+      message: "Contact inquiry restored",
+      data,
     });
-  }
-};
+  };
+
+export const getContactSummary =
+  async (req, res) => {
+    const [
+      grouped,
+      archived,
+    ] = await Promise.all([
+      ContactInquiry.aggregate([
+        {
+          $match: {
+            archivedAt: null,
+          },
+        },
+        {
+          $group: {
+            _id: "$status",
+            count: { $sum: 1 },
+          },
+        },
+      ]),
+
+      ContactInquiry.countDocuments({
+        archivedAt: {
+          $ne: null,
+        },
+      }),
+    ]);
+
+    const statusCounts =
+      Object.fromEntries(
+        STATUSES.map(
+          (status) => [status, 0]
+        )
+      );
+
+    for (const item of grouped) {
+      statusCounts[item._id] =
+        item.count;
+    }
+
+    res.json({
+      success: true,
+
+      data: {
+        statusCounts,
+        archived,
+      },
+    });
+  };

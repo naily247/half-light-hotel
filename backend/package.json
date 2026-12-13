@@ -9,7 +9,8 @@
   "test:watch": "node --test --watch tests/*.test.js",
   "seed:rooms": "node utils/seedRooms.js",
   "seed:admin": "node utils/seedAdmin.js",
-  "seed:dining": "node utils/seedDiningServices.js"
+  "seed:dining": "node utils/seedDiningServices.js",
+  "seed:events": "node utils/seedEventsOffers.js"
 },
   "keywords": [],
   "author": "",

@@ -4,6 +4,19 @@ import mongoose from "mongoose";
 import EventInquiry from "../models/EventInquiry.js";
 import EventSpace from "../models/EventSpace.js";
 
+import {
+  getHotelTodayUTC,
+} from "../utils/hotelDateTime.js";
+
+import {
+  getPagination,
+  paginateModel,
+} from "../utils/pagination.js";
+
+import {
+  readString,
+} from "../utils/serviceValidation.js";
+
 // ---------------------------------------------------------
 // CONSTANTS
 // ---------------------------------------------------------
@@ -49,17 +62,8 @@ const parseDate = (value) => {
   return date;
 };
 
-const todayUTC = () => {
-  const now = new Date();
-
-  return new Date(
-    Date.UTC(
-      now.getUTCFullYear(),
-      now.getUTCMonth(),
-      now.getUTCDate()
-    )
-  );
-};
+const todayUTC = () =>
+  getHotelTodayUTC();
 
 const validateFutureDate = (value, label) => {
   const date = parseDate(value);
@@ -190,7 +194,13 @@ const populateSpace = (query) =>
   );
 
 const handleError = (res, error, message) => {
-  console.error(message, error);
+  if (error.isOperational) {
+    return res.status(error.statusCode).json({
+      success: false,
+      message: error.message,
+      code: error.code,
+    });
+  }
 
   if (error.name === "ValidationError") {
     return res.status(400).json({
@@ -198,6 +208,17 @@ const handleError = (res, error, message) => {
       message: error.message,
     });
   }
+
+  if (error.name === "VersionError") {
+    return res.status(409).json({
+      success: false,
+      message:
+        "This inquiry has been modified. Refresh and try again.",
+      code: "CONFLICT",
+    });
+  }
+
+  console.error(message, error);
 
   return res.status(500).json({
     success: false,
@@ -363,17 +384,27 @@ export const getEventInquiries = async (req, res) => {
       ];
     }
 
-    const inquiries = await populateSpace(
-      EventInquiry.find(filter).sort({
-        createdAt: -1,
-      })
-    );
+    const result = await paginateModel({
+      model: EventInquiry,
+
+      filter,
+
+      populate: {
+        path: "eventSpace",
+        select:
+          "name slug capacity location startingPrice isActive",
+      },
+
+      pagination:
+        getPagination(req.query),
+    });
 
     return res.status(200).json({
       success: true,
-      count: inquiries.length,
-      data: inquiries,
+      count: result.data.length,
+      ...result,
     });
+
   } catch (error) {
     return handleError(res, error, "Unable to retrieve event inquiries");
   }
@@ -425,12 +456,20 @@ export const updateEventInquiry = async (req, res) => {
       });
     }
 
-    const { status, adminNotes } = req.body;
+    const {
+      status,
+      adminNotes,
+      assignedTo,
+    } = req.body;
 
-    if (status === undefined && adminNotes === undefined) {
+    if (
+      status === undefined &&
+      adminNotes === undefined &&
+      assignedTo === undefined
+    ) {
       return res.status(400).json({
         success: false,
-        message: "Provide a status or admin notes to update",
+        message: "Provide a status, admin notes or staff assignment to update",
       });
     }
 
@@ -493,6 +532,14 @@ export const updateEventInquiry = async (req, res) => {
       inquiry.adminNotes = adminNotes.trim();
     }
 
+    if (assignedTo !== undefined) {
+      inquiry.assignedTo = readString(
+        assignedTo,
+        "staff assignment",
+        0,
+        100
+      );
+    }
     await inquiry.save();
 
     await inquiry.populate(

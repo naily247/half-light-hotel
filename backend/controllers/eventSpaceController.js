@@ -2,6 +2,15 @@
 import mongoose from "mongoose";
 import EventSpace from "../models/EventSpace.js";
 
+import EventBooking from "../models/EventBooking.js";
+
+import ApiError from "../utils/ApiError.js";
+
+import {
+  lockEventSpace,
+  withInventoryTransaction,
+} from "../services/eventInventoryService.js";
+
 // ---------------------------------------------------------
 // HELPERS
 // ---------------------------------------------------------
@@ -172,6 +181,13 @@ const normalizeEventSpaceData = (data) => {
 };
 
 const handleError = (res, error, message) => {
+  if (error.isOperational) {
+  return res.status(error.statusCode).json({
+    success: false,
+    message: error.message,
+    code: error.code,
+  });
+}
   console.error(message, error);
 
   if (error.code === 11000) {
@@ -406,11 +422,78 @@ export const updateEventSpace = async (req, res) => {
       });
     }
 
-    const space = await EventSpace.findByIdAndUpdate(
-      req.params.id,
-      { $set: normalizeEventSpaceData(data) },
-      { returnDocument: "after", runValidators: true }
-    );
+const space =
+  await withInventoryTransaction(
+    async (session) => {
+      const current = await lockEventSpace(
+        req.params.id,
+        session
+      );
+
+      const changes =
+        normalizeEventSpaceData(data);
+
+      const activeFilter = {
+        eventSpace: current._id,
+
+        $or: [
+          {
+            status: "In Progress",
+          },
+          {
+            status: "Confirmed",
+            reservedUntil: {
+              $gt: new Date(),
+            },
+          },
+        ],
+      };
+
+      if (changes.isActive === false) {
+        const active =
+          await EventBooking.exists(
+            activeFilter
+          ).session(session);
+
+        if (active) {
+          throw ApiError.conflict(
+            "Resolve active event bookings before deactivating this venue"
+          );
+        }
+      }
+
+      if (
+        changes.capacity !== undefined &&
+        changes.capacity < current.capacity
+      ) {
+        const conflict =
+          await EventBooking.exists({
+            ...activeFilter,
+
+            expectedGuests: {
+              $gt: changes.capacity,
+            },
+          }).session(session);
+
+        if (conflict) {
+          throw ApiError.conflict(
+            "The proposed capacity is below an existing event's guest count"
+          );
+        }
+      }
+
+      Object.assign(
+        current,
+        changes
+      );
+
+      await current.save({
+        session,
+      });
+
+      return current;
+    }
+  );
 
     if (!space) {
       return res.status(404).json({
@@ -433,34 +516,16 @@ export const updateEventSpace = async (req, res) => {
 // ADMIN — DEACTIVATE EVENT SPACE
 // ---------------------------------------------------------
 
-export const deactivateEventSpace = async (req, res) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid event space ID",
-      });
-    }
+export const deactivateEventSpace = (
+  req,
+  res
+) => {
+  req.body = {
+    isActive: false,
+  };
 
-    const space = await EventSpace.findByIdAndUpdate(
-      req.params.id,
-      { $set: { isActive: false } },
-      { returnDocument: "after", runValidators: true }
-    );
-
-    if (!space) {
-      return res.status(404).json({
-        success: false,
-        message: "Event space not found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: "Event space deactivated successfully",
-      data: space,
-    });
-  } catch (error) {
-    return handleError(res, error, "Unable to deactivate event space");
-  }
+  return updateEventSpace(
+    req,
+    res
+  );
 };
