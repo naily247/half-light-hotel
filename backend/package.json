@@ -8,7 +8,8 @@
   "test": "node --test tests/*.test.js",
   "test:watch": "node --test --watch tests/*.test.js",
   "seed:rooms": "node utils/seedRooms.js",
-  "seed:admin": "node utils/seedAdmin.js"
+  "seed:admin": "node utils/seedAdmin.js",
+  "seed:dining": "node utils/seedDiningServices.js"
 },
   "keywords": [],
   "author": "",

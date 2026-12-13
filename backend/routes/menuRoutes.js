@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -10,34 +9,44 @@ import {
   deactivateMenuItem,
 } from "../controllers/menuController.js";
 
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  protect,
+} from "../middleware/authMiddleware.js";
+
+import {
+  requireAdmin,
+} from "../middleware/authorizeMiddleware.js";
 
 const router = express.Router();
 
-// ---------------------------------------------------------
-// PUBLIC ROUTES
-// ---------------------------------------------------------
+router.get(
+  "/",
+  getPublicMenu
+);
 
-// Browse available menu items
-router.get("/", getPublicMenu);
+router.get(
+  "/items/:id",
+  getPublicMenuItemById
+);
 
-// View a specific available menu item
-router.get("/items/:id", getPublicMenuItemById);
+router.use(
+  protect,
+  requireAdmin
+);
 
-// ---------------------------------------------------------
-// ADMIN ROUTES
-// ---------------------------------------------------------
+router.get(
+  "/admin",
+  getAdminMenu
+);
 
-// View all menu items, including unavailable dishes
-router.get("/admin", protect, getAdminMenu);
+router.post(
+  "/",
+  createMenuItem
+);
 
-// Create a new menu item
-router.post("/", protect, createMenuItem);
-
-// Update a menu item, including availability and pricing
-router.put("/:id", protect, updateMenuItem);
-
-// Deactivate a menu item without permanently deleting it
-router.delete("/:id", protect, deactivateMenuItem);
+router
+  .route("/:id")
+  .put(updateMenuItem)
+  .delete(deactivateMenuItem);
 
 export default router;

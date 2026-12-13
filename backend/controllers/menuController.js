@@ -1,444 +1,456 @@
+import MenuItem, {
+  MENU_CATEGORIES,
+  DIETARY_TAGS,
+} from "../models/MenuItem.js";
 
-import mongoose from "mongoose";
-import MenuItem from "../models/MenuItem.js";
+import DiningVenue from "../models/DiningVenue.js";
 
-const CATEGORIES = [
-  "Breakfast",
-  "Starters",
-  "Mains",
-  "Desserts",
-  "Beverages",
-];
+import ApiError from "../utils/ApiError.js";
 
-const DIETARY_TAGS = [
-  "Vegetarian",
-  "Vegan",
-  "Gluten-Free",
-  "Halal",
-];
+import {
+  isValidAmount,
+  escapeRegex,
+} from "../utils/validation.js";
+
+import {
+  getPagination,
+  paginateModel,
+} from "../utils/pagination.js";
+
+import {
+  readBody,
+  requireId,
+  readString,
+  readInteger,
+  readBoolean,
+  readBooleanQuery,
+  readEnum,
+} from "../utils/serviceValidation.js";
 
 const ALLOWED_FIELDS = [
   "name",
   "description",
   "category",
+  "cuisine",
+  "venues",
   "price",
   "image",
   "dietaryTags",
+  "allergens",
   "isAvailable",
   "isFeatured",
   "displayOrder",
 ];
 
-const validateMenuData = (data, isCreate = false) => {
-  if (isCreate) {
-    for (const field of [
+const POPULATE = {
+  path: "venues",
+  select: "name slug isActive",
+};
+
+async function validateMenuData(
+  body,
+  partial = false
+) {
+  const data = readBody(
+    body,
+    ALLOWED_FIELDS
+  );
+
+  if (!partial) {
+    for (const key of [
       "name",
       "description",
       "category",
       "price",
     ]) {
-      if (data[field] === undefined || data[field] === null) {
-        return `${field} is required`;
+      if (!Object.hasOwn(data, key)) {
+        throw ApiError.badRequest(
+          `${key} is required`
+        );
       }
     }
   }
 
-  for (const field of ["name", "description"]) {
-    if (data[field] !== undefined) {
-      const maxLength = field === "name" ? 100 : 500;
+  const stringFields = {
+    name: 100,
+    description: 500,
+    cuisine: 100,
+    image: 2000,
+  };
 
-      if (
-        typeof data[field] !== "string" ||
-        !data[field].trim() ||
-        data[field].trim().length > maxLength
-      ) {
-        return `${field} must be a non-empty string of at most ${maxLength} characters`;
-      }
+  for (const [key, max] of Object.entries(
+    stringFields
+  )) {
+    if (Object.hasOwn(data, key)) {
+      data[key] = readString(
+        data[key],
+        key,
+        ["name", "description"].includes(key)
+          ? 1
+          : 0,
+        max
+      );
     }
   }
 
-  if (
-    data.category !== undefined &&
-    !CATEGORIES.includes(data.category)
-  ) {
-    return "Invalid menu category";
+  if (Object.hasOwn(data, "category")) {
+    readEnum(
+      data.category,
+      MENU_CATEGORIES,
+      "menu category"
+    );
   }
 
   if (
-    data.price !== undefined &&
-    (typeof data.price !== "number" ||
-      !Number.isFinite(data.price) ||
-      data.price < 0)
+    Object.hasOwn(data, "price") &&
+    !isValidAmount(data.price)
   ) {
-    return "Price must be a non-negative number";
+    throw ApiError.badRequest(
+      "Price must be a valid non-negative monetary amount"
+    );
   }
 
-  if (
-    data.image !== undefined &&
-    (typeof data.image !== "string" ||
-      data.image.length > 2000)
-  ) {
-    return "Image must be a string of at most 2000 characters";
+  if (Object.hasOwn(data, "venues")) {
+    if (
+      !Array.isArray(data.venues) ||
+      data.venues.length > 50
+    ) {
+      throw ApiError.badRequest(
+        "Invalid venue list"
+      );
+    }
+
+    data.venues = [
+      ...new Set(
+        data.venues.map(
+          (id) =>
+            requireId(id, "venue ID")
+        )
+      ),
+    ];
+
+    const venueCount =
+      await DiningVenue.countDocuments({
+        _id: {
+          $in: data.venues,
+        },
+      });
+
+    if (venueCount !== data.venues.length) {
+      throw ApiError.badRequest(
+        "One or more dining venues do not exist"
+      );
+    }
   }
 
-  if (data.dietaryTags !== undefined) {
+  if (Object.hasOwn(data, "dietaryTags")) {
     if (
       !Array.isArray(data.dietaryTags) ||
-      !data.dietaryTags.every((tag) =>
-        DIETARY_TAGS.includes(tag)
+      !data.dietaryTags.every(
+        (tag) => DIETARY_TAGS.includes(tag)
       )
     ) {
-      return "Invalid dietary tags";
+      throw ApiError.badRequest(
+        "Invalid dietary tags"
+      );
     }
+
+    data.dietaryTags = [
+      ...new Set(data.dietaryTags),
+    ];
   }
 
-  for (const field of ["isAvailable", "isFeatured"]) {
+  if (Object.hasOwn(data, "allergens")) {
     if (
-      data[field] !== undefined &&
-      typeof data[field] !== "boolean"
+      !Array.isArray(data.allergens) ||
+      data.allergens.length > 30
     ) {
-      return `${field} must be true or false`;
+      throw ApiError.badRequest(
+        "Invalid allergens list"
+      );
+    }
+
+    data.allergens = [
+      ...new Set(
+        data.allergens.map(
+          (value) =>
+            readString(
+              value,
+              "allergen",
+              1,
+              100
+            )
+        )
+      ),
+    ];
+  }
+
+  for (const key of [
+    "isAvailable",
+    "isFeatured",
+  ]) {
+    if (Object.hasOwn(data, key)) {
+      readBoolean(data[key], key);
     }
   }
 
-  if (
-    data.displayOrder !== undefined &&
-    (!Number.isInteger(data.displayOrder) ||
-      data.displayOrder < 0)
-  ) {
-    return "Display order must be a non-negative integer";
-  }
-
-  return null;
-};
-
-const sanitizeMenuData = (body) => {
-  const data = {};
-
-  for (const field of ALLOWED_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(body, field)) {
-      data[field] = body[field];
-    }
-  }
-
-  for (const field of ["name", "description", "image"]) {
-    if (typeof data[field] === "string") {
-      data[field] = data[field].trim();
-    }
-  }
-
-  if (Array.isArray(data.dietaryTags)) {
-    data.dietaryTags = [...new Set(data.dietaryTags)];
+  if (Object.hasOwn(data, "displayOrder")) {
+    data.displayOrder = readInteger(
+      data.displayOrder,
+      "display order",
+      0,
+      10000
+    );
   }
 
   return data;
-};
+}
 
-const isValidId = (id) => mongoose.isValidObjectId(id);
+async function buildMenuFilter(
+  query,
+  publicOnly = true
+) {
+  const filter = publicOnly
+    ? { isAvailable: true }
+    : {};
 
-// PUBLIC — Browse available menu items
-export const getPublicMenu = async (req, res) => {
-  try {
-    const { category, dietaryTag, featured } = req.query;
+  const {
+    category,
+    cuisine,
+    venue,
+    dietaryTag,
+    featured,
+    availability,
+    search,
+  } = query;
 
-    const filter = { isAvailable: true };
+  if (category !== undefined) {
+    filter.category = readEnum(
+      category,
+      MENU_CATEGORIES,
+      "menu category"
+    );
+  }
 
-    if (category) {
-      if (!CATEGORIES.includes(category)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid menu category",
-        });
-      }
+  if (cuisine !== undefined) {
+    filter.cuisine = new RegExp(
+      `^${escapeRegex(
+        readString(cuisine, "cuisine", 1, 100)
+      )}$`,
+      "i"
+    );
+  }
 
-      filter.category = category;
+  if (venue !== undefined) {
+    requireId(venue, "venue ID");
+
+    const selectedVenue =
+      await DiningVenue.findOne({
+        _id: venue,
+
+        ...(publicOnly
+          ? { isActive: true }
+          : {}),
+      });
+
+    if (!selectedVenue) {
+      throw ApiError.notFound(
+        "Dining venue not found"
+      );
     }
 
-    if (dietaryTag) {
-      if (!DIETARY_TAGS.includes(dietaryTag)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid dietary tag",
-        });
-      }
+    filter.venues = selectedVenue._id;
+  }
 
-      filter.dietaryTags = dietaryTag;
-    }
+  if (dietaryTag !== undefined) {
+    filter.dietaryTags = readEnum(
+      dietaryTag,
+      DIETARY_TAGS,
+      "dietary tag"
+    );
+  }
 
-    if (featured !== undefined) {
-      if (featured !== "true" && featured !== "false") {
-        return res.status(400).json({
-          success: false,
-          message: "Featured filter must be true or false",
-        });
-      }
+  if (featured !== undefined) {
+    filter.isFeatured =
+      readBooleanQuery(
+        featured,
+        "featured filter"
+      );
+  }
 
-      filter.isFeatured = featured === "true";
-    }
+  if (
+    !publicOnly &&
+    availability !== undefined
+  ) {
+    filter.isAvailable =
+      readBooleanQuery(
+        availability,
+        "availability filter"
+      );
+  }
 
-    const items = await MenuItem.find(filter).sort({
+  if (search !== undefined) {
+    const regex = new RegExp(
+      escapeRegex(
+        readString(
+          search,
+          "search",
+          1,
+          100
+        )
+      ),
+      "i"
+    );
+
+    filter.$or = [
+      { name: regex },
+      { description: regex },
+    ];
+  }
+
+  return filter;
+}
+
+async function sendMenu(
+  req,
+  res,
+  publicOnly
+) {
+  const filter = await buildMenuFilter(
+    req.query,
+    publicOnly
+  );
+
+  const result = await paginateModel({
+    model: MenuItem,
+
+    filter,
+
+    populate: POPULATE,
+
+    sort: {
       displayOrder: 1,
       category: 1,
       name: 1,
-    });
+      _id: 1,
+    },
 
-    return res.status(200).json({
-      success: true,
-      count: items.length,
-      data: items,
-    });
-  } catch (error) {
-    console.error("Get public menu error:", error);
+    pagination: getPagination(
+      req.query,
+      {
+        defaultLimit: 50,
+      }
+    ),
+  });
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve menu",
-    });
-  }
-};
+  res.json({
+    success: true,
+    count: result.data.length,
+    ...result,
+  });
+}
 
-// PUBLIC — View a single available menu item
-export const getPublicMenuItemById = async (req, res) => {
-  try {
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid menu item ID",
-      });
-    }
+// PUBLIC — browse menu
+export const getPublicMenu = (
+  req,
+  res
+) => sendMenu(req, res, true);
 
-    const item = await MenuItem.findOne({
+// PUBLIC — individual item
+export const getPublicMenuItemById =
+  async (req, res) => {
+    requireId(req.params.id, "menu item ID");
+
+    const data = await MenuItem.findOne({
       _id: req.params.id,
       isAvailable: true,
-    });
+    }).populate(POPULATE);
 
-    if (!item) {
-      return res.status(404).json({
-        success: false,
-        message: "Menu item not found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      data: item,
-    });
-  } catch (error) {
-    console.error("Get menu item error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve menu item",
-    });
-  }
-};
-
-// ADMIN — View all menu items, including unavailable items
-export const getAdminMenu = async (req, res) => {
-  try {
-    const { category, availability, search } = req.query;
-    const filter = {};
-
-    if (category) {
-      if (!CATEGORIES.includes(category)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid menu category",
-        });
-      }
-
-      filter.category = category;
-    }
-
-    if (availability !== undefined) {
-      if (
-        availability !== "true" &&
-        availability !== "false"
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Availability filter must be true or false",
-        });
-      }
-
-      filter.isAvailable = availability === "true";
-    }
-
-    if (search !== undefined) {
-      if (
-        typeof search !== "string" ||
-        search.length > 100
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Search must be 100 characters or fewer",
-        });
-      }
-
-      const escapedSearch = search.replace(
-        /[.*+?^${}()|[\]\\]/g,
-        "\\$&"
+    if (!data) {
+      throw ApiError.notFound(
+        "Menu item not found"
       );
-
-      filter.$or = [
-        { name: { $regex: escapedSearch, $options: "i" } },
-        {
-          description: {
-            $regex: escapedSearch,
-            $options: "i",
-          },
-        },
-      ];
     }
 
-    const items = await MenuItem.find(filter).sort({
-      category: 1,
-      displayOrder: 1,
-      name: 1,
-    });
-
-    return res.status(200).json({
+    res.json({
       success: true,
-      count: items.length,
-      data: items,
+      data,
     });
-  } catch (error) {
-    console.error("Get admin menu error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve menu items",
-    });
-  }
-};
+// ADMIN — full menu
+export const getAdminMenu = (
+  req,
+  res
+) => sendMenu(req, res, false);
 
-// ADMIN — Create a menu item
-export const createMenuItem = async (req, res) => {
-  try {
-    const data = sanitizeMenuData(req.body);
+// ADMIN — create item
+export const createMenuItem =
+  async (req, res) => {
+    const input =
+      await validateMenuData(req.body);
 
-    const validationError = validateMenuData(data, true);
+    const data = await MenuItem.create(
+      input
+    );
 
-    if (validationError) {
-      return res.status(400).json({
-        success: false,
-        message: validationError,
-      });
-    }
-
-    const item = await MenuItem.create(data);
-
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
       message: "Menu item created successfully",
-      data: item,
+      data,
     });
-  } catch (error) {
-    console.error("Create menu item error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to create menu item",
-    });
-  }
-};
+// ADMIN — update item
+export const updateMenuItem =
+  async (req, res) => {
+    requireId(req.params.id, "menu item ID");
 
-// ADMIN — Update a menu item
-export const updateMenuItem = async (req, res) => {
-  try {
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid menu item ID",
-      });
+    const input =
+      await validateMenuData(
+        req.body,
+        true
+      );
+
+    if (!Object.keys(input).length) {
+      throw ApiError.badRequest(
+        "Provide at least one field to update"
+      );
     }
 
-    const data = sanitizeMenuData(req.body);
+    const data =
+      await MenuItem.findByIdAndUpdate(
+        req.params.id,
+        {
+          $set: input,
+        },
+        {
+          returnDocument: "after",
+          runValidators: true,
+        }
+      );
 
-    if (Object.keys(data).length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: "Provide at least one field to update",
-      });
+    if (!data) {
+      throw ApiError.notFound(
+        "Menu item not found"
+      );
     }
 
-    const validationError = validateMenuData(data);
-
-    if (validationError) {
-      return res.status(400).json({
-        success: false,
-        message: validationError,
-      });
-    }
-
-    const item = await MenuItem.findByIdAndUpdate(
-      req.params.id,
-      { $set: data },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      }
-    );
-
-    if (!item) {
-      return res.status(404).json({
-        success: false,
-        message: "Menu item not found",
-      });
-    }
-
-    return res.status(200).json({
+    res.json({
       success: true,
       message: "Menu item updated successfully",
-      data: item,
+      data,
     });
-  } catch (error) {
-    console.error("Update menu item error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to update menu item",
-    });
-  }
-};
+// ADMIN — deactivate item
+export const deactivateMenuItem = (
+  req,
+  res
+) => {
+  req.body = {
+    isAvailable: false,
+  };
 
-// ADMIN — Hide a menu item without deleting it
-export const deactivateMenuItem = async (req, res) => {
-  try {
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid menu item ID",
-      });
-    }
-
-    const item = await MenuItem.findByIdAndUpdate(
-      req.params.id,
-      { $set: { isAvailable: false } },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      }
-    );
-
-    if (!item) {
-      return res.status(404).json({
-        success: false,
-        message: "Menu item not found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: "Menu item deactivated successfully",
-      data: item,
-    });
-  } catch (error) {
-    console.error("Deactivate menu item error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to deactivate menu item",
-    });
-  }
+  return updateMenuItem(req, res);
 };

@@ -1,410 +1,950 @@
+import { randomUUID } from "node:crypto";
 
-import mongoose from "mongoose";
-import DiningReservation from "../models/DiningReservation.js";
+import DiningVenue from "../models/DiningVenue.js";
+import DiningTable from "../models/DiningTable.js";
+import DiningReservation, {
+  DINING_STATUSES,
+} from "../models/DiningReservation.js";
 
-const ALLOWED_STATUSES = [
-  "Pending",
-  "Confirmed",
-  "Completed",
-  "Cancelled",
+import ApiError from "../utils/ApiError.js";
+
+import {
+  isValidObjectId,
+  escapeRegex,
+} from "../utils/validation.js";
+
+import {
+  parseCalendarDate,
+  formatCalendarDate,
+} from "../utils/hotelDateTime.js";
+
+import {
+  getPagination,
+  paginateModel,
+} from "../utils/pagination.js";
+
+import {
+  readBody,
+  requireId,
+  readContact,
+  readInteger,
+  readString,
+  readEnum,
+  readSlug,
+} from "../utils/serviceValidation.js";
+
+import {
+  withInventoryTransaction,
+  lockVenue,
+  validateDiningSchedule,
+  getAvailableTables,
+  expireDiningHolds,
+  effectiveDiningStatus,
+} from "../services/diningInventoryService.js";
+
+const HOLD_MINUTES = 120;
+
+const POPULATE = [
+  {
+    path: "venue",
+    select: "name slug category",
+  },
+
+  {
+    path: "table",
+    select: "tableNumber capacity location status",
+  },
 ];
 
-const STATUS_TRANSITIONS = {
-  Pending: ["Confirmed", "Cancelled"],
-  Confirmed: ["Completed", "Cancelled"],
+const TRANSITIONS = {
+  Pending: [
+    "Confirmed",
+    "Cancelled",
+  ],
+
+  Confirmed: [
+    "Completed",
+    "Cancelled",
+    "No Show",
+  ],
+
   Completed: [],
   Cancelled: [],
+  Expired: [],
+  "No Show": [],
 };
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
-const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-
-const getTodayUTC = () => {
-  const now = new Date();
-
-  return new Date(
-    Date.UTC(
-      now.getUTCFullYear(),
-      now.getUTCMonth(),
-      now.getUTCDate()
-    )
-  );
-};
-
-const parseReservationDate = (value) => {
-  if (typeof value !== "string" || !DATE_REGEX.test(value)) {
-    return null;
+function venueFilter(value = "ember-dining") {
+  if (typeof value !== "string") {
+    throw ApiError.badRequest(
+      "Invalid dining venue"
+    );
   }
 
-  const date = new Date(`${value}T00:00:00.000Z`);
-
-  if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
-  ) {
-    return null;
+  if (isValidObjectId(value)) {
+    return { _id: value };
   }
 
-  return date;
-};
+  return {
+    slug: readSlug(value),
+  };
+}
 
-const isValidReservationTime = (value) =>
-  typeof value === "string" && TIME_REGEX.test(value);
+async function findVenue(
+  value,
+  session = null
+) {
+  const venue = await DiningVenue.findOne(
+    venueFilter(value)
+  ).session(session);
 
-const validateGuestDetails = ({
-  guestName,
-  email,
-  phone,
-  guests,
-  specialRequests,
-}) => {
-  if (
-    typeof guestName !== "string" ||
-    !guestName.trim() ||
-    guestName.trim().length > 100
-  ) {
-    return "Guest name must be between 1 and 100 characters";
+  if (!venue) {
+    throw ApiError.notFound(
+      "Dining venue not found"
+    );
   }
 
-  if (
-    typeof email !== "string" ||
-    !EMAIL_REGEX.test(email.trim())
-  ) {
-    return "A valid email address is required";
-  }
+  return venue;
+}
 
-  if (
-    typeof phone !== "string" ||
-    !/^\+?[0-9\s()-]{7,20}$/.test(phone.trim())
-  ) {
-    return "A valid phone number is required";
-  }
+const effectiveReservation = (reservation) => ({
+  ...reservation,
 
-  if (
-    !Number.isInteger(guests) ||
-    guests < 1 ||
-    guests > 12
-  ) {
-    return "Number of guests must be between 1 and 12";
-  }
+  status:
+    effectiveDiningStatus(reservation),
+});
 
-  if (
-    specialRequests !== undefined &&
-    (typeof specialRequests !== "string" ||
-      specialRequests.length > 500)
-  ) {
-    return "Special requests must not exceed 500 characters";
-  }
+// ---------------------------------------------------------
+// PUBLIC — CHECK DINING AVAILABILITY
+// ---------------------------------------------------------
 
-  return null;
-};
-
-const validateReservationSchedule = (
-  reservationDate,
-  reservationTime
-) => {
-  const parsedDate = parseReservationDate(reservationDate);
-
-  if (!parsedDate) {
-    return {
-      error: "Reservation date must be a valid YYYY-MM-DD date",
-    };
-  }
-
-  if (!isValidReservationTime(reservationTime)) {
-    return {
-      error: "Reservation time must use HH:mm format",
-    };
-  }
-
-  if (parsedDate < getTodayUTC()) {
-    return {
-      error: "Reservation date cannot be in the past",
-    };
-  }
-
-  const now = new Date();
-
-  const maxDate = new Date(
-    Date.UTC(
-      now.getUTCFullYear(),
-      now.getUTCMonth() + 12,
-      now.getUTCDate()
-    )
-  );
-
-  if (parsedDate > maxDate) {
-    return {
-      error: "Reservations cannot be made more than 12 months ahead",
-    };
-  }
-
-  // Compare the requested local hotel time against Sri Lanka time (UTC+05:30).
-  const reservationTimestamp =
-    parsedDate.getTime() +
-    (Number(reservationTime.slice(0, 2)) * 60 +
-      Number(reservationTime.slice(3, 5)) -
-      330) *
-      60_000;
-
-  if (reservationTimestamp <= Date.now()) {
-    return {
-      error: "Reservation date and time must be in the future",
-    };
-  }
-
-  return { date: parsedDate };
-};
-
-// PUBLIC — Create a dining reservation
-export const createDiningReservation = async (req, res) => {
-  try {
-    const {
-      guestName,
-      email,
-      phone,
-      reservationDate,
-      reservationTime,
-      guests,
-      specialRequests = "",
-    } = req.body;
-
-    const guestError = validateGuestDetails({
-      guestName,
-      email,
-      phone,
-      guests,
-      specialRequests,
-    });
-
-    if (guestError) {
-      return res.status(400).json({
-        success: false,
-        message: guestError,
-      });
-    }
-
-    const schedule = validateReservationSchedule(
-      reservationDate,
-      reservationTime
+export const checkDiningAvailability =
+  async (req, res) => {
+    const venue = await findVenue(
+      req.query.venue
     );
 
-    if (schedule.error) {
-      return res.status(400).json({
-        success: false,
-        message: schedule.error,
+    const guests = readInteger(
+      req.query.guests,
+      "number of guests",
+      1,
+      12
+    );
+
+    const schedule =
+      validateDiningSchedule({
+        venue,
+
+        reservationDate:
+          req.query.reservationDate,
+
+        reservationTime:
+          req.query.reservationTime,
       });
-    }
 
-    const reservation = await DiningReservation.create({
-      guestName: guestName.trim(),
-      email: email.trim().toLowerCase(),
-      phone: phone.trim(),
-      reservationDate: schedule.date,
-      reservationTime,
+    const tables = await getAvailableTables({
+      venueId: venue._id,
       guests,
-      specialRequests: specialRequests.trim(),
-      status: "Pending",
+      startAt: schedule.startAt,
+      endAt: schedule.endAt,
     });
 
-    return res.status(201).json({
+    res.set("Cache-Control", "no-store");
+
+    res.json({
       success: true,
-      message: "Dining reservation request submitted successfully",
-      data: reservation,
+
+      data: {
+        venue: {
+          _id: venue._id,
+          name: venue.name,
+          slug: venue.slug,
+        },
+
+        reservationDate:
+          req.query.reservationDate,
+
+        reservationTime:
+          schedule.reservationTime,
+
+        guests,
+
+        durationMinutes:
+          schedule.durationMinutes,
+
+        available: tables.length > 0,
+        availableTables: tables.length,
+      },
     });
-  } catch (error) {
-    console.error("Create dining reservation error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to create dining reservation",
-    });
-  }
-};
+// ---------------------------------------------------------
+// PUBLIC — CREATE DINING RESERVATION
+// ---------------------------------------------------------
 
-// ADMIN — List dining reservations with optional filters
-export const getDiningReservations = async (req, res) => {
-  try {
-    const { status, date, search } = req.query;
-    const filter = {};
+export const createDiningReservation =
+  async (req, res) => {
+    const input = readBody(req.body, [
+      "venue",
+      "guestName",
+      "email",
+      "phone",
+      "reservationDate",
+      "reservationTime",
+      "guests",
+      "specialRequests",
+    ]);
 
-    if (status) {
-      if (!ALLOWED_STATUSES.includes(status)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid reservation status",
-        });
-      }
+    const contact = readContact(input);
 
-      filter.status = status;
-    }
+    const guests = readInteger(
+      input.guests,
+      "number of guests",
+      1,
+      12
+    );
 
-    if (date) {
-      const parsedDate = parseReservationDate(date);
+    const specialRequests = readString(
+      input.specialRequests ?? "",
+      "special requests",
+      0,
+      500
+    );
 
-      if (!parsedDate) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid date filter. Use YYYY-MM-DD",
-        });
-      }
+    const initialVenue =
+      await findVenue(input.venue);
 
-      filter.reservationDate = parsedDate;
-    }
+    const reservation =
+      await withInventoryTransaction(
+        async (session) => {
+          const venue = await lockVenue(
+            initialVenue._id,
+            session
+          );
 
-    if (search) {
-      if (typeof search !== "string" || search.length > 100) {
-        return res.status(400).json({
-          success: false,
-          message: "Search must be 100 characters or fewer",
-        });
-      }
+          const schedule =
+            validateDiningSchedule({
+              venue,
 
-      const escapedSearch = search.replace(
-        /[.*+?^${}()|[\]\\]/g,
-        "\\$&"
+              reservationDate:
+                input.reservationDate,
+
+              reservationTime:
+                input.reservationTime,
+            });
+
+          await expireDiningHolds(
+            venue._id,
+            session
+          );
+
+          const tables =
+            await getAvailableTables({
+              venueId: venue._id,
+              guests,
+
+              startAt:
+                schedule.startAt,
+
+              endAt:
+                schedule.endAt,
+
+              session,
+            });
+
+          if (!tables.length) {
+            throw ApiError.conflict(
+              "No suitable dining table is available for the selected time"
+            );
+          }
+
+          const expiresAt = new Date(
+            Math.min(
+              Date.now() +
+                HOLD_MINUTES * 60000,
+
+              schedule.startAt.getTime()
+            )
+          );
+
+          if (expiresAt <= new Date()) {
+            throw ApiError.conflict(
+              "The reservation time has passed"
+            );
+          }
+
+          const [created] =
+            await DiningReservation.create(
+              [
+                {
+                  ...contact,
+                  ...schedule,
+
+                  guests,
+                  specialRequests,
+
+                  venue: venue._id,
+                  table: tables[0]._id,
+
+                  reservationReference:
+                    `HL-D-${randomUUID().toUpperCase()}`,
+
+                  status: "Pending",
+                  expiresAt,
+                },
+              ],
+              { session }
+            );
+
+          return created;
+        }
       );
 
-      filter.$or = [
-        { guestName: { $regex: escapedSearch, $options: "i" } },
-        { email: { $regex: escapedSearch, $options: "i" } },
-        { phone: { $regex: escapedSearch, $options: "i" } },
-      ];
-    }
-
-    const reservations = await DiningReservation.find(filter).sort({
-      reservationDate: 1,
-      reservationTime: 1,
-      createdAt: -1,
-    });
-
-    return res.status(200).json({
+    // Do not expose internal table allocation
+    // or administrative notes.
+    res.status(201).json({
       success: true,
-      count: reservations.length,
-      data: reservations,
+
+      message:
+        "Dining reservation request submitted successfully",
+
+      data: {
+        _id: reservation._id,
+
+        reservationReference:
+          reservation.reservationReference,
+
+        venue: reservation.venue,
+
+        guestName:
+          reservation.guestName,
+
+        email:
+          reservation.email,
+
+        phone:
+          reservation.phone,
+
+        reservationDate:
+          reservation.reservationDate,
+
+        reservationTime:
+          reservation.reservationTime,
+
+        durationMinutes:
+          reservation.durationMinutes,
+
+        guests:
+          reservation.guests,
+
+        specialRequests:
+          reservation.specialRequests,
+
+        status:
+          reservation.status,
+
+        expiresAt:
+          reservation.expiresAt,
+      },
     });
-  } catch (error) {
-    console.error("Get dining reservations error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve dining reservations",
-    });
-  }
-};
+// ---------------------------------------------------------
+// ADMIN — LIST RESERVATIONS
+// ---------------------------------------------------------
 
-// ADMIN — View a single dining reservation
-export const getDiningReservationById = async (req, res) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid dining reservation ID",
-      });
-    }
+export const getDiningReservations =
+  async (req, res) => {
+    const filter = {};
+    const now = new Date();
 
-    const reservation = await DiningReservation.findById(req.params.id);
+    const {
+      venue,
+      status,
+      date,
+      search,
+    } = req.query;
 
-    if (!reservation) {
-      return res.status(404).json({
-        success: false,
-        message: "Dining reservation not found",
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      data: reservation,
-    });
-  } catch (error) {
-    console.error("Get dining reservation error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to retrieve dining reservation",
-    });
-  }
-};
-
-// ADMIN — Update reservation status and internal notes
-export const updateDiningReservation = async (req, res) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid dining reservation ID",
-      });
-    }
-
-    const { status, adminNotes } = req.body;
-
-    if (status === undefined && adminNotes === undefined) {
-      return res.status(400).json({
-        success: false,
-        message: "Provide a status or admin notes to update",
-      });
-    }
-
-    const reservation = await DiningReservation.findById(req.params.id);
-
-    if (!reservation) {
-      return res.status(404).json({
-        success: false,
-        message: "Dining reservation not found",
-      });
+    if (venue !== undefined) {
+      filter.venue = requireId(
+        venue,
+        "venue ID"
+      );
     }
 
     if (status !== undefined) {
-      if (!ALLOWED_STATUSES.includes(status)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid reservation status",
-        });
-      }
+      readEnum(
+        status,
+        DINING_STATUSES,
+        "reservation status"
+      );
 
-      if (status !== reservation.status) {
-        const allowedNextStatuses =
-          STATUS_TRANSITIONS[reservation.status] || [];
+      if (status === "Pending") {
+        filter.status = "Pending";
 
-        if (!allowedNextStatuses.includes(status)) {
-          return res.status(400).json({
-            success: false,
-            message: `Cannot change reservation status from ${reservation.status} to ${status}`,
-          });
-        }
+        filter.$and = [
+          {
+            $or: [
+              { expiresAt: null },
+              { expiresAt: { $gt: now } },
+            ],
+          },
+        ];
+      } else if (status === "Expired") {
+        filter.$and = [
+          {
+            $or: [
+              { status: "Expired" },
 
-        reservation.status = status;
+              {
+                status: "Pending",
+
+                expiresAt: {
+                  $ne: null,
+                  $lte: now,
+                },
+              },
+            ],
+          },
+        ];
+      } else {
+        filter.status = status;
       }
     }
 
-    if (adminNotes !== undefined) {
-      if (
-        typeof adminNotes !== "string" ||
-        adminNotes.length > 500
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Admin notes must not exceed 500 characters",
-        });
+    if (date !== undefined) {
+      const parsed = parseCalendarDate(
+        date
+      );
+
+      if (!parsed) {
+        throw ApiError.badRequest(
+          "Invalid date filter"
+        );
       }
 
-      reservation.adminNotes = adminNotes.trim();
+      filter.reservationDate = parsed;
     }
 
-    await reservation.save();
+    if (search !== undefined) {
+      const regex = new RegExp(
+        escapeRegex(
+          readString(
+            search,
+            "search",
+            1,
+            100
+          )
+        ),
+        "i"
+      );
 
-    return res.status(200).json({
+      filter.$or = [
+        { reservationReference: regex },
+        { guestName: regex },
+        { email: regex },
+        { phone: regex },
+      ];
+    }
+
+    const result = await paginateModel({
+      model: DiningReservation,
+
+      filter,
+
+      populate: POPULATE,
+
+      sort: {
+        reservationDate: 1,
+        reservationTime: 1,
+        createdAt: -1,
+        _id: 1,
+      },
+
+      pagination:
+        getPagination(req.query),
+    });
+
+    const data = result.data.map(
+      effectiveReservation
+    );
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
       success: true,
-      message: "Dining reservation updated successfully",
-      data: reservation,
+      count: data.length,
+      data,
+      pagination: result.pagination,
     });
-  } catch (error) {
-    console.error("Update dining reservation error:", error);
+  };
 
-    return res.status(500).json({
-      success: false,
-      message: "Unable to update dining reservation",
+// ---------------------------------------------------------
+// ADMIN — INDIVIDUAL RESERVATION
+// ---------------------------------------------------------
+
+export const getDiningReservationById =
+  async (req, res) => {
+    requireId(
+      req.params.id,
+      "reservation ID"
+    );
+
+    const reservation =
+      await DiningReservation
+        .findById(req.params.id)
+        .populate(POPULATE)
+        .lean();
+
+    if (!reservation) {
+      throw ApiError.notFound(
+        "Dining reservation not found"
+      );
+    }
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
+      success: true,
+
+      data:
+        effectiveReservation(reservation),
     });
-  }
-};
+  };
+
+// ---------------------------------------------------------
+// ADMIN — CONFIRM, CANCEL OR COMPLETE
+// ---------------------------------------------------------
+
+export const updateDiningReservation =
+  async (req, res) => {
+    requireId(
+      req.params.id,
+      "reservation ID"
+    );
+
+    const input = readBody(req.body, [
+      "status",
+      "adminNotes",
+      "venue",
+      "table",
+    ]);
+
+    if (!Object.keys(input).length) {
+      throw ApiError.badRequest(
+        "No reservation changes supplied"
+      );
+    }
+
+    if (input.status !== undefined) {
+      readEnum(
+        input.status,
+        DINING_STATUSES,
+        "reservation status"
+      );
+    }
+
+    if (input.adminNotes !== undefined) {
+      input.adminNotes = readString(
+        input.adminNotes,
+        "administrator notes",
+        0,
+        500
+      );
+    }
+
+    if (input.table !== undefined) {
+      requireId(
+        input.table,
+        "table ID"
+      );
+    }
+
+    if (
+      (
+        input.table !== undefined ||
+        input.venue !== undefined
+      ) &&
+      input.status !== "Confirmed"
+    ) {
+      throw ApiError.badRequest(
+        "Venue and table allocation requires confirmation"
+      );
+    }
+
+    const updatedId =
+      await withInventoryTransaction(
+        async (session) => {
+          const reservation =
+            await DiningReservation.findById(
+              req.params.id
+            ).session(session);
+
+          if (!reservation) {
+            throw ApiError.notFound(
+              "Dining reservation not found"
+            );
+          }
+
+          let venue = null;
+
+          if (reservation.venue) {
+            venue = await lockVenue(
+              reservation.venue,
+              session
+            );
+          }
+
+          const currentStatus =
+            effectiveDiningStatus(
+              reservation
+            );
+
+          const nextStatus =
+            input.status ?? currentStatus;
+
+          const legacyAllocation =
+            currentStatus === "Confirmed" &&
+            nextStatus === "Confirmed" &&
+            (
+              !reservation.venue ||
+              !reservation.table ||
+              !reservation.startAt ||
+              !reservation.endAt
+            );
+
+          if (
+            nextStatus !== currentStatus &&
+            !TRANSITIONS[currentStatus]
+              ?.includes(nextStatus)
+          ) {
+            throw ApiError.conflict(
+              `Cannot change reservation from ${currentStatus} to ${nextStatus}`
+            );
+          }
+
+          const needsConfirmation =
+            (
+              currentStatus === "Pending" &&
+              nextStatus === "Confirmed"
+            ) ||
+            legacyAllocation;
+
+          if (needsConfirmation) {
+            if (input.venue !== undefined) {
+              const selected =
+                await findVenue(
+                  input.venue,
+                  session
+                );
+
+              if (
+                venue &&
+                String(venue._id) !==
+                  String(selected._id)
+              ) {
+                throw ApiError.badRequest(
+                  "Changing an existing reservation's venue is not supported"
+                );
+              }
+
+              if (!venue) {
+                venue = await lockVenue(
+                  selected._id,
+                  session
+                );
+              }
+            }
+
+            if (!venue) {
+              throw ApiError.badRequest(
+                "Select a venue for this legacy reservation"
+              );
+            }
+
+            let schedule;
+
+            if (
+              reservation.startAt &&
+              reservation.endAt
+            ) {
+              if (
+                !venue.isActive ||
+                reservation.startAt <= new Date()
+              ) {
+                throw ApiError.conflict(
+                  "The reservation can no longer be confirmed"
+                );
+              }
+
+              schedule = {
+                startAt:
+                  reservation.startAt,
+
+                endAt:
+                  reservation.endAt,
+              };
+            } else {
+              schedule =
+                validateDiningSchedule({
+                  venue,
+
+                  reservationDate:
+                    formatCalendarDate(
+                      reservation.reservationDate
+                    ),
+
+                  reservationTime:
+                    reservation.reservationTime,
+                });
+            }
+
+            const tables =
+              await getAvailableTables({
+                venueId: venue._id,
+
+                guests:
+                  reservation.guests,
+
+                startAt:
+                  schedule.startAt,
+
+                endAt:
+                  schedule.endAt,
+
+                excludeReservationId:
+                  reservation._id,
+
+                session,
+              });
+
+            const requestedId =
+              input.table ??
+              reservation.table;
+
+            const selectedTable =
+              requestedId
+                ? tables.find(
+                    (table) =>
+                      String(table._id) ===
+                      String(requestedId)
+                  )
+                : tables[0];
+
+            if (!selectedTable) {
+              throw ApiError.conflict(
+                "No suitable table is available"
+              );
+            }
+
+            Object.assign(
+              reservation,
+              schedule
+            );
+
+            reservation.venue =
+              venue._id;
+
+            reservation.table =
+              selectedTable._id;
+
+            reservation.confirmedAt =
+              new Date();
+
+            reservation.expiresAt =
+              null;
+
+            if (!reservation.reservationReference) {
+              reservation.reservationReference =
+                `HL-D-${randomUUID().toUpperCase()}`;
+            }
+          } else if (
+            input.table !== undefined ||
+            input.venue !== undefined
+          ) {
+            throw ApiError.conflict(
+              "This reservation is already allocated"
+            );
+          }
+
+          if (
+            nextStatus === "Completed" &&
+            currentStatus !== "Completed"
+          ) {
+            if (
+              reservation.startAt &&
+              reservation.startAt > new Date()
+            ) {
+              throw ApiError.conflict(
+                "Reservation has not started yet"
+              );
+            }
+
+            reservation.completedAt =
+              new Date();
+          }
+
+          if (
+            nextStatus === "No Show" &&
+            currentStatus !== "No Show"
+          ) {
+            if (
+              !reservation.endAt ||
+              reservation.endAt > new Date()
+            ) {
+              throw ApiError.conflict(
+                "No-show status requires an elapsed reservation period"
+              );
+            }
+          }
+
+          if (
+            nextStatus === "Cancelled" &&
+            currentStatus !== "Cancelled"
+          ) {
+            reservation.cancelledAt =
+              new Date();
+
+            reservation.expiresAt =
+              null;
+          }
+
+          if (input.adminNotes !== undefined) {
+            reservation.adminNotes =
+              input.adminNotes;
+          }
+
+          reservation.status =
+            nextStatus;
+
+          await reservation.save({
+            session,
+          });
+
+          return reservation._id;
+        }
+      );
+
+    const data =
+      await DiningReservation
+        .findById(updatedId)
+        .populate(POPULATE);
+
+    res.json({
+      success: true,
+
+      message:
+        "Dining reservation updated successfully",
+
+      data,
+    });
+  };
+
+// ---------------------------------------------------------
+// ADMIN — DINING SUMMARY
+// ---------------------------------------------------------
+
+export const getDiningSummary =
+  async (req, res) => {
+    const now = new Date();
+
+    const [
+      venues,
+      tables,
+      reservations,
+      legacyReservations,
+    ] = await Promise.all([
+      DiningVenue.countDocuments({
+        isActive: true,
+      }),
+
+      DiningTable.countDocuments({
+        status: "Available",
+      }),
+
+      DiningReservation.aggregate([
+        {
+          $project: {
+            effectiveStatus: {
+              $cond: [
+                {
+                  $and: [
+                    {
+                      $eq: [
+                        "$status",
+                        "Pending",
+                      ],
+                    },
+                    {
+                      $ne: [
+                        {
+                          $ifNull: [
+                            "$expiresAt",
+                            null,
+                          ],
+                        },
+                        null,
+                      ],
+                    },
+                    {
+                      $lte: [
+                        "$expiresAt",
+                        now,
+                      ],
+                    },
+                  ],
+                },
+                "Expired",
+                "$status",
+              ],
+            },
+          },
+        },
+        {
+          $group: {
+            _id: "$effectiveStatus",
+            count: { $sum: 1 },
+          },
+        },
+      ]),
+
+      DiningReservation.countDocuments({
+        status: {
+          $in: [
+            "Pending",
+            "Confirmed",
+          ],
+        },
+
+        $or: [
+          { venue: null },
+          { table: null },
+          { startAt: null },
+          { endAt: null },
+        ],
+      }),
+    ]);
+
+    const statusCounts =
+      Object.fromEntries(
+        DINING_STATUSES.map(
+          (status) => [status, 0]
+        )
+      );
+
+    for (const item of reservations) {
+      statusCounts[item._id] =
+        item.count;
+    }
+
+    res.json({
+      success: true,
+
+      data: {
+        activeVenues: venues,
+        operationalTables: tables,
+        statusCounts,
+        legacyReservations,
+      },
+    });
+  };

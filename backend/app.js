@@ -26,22 +26,29 @@ import {
 // ROUTE MODULES
 // ---------------------------------------------------------
 
+// Authentication
 import authRoutes from "./routes/authRoutes.js";
+
+// Accommodation and guest management
 import roomRoutes from "./routes/roomRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import guestRoutes from "./routes/guestRoutes.js";
+import housekeepingRoutes from "./routes/housekeepingRoutes.js";
 
-import guestRoutes from
-  "./routes/guestRoutes.js";
-
-import housekeepingRoutes from
-  "./routes/housekeepingRoutes.js";
-
+// Dining and culinary services
 import diningReservationRoutes from "./routes/diningReservationRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
+import diningVenueRoutes from "./routes/diningVenueRoutes.js";
 
+// Facilities and guest services
+import facilityRoutes from "./routes/facilityRoutes.js";
+import serviceRequestRoutes from "./routes/serviceRequestRoutes.js";
+
+// Events and celebrations
 import eventSpaceRoutes from "./routes/eventSpaceRoutes.js";
 import eventInquiryRoutes from "./routes/eventInquiryRoutes.js";
 
+// Guest communication
 import contactInquiryRoutes from "./routes/contactInquiryRoutes.js";
 
 // ---------------------------------------------------------
@@ -57,7 +64,6 @@ const createApp = () => {
 
   app.disable("x-powered-by");
 
-  // Do not trust forwarded client IP headers by default.
   // Configure trusted proxies explicitly during deployment.
   app.set("trust proxy", false);
 
@@ -99,16 +105,23 @@ const createApp = () => {
 
   const bookingLimiter = createSubmissionLimiter();
   const diningLimiter = createSubmissionLimiter();
+  const serviceRequestLimiter = createSubmissionLimiter();
   const eventLimiter = createSubmissionLimiter();
   const contactLimiter = createSubmissionLimiter();
 
-  // Apply a general request limit to the API.
+  // General API request limit
   app.use("/api", apiLimiter);
 
-  // Apply stricter limits to sensitive public operations.
-  app.post("/api/auth/login", loginLimiter);
+  // Sensitive public operations
+  app.post(
+    "/api/auth/login",
+    loginLimiter
+  );
 
-  app.post("/api/bookings", bookingLimiter);
+  app.post(
+    "/api/bookings",
+    bookingLimiter
+  );
 
   app.post(
     "/api/dining/reservations",
@@ -116,11 +129,19 @@ const createApp = () => {
   );
 
   app.post(
+    "/api/services/requests",
+    serviceRequestLimiter
+  );
+
+  app.post(
     "/api/events/inquiries",
     eventLimiter
   );
 
-  app.post("/api/contact", contactLimiter);
+  app.post(
+    "/api/contact",
+    contactLimiter
+  );
 
   // -------------------------------------------------------
   // REQUEST BODY PARSING
@@ -133,99 +154,134 @@ const createApp = () => {
     })
   );
 
-// -------------------------------------------------------
-// LIVENESS CHECK
-// -------------------------------------------------------
+  // -------------------------------------------------------
+  // LIVENESS CHECK
+  // -------------------------------------------------------
 
-app.get("/api/health", (req, res) => {
-  res.set("Cache-Control", "no-store");
+  app.get("/api/health", (req, res) => {
+    res.set("Cache-Control", "no-store");
 
-  return res.status(200).json({
-    success: true,
-    message: "Half Light API is running",
-  });
-});
-
-// -------------------------------------------------------
-// READINESS CHECK
-// -------------------------------------------------------
-
-app.get("/api/ready", (req, res) => {
-  res.set("Cache-Control", "no-store");
-
-  const databaseConnected = isDatabaseConnected();
-
-  if (!databaseConnected) {
-    return res.status(503).json({
-      success: false,
-      message: "Half Light API is not ready",
-      code: "SERVICE_UNAVAILABLE",
-      database: "disconnected",
+    return res.status(200).json({
+      success: true,
+      message: "Half Light API is running",
     });
-  }
-
-  return res.status(200).json({
-    success: true,
-    message: "Half Light API is ready",
-    database: "connected",
   });
-});
 
-// -------------------------------------------------------
-// DATABASE AVAILABILITY GUARD
-// -------------------------------------------------------
+  // -------------------------------------------------------
+  // READINESS CHECK
+  // -------------------------------------------------------
 
-app.use("/api", (req, res, next) => {
-  if (!isDatabaseConnected()) {
-    res.set("Retry-After", "10");
+  app.get("/api/ready", (req, res) => {
+    res.set("Cache-Control", "no-store");
 
-    return next(
-      new ApiError(
-        503,
-        "The service is temporarily unavailable. Please try again shortly.",
-        "SERVICE_UNAVAILABLE"
-      )
-    );
-  }
+    const databaseConnected =
+      isDatabaseConnected();
 
-  return next();
-});
+    if (!databaseConnected) {
+      return res.status(503).json({
+        success: false,
+        message: "Half Light API is not ready",
+        code: "SERVICE_UNAVAILABLE",
+        database: "disconnected",
+      });
+    }
 
+    return res.status(200).json({
+      success: true,
+      message: "Half Light API is ready",
+      database: "connected",
+    });
+  });
+
+  // -------------------------------------------------------
+  // DATABASE AVAILABILITY GUARD
+  // -------------------------------------------------------
+
+  app.use("/api", (req, res, next) => {
+    if (!isDatabaseConnected()) {
+      res.set("Retry-After", "10");
+
+      return next(
+        new ApiError(
+          503,
+          "The service is temporarily unavailable. Please try again shortly.",
+          "SERVICE_UNAVAILABLE"
+        )
+      );
+    }
+
+    return next();
+  });
 
   // -------------------------------------------------------
   // AUTHENTICATION
   // -------------------------------------------------------
 
-  app.use("/api/auth", authRoutes);
+  app.use(
+    "/api/auth",
+    authRoutes
+  );
 
   // -------------------------------------------------------
   // ACCOMMODATION AND BOOKINGS
   // -------------------------------------------------------
 
-  app.use("/api/rooms", roomRoutes);
-
-  app.use("/api/bookings", bookingRoutes);
+  app.use(
+    "/api/rooms",
+    roomRoutes
+  );
 
   app.use(
-  "/api/guests",
-  guestRoutes
-);
+    "/api/bookings",
+    bookingRoutes
+  );
 
-app.use(
-  "/api/housekeeping",
-  housekeepingRoutes
-);
+  // -------------------------------------------------------
+  // GUEST MANAGEMENT AND HOUSEKEEPING
+  // -------------------------------------------------------
+
+  app.use(
+    "/api/guests",
+    guestRoutes
+  );
+
+  app.use(
+    "/api/housekeeping",
+    housekeepingRoutes
+  );
 
   // -------------------------------------------------------
   // DINING AND CULINARY SERVICES
   // -------------------------------------------------------
 
   app.use(
+    "/api/dining/venues",
+    diningVenueRoutes
+  );
+
+  app.use(
     "/api/dining/reservations",
     diningReservationRoutes
   );
 
-  app.use("/api/dining/menu", menuRoutes);
+  app.use(
+    "/api/dining/menu",
+    menuRoutes
+  );
+
+  // -------------------------------------------------------
+  // FACILITIES AND GUEST SERVICES
+  // -------------------------------------------------------
+
+  app.use(
+    "/api/facilities",
+    facilityRoutes
+  );
+
+  app.use(
+    "/api/services/requests",
+    serviceRequestRoutes
+  );
 
   // -------------------------------------------------------
   // EVENTS AND CELEBRATIONS
@@ -245,7 +301,10 @@ app.use(
   // GUEST COMMUNICATION
   // -------------------------------------------------------
 
-  app.use("/api/contact", contactInquiryRoutes);
+  app.use(
+    "/api/contact",
+    contactInquiryRoutes
+  );
 
   // -------------------------------------------------------
   // ERROR HANDLING

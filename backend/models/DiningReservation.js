@@ -1,69 +1,139 @@
-
 import mongoose from "mongoose";
 
-const diningReservationSchema = new mongoose.Schema(
-  {
-    guestName: {
-      type: String,
-      required: [true, "Guest name is required"],
-      trim: true,
-      maxlength: 100,
-    },
+export const DINING_STATUSES = [
+  "Pending",
+  "Confirmed",
+  "Completed",
+  "Cancelled",
+  "Expired",
+  "No Show",
+];
 
-    email: {
-      type: String,
-      required: [true, "Email is required"],
-      trim: true,
-      lowercase: true,
-    },
+const diningReservationSchema =
+  new mongoose.Schema(
+    {
+      reservationReference: {
+        type: String,
+        trim: true,
+        unique: true,
+        sparse: true,
+      },
 
-    phone: {
-      type: String,
-      required: [true, "Phone number is required"],
-      trim: true,
-    },
+      venue: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "DiningVenue",
+        default: null,
+      },
 
-    reservationDate: {
-      type: Date,
-      required: [true, "Reservation date is required"],
-    },
+      table: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "DiningTable",
+        default: null,
+      },
 
-    reservationTime: {
-      type: String,
-      required: [true, "Reservation time is required"],
-    },
+      guestName: {
+        type: String,
+        required: true,
+        trim: true,
+        maxlength: 100,
+      },
 
-    guests: {
-      type: Number,
-      required: [true, "Number of guests is required"],
-      min: 1,
-      max: 12,
-    },
+      email: {
+        type: String,
+        required: true,
+        trim: true,
+        lowercase: true,
+        maxlength: 254,
+      },
 
-    specialRequests: {
-      type: String,
-      trim: true,
-      default: "",
-      maxlength: 500,
-    },
+      phone: {
+        type: String,
+        required: true,
+        trim: true,
+        maxlength: 30,
+      },
 
-    status: {
-      type: String,
-      enum: ["Pending", "Confirmed", "Completed", "Cancelled"],
-      default: "Pending",
-    },
+      reservationDate: {
+        type: Date,
+        required: true,
+      },
 
-    adminNotes: {
-      type: String,
-      trim: true,
-      default: "",
-      maxlength: 500,
+      reservationTime: {
+        type: String,
+        required: true,
+        match: /^([01]\d|2[0-3]):[0-5]\d$/,
+      },
+
+      startAt: {
+        type: Date,
+        default: null,
+      },
+
+      endAt: {
+        type: Date,
+        default: null,
+      },
+
+      durationMinutes: {
+        type: Number,
+        min: 30,
+        max: 360,
+        default: 90,
+      },
+
+      guests: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 12,
+        validate: Number.isSafeInteger,
+      },
+
+      specialRequests: {
+        type: String,
+        trim: true,
+        maxlength: 500,
+        default: "",
+      },
+
+      adminNotes: {
+        type: String,
+        trim: true,
+        maxlength: 500,
+        default: "",
+      },
+
+      status: {
+        type: String,
+        enum: DINING_STATUSES,
+        default: "Pending",
+      },
+
+      expiresAt: {
+        type: Date,
+        default: null,
+      },
+
+      confirmedAt: {
+        type: Date,
+        default: null,
+      },
+
+      completedAt: {
+        type: Date,
+        default: null,
+      },
+
+      cancelledAt: {
+        type: Date,
+        default: null,
+      },
     },
-  },
-  {
-    timestamps: true,
-  }
-);
+    {
+      timestamps: true,
+      optimisticConcurrency: true,
+    }
+  );
 
 diningReservationSchema.index({
   reservationDate: 1,
@@ -71,9 +141,20 @@ diningReservationSchema.index({
   status: 1,
 });
 
-const DiningReservation = mongoose.model(
+diningReservationSchema.index({
+  venue: 1,
+  table: 1,
+  status: 1,
+  startAt: 1,
+  endAt: 1,
+});
+
+diningReservationSchema.index({
+  status: 1,
+  expiresAt: 1,
+});
+
+export default mongoose.model(
   "DiningReservation",
   diningReservationSchema
 );
-
-export default DiningReservation;
