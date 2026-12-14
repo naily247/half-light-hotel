@@ -24,37 +24,54 @@ import {
   CLOSED_INQUIRY_STATUSES,
 } from "./eventConstants.js";
 
+import { QUOTATION_STATUSES } from "./quotationConstants.js";
+
+import {
+  EVENT_BOOKING_STATUSES,
+  ACTIVE_EVENT_BOOKING_STATUSES,
+} from "./eventBookingConstants.js";
+
 import EventInquiryRegister from "./EventInquiryRegister.jsx";
 import EventQuotationRegister from "./EventQuotationRegister.jsx";
+import EventBookingRegister from "./EventBookingRegister.jsx";
+import EventBookingCreateModal from "./EventBookingCreateModal.jsx";
+import EventSpaceInventory from "./EventSpaceInventory.jsx";
 
 // ---------------------------------------------------------
 // STATISTICS HELPERS
 // ---------------------------------------------------------
 
 function countStatuses(records, statuses) {
-  if (!Array.isArray(records)) {
-    return undefined;
-  }
+  if (!Array.isArray(records)) return undefined;
 
   return records
     .filter((record) => statuses.includes(record._id))
     .reduce(
-      (total, record) =>
-        total + Number(record.count || 0),
+      (total, record) => total + Number(record.count || 0),
       0
     );
 }
 
 // ---------------------------------------------------------
-// EVENTS MANAGEMENT WORKSPACE
+// MAIN EVENTS MANAGEMENT WORKSPACE
 // ---------------------------------------------------------
 
 export default function AdminEvents() {
-  const [activeTab, setActiveTab] =
-    useState("inquiries");
+  const [activeTab, setActiveTab] = useState("inquiries");
 
   const [quotationInquiryId, setQuotationInquiryId] =
     useState(null);
+
+  const [bookingQuotationId, setBookingQuotationId] =
+    useState(null);
+
+  const [initialBookingId, setInitialBookingId] =
+    useState(null);
+
+  const [bookingRegisterVersion, setBookingRegisterVersion] =
+    useState(0);
+
+  const [notice, setNotice] = useState("");
 
   // -------------------------------------------------------
   // WORKSPACE DATA
@@ -69,10 +86,13 @@ export default function AdminEvents() {
   );
 
   const statistics = summary.data;
-  const spaceRecords = spaces.data || [];
+
+  const spaceRecords = Array.isArray(spaces.data)
+    ? spaces.data
+    : [];
 
   // -------------------------------------------------------
-  // OPERATIONAL STATISTICS
+  // STATISTICS
   // -------------------------------------------------------
 
   const activeInquiries = countStatuses(
@@ -92,20 +112,22 @@ export default function AdminEvents() {
 
   const totalQuotations = countStatuses(
     statistics?.quotations,
-    [
-      "Draft",
-      "Issued",
-      "Accepted",
-      "Rejected",
-      "Superseded",
-      "Cancelled",
-    ]
+    QUOTATION_STATUSES
   );
 
   const activeBookings = countStatuses(
     statistics?.bookings,
-    ["Confirmed", "In Progress"]
+    ACTIVE_EVENT_BOOKING_STATUSES
   );
+
+  const totalBookings = countStatuses(
+    statistics?.bookings,
+    EVENT_BOOKING_STATUSES
+  );
+
+  const totalSpaces = Array.isArray(spaces.data)
+    ? spaces.data.length
+    : undefined;
 
   // -------------------------------------------------------
   // WORKSPACE NAVIGATION
@@ -123,6 +145,16 @@ export default function AdminEvents() {
       count: totalQuotations,
     },
     {
+      value: "bookings",
+      label: "Event bookings",
+      count: totalBookings,
+    },
+    {
+      value: "spaces",
+      label: "Event spaces",
+      count: totalSpaces,
+    },
+    {
       value: "history",
       label: "Enquiry history",
       count: closedInquiries,
@@ -134,17 +166,59 @@ export default function AdminEvents() {
   }
 
   function changeTab(value) {
+    if (value === activeTab) return;
+
+    setNotice("");
     setQuotationInquiryId(null);
+    setInitialBookingId(null);
     setActiveTab(value);
   }
 
+  // -------------------------------------------------------
+  // ENQUIRY TO QUOTATION
+  // -------------------------------------------------------
+
   function viewInquiryQuotations(inquiryId) {
+    setNotice("");
     setQuotationInquiryId(inquiryId);
+    setInitialBookingId(null);
     setActiveTab("quotations");
   }
 
   function clearQuotationInquiry() {
     setQuotationInquiryId(null);
+  }
+
+  // -------------------------------------------------------
+  // QUOTATION TO BOOKING
+  // -------------------------------------------------------
+
+  function createBookingFromQuotation(quotation) {
+    if (!quotation?._id) return;
+
+    setNotice("");
+    setBookingQuotationId(quotation._id);
+  }
+
+  function closeBookingEditor() {
+    setBookingQuotationId(null);
+  }
+
+  function bookingCreated(booking) {
+    setBookingQuotationId(null);
+    setQuotationInquiryId(null);
+    setInitialBookingId(booking?._id || null);
+
+    setBookingRegisterVersion(
+      (previous) => previous + 1
+    );
+
+    setNotice(
+      "Event booking confirmed successfully. The associated enquiry has been closed."
+    );
+
+    refreshSummary();
+    setActiveTab("bookings");
   }
 
   // -------------------------------------------------------
@@ -160,23 +234,19 @@ export default function AdminEvents() {
         description="Coordinate event enquiries, quotations, venue allocations and confirmed celebrations."
       />
 
-      {/* WORKSPACE WARNINGS */}
+      <AdminNotice message={notice} />
 
       {summary.error && (
         <AdminNotice
           type="warning"
-          message={
-            `Event statistics unavailable: ${summary.error}`
-          }
+          message={`Event statistics unavailable: ${summary.error}`}
         />
       )}
 
-      {spaces.error && (
+      {spaces.error && activeTab !== "spaces" && (
         <AdminNotice
           type="warning"
-          message={
-            `Event space information unavailable: ${spaces.error}`
-          }
+          message={`Event space information unavailable: ${spaces.error}`}
         />
       )}
 
@@ -186,9 +256,7 @@ export default function AdminEvents() {
 
         <AdminStatCard
           label="Active event spaces"
-          value={formatNumber(
-            statistics?.activeVenues
-          )}
+          value={formatNumber(statistics?.activeVenues)}
           detail="Operational venues for private and corporate events"
           icon={CalendarRange}
           accent
@@ -217,7 +285,7 @@ export default function AdminEvents() {
 
       </div>
 
-      {/* WORKSPACE TABS */}
+      {/* WORKSPACE NAVIGATION */}
 
       <AdminTabs
         tabs={tabs}
@@ -244,6 +312,27 @@ export default function AdminEvents() {
           inquiryId={quotationInquiryId}
           onClearInquiry={clearQuotationInquiry}
           onChanged={refreshSummary}
+          onCreateBooking={createBookingFromQuotation}
+        />
+      )}
+
+      {/* EVENT BOOKINGS */}
+
+      {activeTab === "bookings" && (
+        <EventBookingRegister
+          key={`event-bookings-${bookingRegisterVersion}`}
+          spaces={spaceRecords}
+          initialBookingId={initialBookingId}
+          onChanged={refreshSummary}
+        />
+      )}
+
+      {/* EVENT SPACE INVENTORY */}
+
+      {activeTab === "spaces" && (
+        <EventSpaceInventory
+          spaces={spaces}
+          onChanged={refreshSummary}
         />
       )}
 
@@ -257,6 +346,17 @@ export default function AdminEvents() {
           history
           onChanged={refreshSummary}
           onViewQuotations={viewInquiryQuotations}
+        />
+      )}
+
+      {/* DIRECT BOOKING FROM ACCEPTED QUOTATION */}
+
+      {bookingQuotationId && (
+        <EventBookingCreateModal
+          key={bookingQuotationId}
+          quotationId={bookingQuotationId}
+          onClose={closeBookingEditor}
+          onCreated={bookingCreated}
         />
       )}
 

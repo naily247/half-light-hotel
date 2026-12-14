@@ -7523,3 +7523,1366 @@ and (min-width: 851px) {
     padding-inline: 10px;
   }
 }
+
+/* =========================================================
+   EVENT BOOKINGS — REGISTER
+   ========================================================= */
+
+.ha-event-booking-register {
+  min-width: 0;
+}
+
+.ha-event-booking-register .ha-table {
+  min-width: 1380px;
+}
+
+.ha-event-booking-register .ha-table td {
+  padding-block: 16px;
+}
+
+.ha-event-booking-register .ha-search {
+  max-width: 310px;
+}
+
+.ha-event-booking-register .ha-filter {
+  min-width: 145px;
+}
+
+/* ---------------------------------------------------------
+   DATE FILTER
+   --------------------------------------------------------- */
+
+.hl-admin .ha-event-date-filter input {
+  width: 100%;
+  min-width: 145px;
+  height: 40px;
+  padding: 8px 10px;
+  color: var(--ha-text);
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.hl-admin .ha-event-date-filter input:focus {
+  border-color: var(--ha-accent);
+}
+
+[data-theme="afterglow"]
+.ha-event-date-filter input {
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------
+   VENUE AND GUEST INFORMATION
+   --------------------------------------------------------- */
+
+.ha-event-booking-guest-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ha-event-booking-guest-count > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   SCHEDULE CELLS
+   --------------------------------------------------------- */
+
+.ha-event-booking-schedule-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 140px;
+}
+
+.ha-event-booking-schedule-cell > strong {
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ha-event-booking-schedule-cell > span {
+  color: var(--ha-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ha-event-booking-schedule-cell > small {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ha-event-booking-window--overdue {
+  color: #873d37;
+}
+
+.ha-event-booking-window--current {
+  color: #416b55;
+}
+
+[data-theme="afterglow"]
+.ha-event-booking-window--overdue {
+  color: #efb1a6;
+}
+
+[data-theme="afterglow"]
+.ha-event-booking-window--current {
+  color: #a9cdbe;
+}
+
+/* ---------------------------------------------------------
+   RESERVED OPERATING PERIOD
+   --------------------------------------------------------- */
+
+.ha-event-booking-reserved-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 170px;
+}
+
+.ha-event-booking-reserved-cell > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ha-event-booking-reserved-cell > div > span {
+  flex-shrink: 0;
+  width: 30px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-event-booking-reserved-cell > div > strong {
+  color: var(--ha-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   REGISTER GUIDANCE
+   --------------------------------------------------------- */
+
+.ha-event-booking-register-notes {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+}
+
+.ha-event-booking-register-notes > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ha-event-booking-register-notes svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-event-booking-register-notes p {
+  margin: 0;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   ACCEPTED QUOTATION PICKER
+   ========================================================= */
+
+.hl-admin .ha-event-accepted-option {
+  display: grid;
+  grid-template-columns:
+    44px minmax(150px, 1.6fr)
+    minmax(120px, 1fr)
+    minmax(100px, 0.85fr)
+    18px;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  color: var(--ha-text);
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.hl-admin
+.ha-event-accepted-option:hover:not(:disabled) {
+  background: var(--ha-muted-surface);
+  border-color: var(--ha-accent);
+}
+
+.hl-admin .ha-event-accepted-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ha-event-accepted-option
+.ha-quotation-inquiry-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.ha-event-accepted-option > svg:last-child {
+  color: var(--ha-accent);
+}
+
+.ha-event-accepted-price {
+  min-width: 0;
+}
+
+.ha-event-accepted-price > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-event-accepted-price > strong {
+  color: var(--ha-heading);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   BOOKING CREATION AND MANAGEMENT DIALOGS
+   ========================================================= */
+
+.ha-event-booking-create-modal .ha-dialog-form,
+.ha-event-booking-detail-modal .ha-dialog-form {
+  gap: 15px;
+}
+
+.ha-event-booking-create-modal .ha-dialog-columns,
+.ha-event-booking-detail-modal .ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-event-booking-create-modal
+.ha-dialog-section > .ha-dialog-summary,
+
+.ha-event-booking-detail-modal
+.ha-dialog-section > .ha-dialog-summary {
+  margin-top: 16px;
+}
+
+.ha-event-booking-create-modal
+.ha-dialog-summary-item > strong,
+
+.ha-event-booking-detail-modal
+.ha-dialog-summary-item > strong {
+  font-size: 19px;
+}
+
+/* ---------------------------------------------------------
+   VENUE AVAILABILITY RESULT
+   --------------------------------------------------------- */
+
+.ha-event-availability-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px;
+  margin-top: 14px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-left: 3px solid var(--ha-accent);
+  border-radius: 7px;
+}
+
+.ha-event-availability-result > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ha-event-availability-result > div {
+  min-width: 0;
+}
+
+.ha-event-availability-result strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hl-admin .ha-event-availability-result p {
+  margin: 5px 0 0;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ha-event-availability-result--available {
+  border-left-color: #568675;
+}
+
+.ha-event-availability-result--available strong,
+.ha-event-availability-result--available > svg {
+  color: #416b55;
+}
+
+.ha-event-availability-result--unavailable {
+  border-left-color: #873d37;
+}
+
+.ha-event-availability-result--unavailable strong,
+.ha-event-availability-result--unavailable > svg {
+  color: #873d37;
+}
+
+[data-theme="afterglow"]
+.ha-event-availability-result--available strong,
+
+[data-theme="afterglow"]
+.ha-event-availability-result--available > svg {
+  color: #a9cdbe;
+}
+
+[data-theme="afterglow"]
+.ha-event-availability-result--unavailable strong,
+
+[data-theme="afterglow"]
+.ha-event-availability-result--unavailable > svg {
+  color: #efb1a6;
+}
+
+/* =========================================================
+   BOOKING REFERENCE
+   ========================================================= */
+
+.ha-event-booking-reference {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+}
+
+.ha-event-booking-reference > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-event-booking-reference > span {
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-event-booking-reference > strong {
+  color: var(--ha-heading);
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   EVENT SCHEDULE TIMELINE
+   ========================================================= */
+
+.ha-event-schedule-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ha-event-schedule-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  min-height: 68px;
+}
+
+.ha-event-schedule-stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -5px;
+  left: 7px;
+  width: 1px;
+  background: var(--ha-border);
+}
+
+.ha-event-schedule-marker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  background: var(--ha-surface);
+  border: 2px solid var(--ha-accent);
+  border-radius: 50%;
+}
+
+.ha-event-schedule-stage--setup
+.ha-event-schedule-marker {
+  border-color: #b59362;
+}
+
+.ha-event-schedule-stage--event
+.ha-event-schedule-marker {
+  background: var(--ha-accent);
+}
+
+.ha-event-schedule-stage--teardown
+.ha-event-schedule-marker {
+  border-color: #b59362;
+}
+
+.ha-event-schedule-stage--release
+.ha-event-schedule-marker {
+  background: var(--ha-muted-surface);
+}
+
+.ha-event-schedule-stage-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.ha-event-schedule-stage-content > div {
+  min-width: 0;
+}
+
+.ha-event-schedule-stage-content strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ha-event-schedule-stage-content small {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ha-event-schedule-stage-content > span {
+  flex-shrink: 0;
+  max-width: 140px;
+  color: var(--ha-text);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-event-schedule-stage:last-child {
+  min-height: 0;
+}
+
+.ha-event-schedule-stage:last-child
+.ha-event-schedule-stage-content {
+  padding-bottom: 0;
+}
+
+/* =========================================================
+   COMPACT DESKTOP VIEWPORTS
+   ========================================================= */
+
+@media (max-height: 850px) and (min-width: 851px) {
+
+  .ha-event-booking-create-modal .ha-dialog-form,
+  .ha-event-booking-detail-modal .ha-dialog-form {
+    gap: 11px;
+  }
+
+  .ha-event-booking-create-modal .ha-dialog-section,
+  .ha-event-booking-detail-modal .ha-dialog-section {
+    padding: 14px;
+  }
+
+  .ha-event-booking-create-modal .ha-modal-body,
+  .ha-event-booking-detail-modal .ha-modal-body {
+    padding-block: 14px;
+  }
+
+  .ha-event-booking-create-modal
+  .ha-dialog-section-heading,
+
+  .ha-event-booking-detail-modal
+  .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-event-booking-create-modal
+  .ha-dialog-section > .ha-dialog-summary,
+
+  .ha-event-booking-detail-modal
+  .ha-dialog-section > .ha-dialog-summary {
+    margin-top: 11px;
+  }
+
+  .ha-event-schedule-stage {
+    min-height: 58px;
+  }
+
+  .ha-event-schedule-stage-content {
+    padding-bottom: 11px;
+  }
+
+  .ha-event-booking-reference {
+    margin-bottom: 10px;
+    padding-block: 9px;
+  }
+
+  .ha-event-availability-result {
+    padding: 11px;
+    margin-top: 10px;
+  }
+
+  .ha-event-booking-create-modal
+  .ha-quotation-review-total,
+
+  .ha-event-booking-detail-modal
+  .ha-quotation-review-total {
+    margin-block: 10px;
+    padding: 12px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE BOOKING WORKSPACE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .hl-admin .ha-event-accepted-option {
+    grid-template-columns:
+      42px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .ha-event-accepted-price,
+  .ha-event-accepted-option
+  .ha-quotation-inquiry-date {
+    grid-column: 2;
+  }
+
+  .ha-event-accepted-option > svg:last-child {
+    display: none;
+  }
+
+  .ha-event-booking-register .ha-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .ha-event-booking-register .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .ha-event-schedule-stage-content {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ha-event-schedule-stage-content > span {
+    max-width: none;
+    text-align: left;
+  }
+
+  .ha-event-schedule-stage {
+    min-height: 85px;
+  }
+
+  .ha-event-booking-create-modal
+  .ha-event-dialog-actions > .ha-operation-actions {
+    width: 100%;
+  }
+
+  .ha-event-booking-create-modal
+  .ha-event-dialog-actions > .ha-operation-actions > button {
+    flex: 1;
+  }
+
+  .ha-event-booking-reference > strong {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .ha-event-booking-register .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-event-booking-create-modal
+  .ha-dialog-summary-item > strong,
+
+  .ha-event-booking-detail-modal
+  .ha-dialog-summary-item > strong {
+    font-size: 16px;
+  }
+
+  .ha-event-booking-register-notes {
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   EVENT SPACE MANAGEMENT — INVENTORY
+   ========================================================= */
+
+.ha-event-space-inventory {
+  min-width: 0;
+}
+
+.ha-event-space-inventory .ha-search {
+  max-width: 340px;
+}
+
+.ha-event-space-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* ---------------------------------------------------------
+   INVENTORY SUMMARY
+   --------------------------------------------------------- */
+
+.ha-event-space-inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 22px;
+  padding: 17px 0;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 9px;
+}
+
+.ha-event-space-inventory-summary > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 20px;
+}
+
+.ha-event-space-inventory-summary > div:not(:last-child) {
+  border-right: 1px solid var(--ha-border);
+}
+
+.ha-event-space-inventory-summary span {
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-event-space-inventory-summary strong {
+  color: var(--ha-heading);
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-event-space-result-count {
+  margin: 4px 0 16px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+/* =========================================================
+   EVENT SPACE CARD
+   ========================================================= */
+
+.ha-event-space-card {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+  padding: 23px;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 10px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.ha-event-space-card:hover {
+  border-color: var(--ha-accent);
+}
+
+.ha-event-space-card--inactive {
+  border-style: dashed;
+}
+
+.ha-event-space-card .ha-category-card-top {
+  align-items: center;
+  gap: 13px;
+}
+
+.ha-event-space-card .ha-category-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-event-space-card .ha-category-identity h3 {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.ha-event-space-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 51px;
+  height: 51px;
+  color: var(--ha-accent);
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 9px;
+}
+
+.ha-event-space-slug {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.ha-event-space-card-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 7px;
+}
+
+.ha-event-space-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #896b39;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-theme="afterglow"] .ha-event-space-featured {
+  color: #e5c28a;
+}
+
+.ha-event-space-featured svg {
+  fill: currentColor;
+  stroke-width: 1.3;
+}
+
+/* ---------------------------------------------------------
+   DESCRIPTION AND LOCATION
+   --------------------------------------------------------- */
+
+.hl-admin .ha-event-space-card .ha-venue-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  min-height: 45px;
+  margin: 0;
+  color: var(--ha-text);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ha-event-space-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ha-event-space-location svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   VENUE METRICS
+   --------------------------------------------------------- */
+
+.ha-event-space-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ha-event-space-metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-event-space-metrics svg {
+  color: var(--ha-accent);
+}
+
+.ha-event-space-metrics span {
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ha-event-space-metrics strong {
+  color: var(--ha-heading);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   EVENT TYPES AND AMENITIES
+   --------------------------------------------------------- */
+
+.ha-event-space-card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hl-admin .ha-event-space-card-section h4 {
+  margin: 0;
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-event-space-card-section p {
+  margin: 0;
+}
+
+.ha-event-space-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.ha-event-space-tags > span {
+  max-width: 100%;
+  padding: 6px 10px;
+  color: var(--ha-text);
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ha-event-space-tags > .ha-event-space-more-tag {
+  color: var(--ha-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.ha-event-space-amenities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+}
+
+.ha-event-space-amenities > span {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--ha-text);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ha-event-space-amenities svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ha-accent);
+}
+
+/* ---------------------------------------------------------
+   COMMERCIAL INFORMATION
+   --------------------------------------------------------- */
+
+.ha-event-space-commercial {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid var(--ha-border);
+}
+
+.ha-event-space-commercial > div {
+  min-width: 0;
+}
+
+.ha-event-space-commercial span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-event-space-commercial strong {
+  display: block;
+  color: var(--ha-heading);
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ha-event-space-display-order {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.ha-event-space-display-order strong {
+  font-family: inherit;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   CARD ACTIONS
+   --------------------------------------------------------- */
+
+.ha-event-space-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ha-event-space-card-actions > button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  gap: 7px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.ha-event-space-card-actions > button > svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   EVENT SPACE EDITOR
+   ========================================================= */
+
+.ha-event-space-edit-modal .ha-dialog-form,
+.ha-event-space-availability-modal .ha-dialog-form {
+  gap: 15px;
+}
+
+.ha-event-space-edit-modal .ha-dialog-columns,
+.ha-event-space-availability-modal .ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-event-space-edit-modal .ha-dialog-summary-item,
+.ha-event-space-availability-modal .ha-dialog-summary-item {
+  min-width: 0;
+}
+
+.ha-event-space-edit-modal .ha-dialog-summary-item > strong,
+.ha-event-space-availability-modal .ha-dialog-summary-item > strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   MULTILINE LIST EDITORS
+   --------------------------------------------------------- */
+
+.ha-event-space-list-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 15px;
+}
+
+.ha-event-space-list-editor:first-child {
+  margin-top: 0;
+}
+
+.ha-event-space-list-editor textarea {
+  width: 100%;
+  min-height: 125px;
+  font-size: 13px;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+.ha-event-space-list-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   IMAGE REFERENCE SUMMARY
+   --------------------------------------------------------- */
+
+.ha-event-space-image-summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 17px;
+  padding: 17px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-event-space-image-summary > svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-event-space-image-summary strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-event-space-image-summary p {
+  margin: 5px 0 0;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ha-event-space-edit-modal .ha-category-toggle + .ha-category-toggle {
+  margin-top: 11px;
+}
+
+/* =========================================================
+   VENUE AVAILABILITY CHECKER
+   ========================================================= */
+
+.ha-event-space-availability-modal
+.ha-dialog-section > .ha-dialog-summary {
+  margin-top: 16px;
+}
+
+.ha-event-space-capacity-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 17px;
+  padding: 15px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-event-space-capacity-preview > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ha-event-space-capacity-preview svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.ha-event-space-capacity-preview strong {
+  flex: 1;
+  color: var(--ha-heading);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ha-event-space-capacity-preview > div > span {
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-event-space-capacity-preview progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--ha-border);
+  border: 0;
+  border-radius: 20px;
+}
+
+.ha-event-space-capacity-preview progress::-webkit-progress-bar {
+  background: var(--ha-border);
+  border-radius: 20px;
+}
+
+.ha-event-space-capacity-preview progress::-webkit-progress-value {
+  background: #568675;
+  border-radius: 20px;
+  transition: width 180ms ease;
+}
+
+.ha-event-space-capacity-preview progress::-moz-progress-bar {
+  background: #568675;
+  border-radius: 20px;
+}
+
+[data-theme="afterglow"]
+.ha-event-space-capacity-preview progress::-webkit-progress-value {
+  background: #a9cdbe;
+}
+
+[data-theme="afterglow"]
+.ha-event-space-capacity-preview progress::-moz-progress-bar {
+  background: #a9cdbe;
+}
+
+.ha-event-space-capacity-preview > small {
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+/* =========================================================
+   COMPACT DESKTOP DIALOGS
+   ========================================================= */
+
+@media (max-height: 850px) and (min-width: 851px) {
+  .ha-event-space-edit-modal .ha-dialog-form,
+  .ha-event-space-availability-modal .ha-dialog-form {
+    gap: 11px;
+  }
+
+  .ha-event-space-edit-modal .ha-dialog-section,
+  .ha-event-space-availability-modal .ha-dialog-section {
+    padding: 14px;
+  }
+
+  .ha-event-space-edit-modal .ha-modal-body,
+  .ha-event-space-availability-modal .ha-modal-body {
+    padding-block: 14px;
+  }
+
+  .ha-event-space-edit-modal .ha-dialog-section-heading,
+  .ha-event-space-availability-modal .ha-dialog-section-heading {
+    margin-bottom: 12px;
+  }
+
+  .ha-event-space-edit-modal
+  .ha-event-space-list-editor textarea {
+    min-height: 105px;
+  }
+
+  .ha-event-space-edit-modal
+  .ha-event-space-image-summary {
+    margin-top: 12px;
+    padding: 12px;
+  }
+
+  .ha-event-space-availability-modal
+  .ha-event-space-capacity-preview {
+    padding: 12px;
+    margin-top: 12px;
+  }
+
+  .ha-event-space-availability-modal
+  .ha-dialog-section > .ha-dialog-summary {
+    margin-top: 11px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE EVENT SPACE WORKSPACE
+   ========================================================= */
+
+@media (max-width: 1250px) {
+  .ha-event-space-card {
+    padding: 18px;
+    gap: 15px;
+  }
+
+  .ha-event-space-metrics > div {
+    padding: 11px;
+  }
+
+  .ha-event-space-card-actions > button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .ha-event-space-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-event-space-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 850px) {
+  .ha-event-space-inventory-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .ha-event-space-inventory-summary > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .ha-event-space-inventory .ha-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .ha-event-space-inventory .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .ha-event-space-card {
+    padding: 16px;
+  }
+
+  .ha-event-space-card .ha-category-card-top {
+    flex-wrap: wrap;
+  }
+
+  .ha-event-space-card-status {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .ha-event-space-metrics {
+    gap: 7px;
+  }
+
+  .ha-event-space-metrics strong {
+    font-size: 19px;
+  }
+
+  .ha-event-space-amenities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-event-space-card-actions {
+    flex-direction: column;
+  }
+
+  .ha-event-space-commercial strong {
+    font-size: 20px;
+  }
+
+  .ha-event-space-availability-modal
+  .ha-event-dialog-actions {
+    flex-wrap: wrap;
+  }
+
+  .ha-event-space-availability-modal
+  .ha-event-dialog-actions > .ha-operation-actions {
+    width: 100%;
+  }
+
+  .ha-event-space-availability-modal
+  .ha-event-dialog-actions > .ha-operation-actions > button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .ha-event-space-inventory .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-event-space-inventory-summary > div {
+    padding-inline: 13px;
+  }
+
+  .ha-event-space-inventory-summary strong {
+    font-size: 25px;
+  }
+
+  .ha-event-space-metrics span {
+    font-size: 10px;
+  }
+
+  .ha-event-space-edit-modal .ha-dialog-summary-item > strong,
+  .ha-event-space-availability-modal .ha-dialog-summary-item > strong {
+    font-size: 16px;
+  }
+}
