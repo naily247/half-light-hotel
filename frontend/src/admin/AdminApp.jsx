@@ -39,6 +39,8 @@ import AdminServices from
 import AdminEvents from
   "./pages/events/AdminEvents.jsx";
 
+import AdminOffers from "./pages/offers/AdminOffers.jsx";
+
 import AdminPendingWorkspace from
   "./pages/AdminPendingWorkspace.jsx";
 
@@ -114,6 +116,11 @@ export default function AdminApp() {
             <Route
               path="events"
               element={<AdminEvents />}
+            />
+
+            <Route
+              path="offers"
+              element={<AdminOffers />}
             />
 
             {/* UPCOMING MANAGEMENT WORKSPACES */}

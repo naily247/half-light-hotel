@@ -8886,3 +8886,867 @@ and (min-width: 851px) {
     font-size: 16px;
   }
 }
+
+/* =========================================================
+   OFFER MANAGEMENT — INVENTORY
+   ========================================================= */
+
+.ha-offer-inventory {
+  min-width: 0;
+}
+
+.ha-offer-inventory .ha-search {
+  max-width: 350px;
+}
+
+.ha-offer-result-count {
+  margin: 4px 0 16px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+.ha-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* =========================================================
+   OFFER CARDS
+   ========================================================= */
+
+.ha-offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+  padding: 23px;
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 10px;
+  transition: border-color 180ms ease;
+}
+
+.ha-offer-card:hover {
+  border-color: var(--ha-accent);
+}
+
+.ha-offer-card--unpublished {
+  border-style: dashed;
+}
+
+.ha-offer-card .ha-category-card-top {
+  align-items: center;
+  gap: 13px;
+}
+
+.ha-offer-card .ha-category-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-offer-card .ha-category-identity h3 {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ha-offer-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 51px;
+  height: 51px;
+  color: var(--ha-accent);
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 9px;
+}
+
+.ha-offer-category {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-offer-card-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 7px;
+}
+
+.hl-admin .ha-offer-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  min-height: 45px;
+  margin: 0;
+  color: var(--ha-text);
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   CATALOG FILTER TAGS
+   --------------------------------------------------------- */
+
+.ha-offer-card-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ha-offer-card-tags > span {
+  padding: 6px 10px;
+  color: var(--ha-text);
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   VALIDITY INDICATORS
+   --------------------------------------------------------- */
+
+.ha-offer-validity-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ha-offer-validity--current {
+  color: #416b55;
+}
+
+.ha-offer-validity--expired {
+  color: #873d37;
+}
+
+.ha-offer-validity--scheduled {
+  color: #896b39;
+}
+
+[data-theme="afterglow"] .ha-offer-validity--current {
+  color: #a9cdbe;
+}
+
+[data-theme="afterglow"] .ha-offer-validity--expired {
+  color: #efb1a6;
+}
+
+[data-theme="afterglow"] .ha-offer-validity--scheduled {
+  color: #e5c28a;
+}
+
+/* ---------------------------------------------------------
+   PRICING PANEL
+   --------------------------------------------------------- */
+
+.ha-offer-price-panel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-offer-price-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  color: var(--ha-accent);
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-offer-price-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-offer-price-content > span,
+.ha-offer-display-order > span {
+  display: block;
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ha-offer-price-content > strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-heading);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ha-offer-price-content > small {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ha-offer-display-order {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.ha-offer-display-order > strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--ha-heading);
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   OFFER INFORMATION SECTIONS
+   --------------------------------------------------------- */
+
+.ha-offer-card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ha-offer-card-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ha-offer-card-section-heading svg {
+  flex-shrink: 0;
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-offer-card-section-heading h4 {
+  margin: 0;
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hl-admin .ha-offer-card-section p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------
+   VALIDITY AND ACCOMMODATION ELIGIBILITY
+   --------------------------------------------------------- */
+
+.ha-offer-validity-grid,
+.ha-offer-eligibility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ha-offer-validity-grid > div,
+.ha-offer-eligibility-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+}
+
+.ha-offer-validity-grid span,
+.ha-offer-eligibility-grid span {
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ha-offer-validity-grid strong,
+.ha-offer-eligibility-grid strong {
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ha-offer-eligibility-grid svg {
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-offer-room-eligibility {
+  color: var(--ha-text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ---------------------------------------------------------
+   PACKAGE INCLUSIONS
+   --------------------------------------------------------- */
+
+.ha-offer-inclusion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ha-offer-inclusion-list > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ha-text);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ha-offer-inclusion-list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--ha-accent);
+}
+
+.ha-offer-inclusion-list > small {
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   COMMERCIAL REDEMPTION STATE
+   --------------------------------------------------------- */
+
+.ha-offer-redemption-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: auto;
+  padding: 14px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 7px;
+}
+
+.ha-offer-redemption-state > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ha-muted);
+}
+
+.ha-offer-redemption-state strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hl-admin .ha-offer-redemption-state p {
+  margin: 5px 0 0;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ha-offer-redemption-state--enabled {
+  border-left: 3px solid #568675;
+}
+
+.ha-offer-redemption-state--enabled > svg {
+  color: #416b55;
+}
+
+[data-theme="afterglow"]
+.ha-offer-redemption-state--enabled > svg {
+  color: #a9cdbe;
+}
+
+/* ---------------------------------------------------------
+   CARD ACTIONS
+   --------------------------------------------------------- */
+
+.ha-offer-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ha-offer-card-actions > button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  gap: 7px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.ha-offer-card-actions > button > svg {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   WORKSPACE GUIDANCE
+   --------------------------------------------------------- */
+
+.ha-offer-inventory-guidance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 25px;
+}
+
+.ha-offer-inventory-guidance > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ha-offer-inventory-guidance svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ha-accent);
+}
+
+.hl-admin .ha-offer-inventory-guidance p {
+  margin: 0;
+  color: var(--ha-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   OFFER EDITOR
+   ========================================================= */
+
+.ha-offer-edit-modal .ha-dialog-form {
+  gap: 15px;
+}
+
+.ha-offer-edit-modal .ha-dialog-columns {
+  align-items: start;
+}
+
+.ha-offer-edit-modal .ha-dialog-summary-item {
+  min-width: 0;
+}
+
+.ha-offer-edit-modal .ha-dialog-summary-item > strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   SELECTION GROUPS
+   --------------------------------------------------------- */
+
+.ha-offer-selection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ha-offer-selection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block: 8px;
+}
+
+.ha-offer-selection-heading strong {
+  color: var(--ha-heading);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ha-offer-selection-heading > span {
+  color: var(--ha-muted);
+  font-size: 11px;
+}
+
+.ha-offer-choice-grid,
+.ha-offer-room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ha-offer-room-grid {
+  margin-top: 9px;
+}
+
+/* ---------------------------------------------------------
+   FILTER AND ROOM SELECTION CONTROLS
+   --------------------------------------------------------- */
+
+.hl-admin .ha-offer-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 41px;
+  padding: 10px 11px;
+  text-align: left;
+  color: var(--ha-text);
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.hl-admin .ha-offer-choice:hover:not(:disabled) {
+  border-color: var(--ha-accent);
+  background: var(--ha-muted-surface);
+}
+
+.hl-admin .ha-offer-choice--selected {
+  background: var(--ha-muted-surface);
+  border-color: var(--ha-accent);
+}
+
+.hl-admin .ha-offer-choice:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ha-offer-choice-indicator {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  color: var(--ha-page);
+  background: var(--ha-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 4px;
+}
+
+.ha-offer-choice--selected .ha-offer-choice-indicator {
+  color: var(--ha-page);
+  background: var(--ha-accent);
+  border-color: var(--ha-accent);
+}
+
+.ha-offer-choice-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-offer-choice-content strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ha-offer-choice-content small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ha-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   PUBLICATION SETTINGS
+   --------------------------------------------------------- */
+
+.ha-offer-edit-modal
+.ha-category-toggle + .ha-category-toggle {
+  margin-top: 10px;
+}
+
+.ha-offer-edit-modal
+.ha-category-toggle + .ha-field {
+  margin-top: 12px;
+}
+
+/* ---------------------------------------------------------
+   COMMERCIAL READINESS CHECKLIST
+   --------------------------------------------------------- */
+
+.ha-offer-readiness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ha-offer-readiness-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ha-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ha-offer-readiness-marker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: #fff;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 50%;
+}
+
+.ha-offer-readiness-marker--ready {
+  background: #568675;
+  border-color: #568675;
+}
+
+[data-theme="afterglow"]
+.ha-offer-readiness-marker--ready {
+  color: #102f33;
+  background: #a9cdbe;
+  border-color: #a9cdbe;
+}
+
+/* =========================================================
+   PUBLICATION CONFIRMATION MODAL
+   ========================================================= */
+
+.ha-offer-publication-context {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  background: var(--ha-muted-surface);
+  border: 1px solid var(--ha-border);
+  border-radius: 8px;
+}
+
+.ha-offer-publication-context > div:last-child {
+  min-width: 0;
+}
+
+.ha-offer-publication-context strong {
+  display: block;
+  color: var(--ha-heading);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ha-offer-publication-context span {
+  display: block;
+  margin-top: 5px;
+  color: var(--ha-muted);
+  font-size: 12px;
+}
+
+/* =========================================================
+   COMPACT DESKTOP DIALOGS
+   ========================================================= */
+
+@media (max-height: 850px) and (min-width: 851px) {
+  .ha-offer-edit-modal .ha-dialog-form {
+    gap: 10px;
+  }
+
+  .ha-offer-edit-modal .ha-dialog-section {
+    padding: 13px;
+  }
+
+  .ha-offer-edit-modal .ha-modal-body {
+    padding-block: 13px;
+  }
+
+  .ha-offer-edit-modal .ha-dialog-section-heading {
+    margin-bottom: 11px;
+  }
+
+  .ha-offer-edit-modal .ha-dialog-column {
+    gap: 11px;
+  }
+
+  .ha-offer-edit-modal .ha-form-grid {
+    gap: 10px;
+  }
+
+  .ha-offer-edit-modal .ha-field input,
+  .ha-offer-edit-modal .ha-field select {
+    min-height: 36px;
+  }
+
+  .ha-offer-edit-modal .ha-field textarea {
+    min-height: 75px;
+  }
+
+  .ha-offer-edit-modal .ha-quotation-review-total {
+    margin-block: 9px;
+    padding: 11px;
+  }
+
+  .ha-offer-edit-modal .ha-event-enquiry-note {
+    margin-top: 9px;
+    padding: 9px 10px;
+  }
+
+  .ha-offer-selection-section {
+    margin-top: 11px;
+    gap: 7px;
+  }
+
+  .hl-admin .ha-offer-choice {
+    min-height: 35px;
+    padding: 7px 9px;
+  }
+
+  .ha-offer-readiness-list {
+    gap: 9px;
+  }
+
+  .ha-offer-selection-heading {
+    margin-block: 6px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE OFFER MANAGEMENT
+   ========================================================= */
+
+@media (max-width: 1250px) {
+  .ha-offer-card {
+    padding: 18px;
+    gap: 15px;
+  }
+
+  .ha-offer-price-panel {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .ha-offer-price-content > strong {
+    font-size: 23px;
+  }
+
+  .ha-offer-card-actions > button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .ha-offer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-offer-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 850px) {
+  .ha-offer-inventory .ha-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .ha-offer-inventory .ha-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .ha-offer-card {
+    padding: 16px;
+  }
+
+  .ha-offer-card .ha-category-card-top {
+    flex-wrap: wrap;
+  }
+
+  .ha-offer-card-status {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .ha-offer-price-content > strong {
+    font-size: 21px;
+  }
+
+  .ha-offer-price-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ha-offer-card-actions {
+    flex-direction: column;
+  }
+
+  .ha-offer-edit-modal .ha-event-dialog-actions {
+    flex-wrap: wrap;
+  }
+
+  .ha-offer-edit-modal
+  .ha-event-dialog-actions > .ha-operation-actions {
+    width: 100%;
+  }
+
+  .ha-offer-edit-modal
+  .ha-event-dialog-actions > .ha-operation-actions > button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .ha-offer-inventory .ha-filter {
+    flex-basis: 100%;
+  }
+
+  .ha-offer-choice-grid,
+  .ha-offer-room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ha-offer-display-order > span {
+    font-size: 10px;
+  }
+
+  .ha-offer-edit-modal .ha-dialog-summary-item > strong {
+    font-size: 16px;
+  }
+
+  .ha-offer-inventory-guidance {
+    flex-direction: column;
+  }
+}
